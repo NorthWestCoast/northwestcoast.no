@@ -7,7 +7,6 @@ import VesselSearch from '@/components/vessel-search';
 import { trackOrder } from '@/lib/analytics';
 import { isValidImo, normalizeImo } from '@/lib/imo';
 import {
-  APPROVED_VESSEL_LOA_LIMIT_M,
   DEFAULT_WATERLINE_MARGIN_M,
   HEEL_ANGLE_DEG,
   calculate,
@@ -111,7 +110,6 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
   const onRequest = chosenHalf || Boolean(chosenRow?.onRequest);
   const isRecommended = recommended !== null && chosenLength === recommended.length;
   const belowRequired = chosenLength !== null && chosenLength < result.required;
-  const loaExceedsApproval = toNumber(loa) >= APPROVED_VESSEL_LOA_LIMIT_M;
 
   const withCabinet = cabinet && (chosenHalf || (chosenRow !== null && cabinetAvailable(chosenRow)));
   const total = chosenRow && !onRequest ? unitPrice(chosenRow.length, withCabinet) * qty : 0;
@@ -455,7 +453,6 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
 
                     {result.atMinimum && override === null && <p className="calc-note">{c.atMinimumNote}</p>}
                     {belowRequired && <p className="calc-note calc-note-warn">{c.belowRequiredNote}</p>}
-                    {loaExceedsApproval && <p className="calc-note">{c.loaNote}</p>}
 
                     {/* Halvmeteren som også dekker behovet, på forespørsel */}
                     {result.halfStep !== null && recommended && chosenLength !== result.halfStep && (

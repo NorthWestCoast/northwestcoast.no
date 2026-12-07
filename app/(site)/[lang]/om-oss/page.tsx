@@ -7,7 +7,8 @@ import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import Nav from '@/components/nav';
 import Wave from '@/components/wave';
 import Footer from '@/components/footer';
-import { ORG } from '@/lib/site';
+import { FOUNDERS, ORG } from '@/lib/site';
+import { RENDER_BG } from '@/lib/gallery-images';
 import type { Dict } from '@/lib/dictionaries/no';
 import { DEFAULT_LANG, getDict, isLang, localePath, pageMetadata } from '@/lib/i18n';
 
@@ -33,12 +34,6 @@ const SUPPLIERS: Supplier[] = [
   { key: 'mesterplast', name: 'Mesterplast', url: 'https://www.mesterplast.no' },
   { key: 'sula', name: 'Sula Bedriftstjeneste' },
   { key: 'haram', name: 'Haram Industrier' },
-];
-
-const FOUNDERS = [
-  { name: 'Kristian Bjarne Dyb', initials: 'KD', email: 'kristian@astep.no', phone: false },
-  { name: 'Arve Toven', initials: 'AT', email: 'arve@astep.no', phone: true },
-  { name: 'Tor Arne Reitan', initials: 'TR', email: 'tor@astep.no', phone: false },
 ];
 
 export default async function OmOssPage({
@@ -77,10 +72,10 @@ export default async function OmOssPage({
 
           <div className="product-img">
             <Image
-              src="/images/ladder-folded.png"
+              src="/images/argostep-foldet.jpg"
               alt={a.production.imageAlt}
               fill sizes="(max-width: 960px) 100vw, 50vw"
-              style={{ objectFit: 'contain', padding: '1.5rem' }}
+              style={{ objectFit: 'contain', background: RENDER_BG }}
               priority
             />
           </div>
@@ -133,26 +128,31 @@ export default async function OmOssPage({
           <ul className="founder-grid">
             {FOUNDERS.map((f) => (
               <li className="founder-card" key={f.email}>
-                <div className="founder-initials" aria-hidden="true">{f.initials}</div>
-                <h3>{f.name}</h3>
-                <p className="founder-role">{a.founders.role}</p>
-                <div className="founder-contact">
-                  <a
-                    href={`mailto:${f.email}`}
-                    className="plausible-event-name=Lead:+Email+click plausible-event-source=om-oss"
-                  >
-                    <Mail size={15} strokeWidth={1.6} aria-hidden="true" />
-                    {f.email}
-                  </a>
-                  {f.phone && (
+                {/* Tom alt: navnet står rett ved bildet. */}
+                <div className="founder-photo">
+                  <Image src={f.photo} alt="" fill sizes="8rem" style={{ objectFit: 'cover' }} />
+                </div>
+                <div className="founder-info">
+                  <h3>{f.name}</h3>
+                  <p className="founder-role">{a.founders.role}</p>
+                  <div className="founder-contact">
                     <a
-                      href={`tel:${ORG.phone}`}
-                      className="plausible-event-name=Lead:+Phone+click plausible-event-source=om-oss"
+                      href={`mailto:${f.email}`}
+                      className="plausible-event-name=Lead:+Email+click plausible-event-source=om-oss"
                     >
-                      <Phone size={15} strokeWidth={1.6} aria-hidden="true" />
-                      {ORG.phoneDisplay}
+                      <Mail size={15} strokeWidth={1.6} aria-hidden="true" />
+                      {f.email}
                     </a>
-                  )}
+                    {f.phone && (
+                      <a
+                        href={`tel:${ORG.phone}`}
+                        className="plausible-event-name=Lead:+Phone+click plausible-event-source=om-oss"
+                      >
+                        <Phone size={15} strokeWidth={1.6} aria-hidden="true" />
+                        {ORG.phoneDisplay}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </li>
             ))}

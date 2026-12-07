@@ -2,7 +2,7 @@ import type { LocalizedArticle } from './articles';
 import type { FaqEntry } from './faq';
 import { getDict, LANGS, localePath, SITE_NAME, SITE_URL, type Lang } from './i18n';
 import type { PriceTable } from './pricing';
-import { CONFIRMED_SOCIAL_URLS, ORG } from './site';
+import { CONFIRMED_SOCIAL_URLS, FOUNDERS, ORG } from './site';
 
 /**
  * Strukturert data (JSON-LD) for søkemotorer og AI-assistenter. Alt her er
@@ -71,11 +71,7 @@ export function organizationLd(lang: Lang = 'no') {
       addressLocality: ORG.city,
       addressCountry: ORG.country,
     },
-    founder: [
-      { '@type': 'Person', name: 'Kristian B. Dyb' },
-      { '@type': 'Person', name: 'Arve Toven' },
-      { '@type': 'Person', name: 'Tor Arne Reitan' },
-    ],
+    founder: FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, image: abs(f.photo) })),
     brand: { '@type': 'Brand', name: 'Argostep' },
     contactPoint: {
       '@type': 'ContactPoint',
@@ -132,7 +128,7 @@ export function productLd(lang: Lang, table: PriceTable) {
         '@type': 'PropertyValue',
         name: key,
         value: val,
-        // Godkjenningen gjelder norske fartøy under 15 meter: si det her også.
+        // Hvem godkjenningen gjelder for står på kortet: si det her også.
         ...(key === t.product.specs.approval.key ? { description: t.certs.cards.nma.sub } : {}),
       })),
       {
@@ -314,7 +310,7 @@ export function model3dLd(lang: Lang) {
     encoding: [
       {
         '@type': 'MediaObject',
-        contentUrl: abs('/3d-models/leider-compressed-v2.glb'),
+        contentUrl: abs('/3d-models/leider-uten-stang.glb'),
         encodingFormat: 'model/gltf-binary',
       },
     ],

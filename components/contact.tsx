@@ -1,15 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Landmark, Mail, MapPin, Phone, User } from 'lucide-react';
+import Image from 'next/image';
+import { Landmark, Mail, MapPin, Phone } from 'lucide-react';
 import { useLang, useT } from '@/components/lang-provider';
 import { track } from '@/lib/analytics';
-
-const TEAM = [
-  { name: 'Kristian B. Dyb', email: 'kristian@astep.no' },
-  { name: 'Arve Toven',      email: 'arve@astep.no' },
-  { name: 'Tor Arne Reitan', email: 'tor@astep.no' },
-];
+import { FOUNDERS } from '@/lib/site';
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -97,10 +93,12 @@ export default function Contact() {
           <div className="team-mini">
             <p className="team-mini-label">{t.contact.founders}</p>
             <div className="team-list">
-              {TEAM.map((member) => (
+              {FOUNDERS.map((member) => (
                 <div className="team-member" key={member.email}>
-                  <div className="team-avatar"><User size={16} strokeWidth={1.6} /></div>
-                  <div className="team-name">{member.name}</div>
+                  <div className="team-avatar">
+                    <Image src={member.photo} alt="" fill sizes="3.5rem" style={{ objectFit: 'cover' }} />
+                  </div>
+                  <div className="team-name">{member.shortName}</div>
                   <div className="team-email">{member.email}</div>
                 </div>
               ))}

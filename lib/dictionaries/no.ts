@@ -181,8 +181,6 @@ export const no = {
       renderHanging: { alt: 'Argostep livbåtleider foldet sammen og hengt opp i festet', label: 'Foldet i festet' },
       renderFolded: { alt: 'Argostep livbåtleider foldet sammen til en kompakt pakke', label: 'Sammenfoldet' },
       renderSteps: { alt: 'Nærbilde av trinnene på Argostep livbåtleider', label: 'Trinn – nærbilde' },
-      full: { alt: 'Full utfelling', label: 'Full Utfelling' },
-      folded: { alt: 'Foldet', label: 'Ultrakompakt – Foldet' },
       folded2: { alt: 'Leider foldet', label: 'Kompakt sammenfoldet' },
       cabinet: { alt: 'Oppbevaringsskap', label: 'Oppbevaringsskap' },
       cabinetOpen: { alt: 'Åpen kasse', label: 'Innvendig lagringsskap' },
@@ -227,13 +225,13 @@ export const no = {
     sub: 'Argostep er bygget etter de høyeste standarder – og vi sikter alltid mot å overgå dem.',
     cards: {
       iso: { title: 'ISO 799-1:2019', sub: 'Sertifisert for skip og maritim teknologi' },
-      nma: { title: 'Sjøfartsdirektoratet', sub: 'Godkjent for norske fartøy under 15 meter' },
+      nma: { title: 'Sjøfartsdirektoratet', sub: 'Godkjent for norske skip' },
       solas: { title: 'SOLAS-kompatibel', sub: 'Oppfyller internasjonale sikkerhetskrav' },
     },
     vesselsLabel: 'Egnet for',
     vessels: {
-      fishing: 'Fiskefartøy under 15m',
-      service: 'Servicefartøy under 15m',
+      fishing: 'Fiskefartøy',
+      service: 'Servicefartøy',
       cargo: 'Mindre lasteskip',
       passenger: 'Passasjerfartøy',
     },
@@ -362,7 +360,7 @@ export const no = {
 
   product: {
     answerTitle: 'Hva er Argostep?',
-    answerBody: 'Argostep er en lett, modulær entrings- og livbåtleider i glassfiberarmert plast fra NorthWestCoast. Den er testet etter ISO 799-1:2019, godkjent av Sjøfartsdirektoratet for norske fartøy under 15 meter, og leveres i standardlengder fra 2 til 15 meter. Slitte trinn kan byttes enkeltvis, og leideren monteres uten spesialverktøy.',
+    answerBody: 'Argostep er en lett, modulær entrings- og livbåtleider i glassfiberarmert plast fra NorthWestCoast. Den er testet etter ISO 799-1:2019, godkjent av Sjøfartsdirektoratet for norske skip, og leveres i standardlengder fra 2 til 15 meter. Slitte trinn kan byttes enkeltvis, og leideren monteres uten spesialverktøy.',
     lengthTitle: 'Hvilken lengde trenger fartøyet mitt?',
     lengthBody: 'Lengden avhenger av fribordet, høyden opp til festepunktet og hvor langt leideren skal nå under vannlinjen. Legg inn målene i leiderkalkulatoren, så får du anbefalt lengde og kan bestille den direkte.',
     lengthCta: 'Åpne leiderkalkulatoren →',
@@ -499,7 +497,7 @@ export const no = {
     vesselType: 'Fartøystype',
     vesselTypeOther: 'Annet fartøy',
     loa: 'Lengde overalt (LOA)',
-    loaHelp: 'Brukes bare til å sjekke hvilken godkjenning som gjelder.',
+    loaHelp: 'Valgfritt. Følger med bestillingen, så vi vet hvilket fartøy leideren skal til.',
 
     measureHeading: 'Mål',
     freeboard: 'Fribord til innstigningsdekk',
@@ -541,8 +539,6 @@ export const no = {
     tooLongBody:
       'Behovet er større enn den lengste standardleideren på 15 meter. Ta kontakt, så setter vi sammen en løsning for fartøyet.',
     atMinimumNote: 'Behovet dekkes av den korteste leideren i sortimentet.',
-    loaNote:
-      'Godkjenningen fra Sjøfartsdirektoratet som er omtalt her gjelder fartøy under 15 meter. Ta kontakt, så bekrefter vi hva som gjelder for ditt fartøy.',
     belowRequiredNote: 'Denne lengden er kortere enn det utregningen krever.',
 
     halfName: (length: string) => `Argostep – ${length} m`,

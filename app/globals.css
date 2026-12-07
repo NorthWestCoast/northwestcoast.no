@@ -1709,18 +1709,14 @@ footer {
 }
 
 .team-avatar {
+  position: relative;
   width: 3.5rem;
   height: 3.5rem;
   border-radius: var(--r-md);
   overflow: hidden;
-  border: 2px solid var(--green);
+  border: 1.5px solid var(--green);
   margin: 0 auto 0.4rem;
   background: var(--navy-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--green);
-  font-size: 1.2rem;
 }
 
 .team-name {
@@ -1731,6 +1727,12 @@ footer {
 .team-email {
   font-size: 0.7rem;
   color: var(--text-muted);
+}
+
+/* De smaleste telefonene: alle tre på én rad. */
+@media (max-width: 380px) {
+  .team-list { gap: 0.5rem; justify-content: space-between; }
+  .team-email { font-size: 0.64rem; }
 }
 
 /* ── FAQ FULL PAGE ── */
@@ -5285,19 +5287,15 @@ a.supplier-card:focus-visible { border-color: var(--green-dark); }
   border-radius: var(--r-lg);
 }
 
-.founder-initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.2rem;
-  height: 3.2rem;
-  margin-bottom: 1.1rem;
-  border: 1.5px solid var(--green);
+.founder-photo {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
   border-radius: var(--r-md);
-  font-family: var(--font-playfair), 'Playfair Display', serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--green);
+  background: var(--navy-light);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .founder-card h3 {
@@ -5337,6 +5335,41 @@ a.supplier-card:focus-visible { border-color: var(--green-dark); }
 
 .founder-contact a:hover { color: var(--green); }
 .founder-contact svg { flex-shrink: 0; color: var(--green); }
+
+.founder-info { min-width: 0; }
+
+/* Smalere enn tre kolonner: bildet ved siden av teksten, så kortene ikke
+   blir brede og tomme. Med god plass står kontaktinfoen til høyre. */
+@media (max-width: 960px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+  .founder-card { display: flex; align-items: center; gap: 1.6rem; }
+  .founder-photo { flex-shrink: 0; width: 7.5rem; height: 7.5rem; margin-bottom: 0; }
+  .founder-info { flex: 1; }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .founder-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: center;
+  }
+  .founder-info h3 { grid-column: 1; grid-row: 1; }
+  .founder-role { grid-column: 1; grid-row: 2; margin-bottom: 0; }
+  .founder-contact { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+@media (max-width: 580px) {
+  .founder-card { padding: 1.25rem; gap: 1.1rem; }
+  .founder-photo { width: 5.5rem; height: 5.5rem; }
+  .founder-card h3 { font-size: 1.15rem; }
+  .founder-role { margin-bottom: 0.8rem; }
+}
+
+/* De smaleste telefonene: bildet over teksten igjen, så e-posten får plass. */
+@media (max-width: 359px) {
+  .founder-card { flex-direction: column; align-items: flex-start; }
+}
 
 /* Om oss: støttespillere */
 .supporters { background: var(--sand); }
@@ -5430,8 +5463,7 @@ a.supplier-card:focus-visible { border-color: var(--green-dark); }
   }
   .range-intro { position: static; }
   .photo-trio { height: 380px; }
-  .info-cards,
-  .founder-grid { grid-template-columns: 1fr; }
+  .info-cards { grid-template-columns: 1fr; }
   .supporters-grid { grid-template-columns: 1fr; gap: 2rem; }
   .supplier-block { margin-top: 3rem; }
   .supplier-grid { grid-template-columns: 1fr 1fr; }

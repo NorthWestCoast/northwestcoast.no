@@ -46,8 +46,6 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   { src: '/images/argostep-foldet-opphengt.jpg', key: 'renderHanging',  tag: 'ladder', render: true },
   { src: '/images/argostep-foldet.jpg',          key: 'renderFolded',   tag: 'ladder', render: true },
   { src: '/images/argostep-trinn.jpg',           key: 'renderSteps',    tag: 'ladder', render: true },
-  { src: '/images/ladder-full.png',              key: 'full',           tag: 'ladder', contain: true },
-  { src: '/images/ladder-folded.png',            key: 'folded',         tag: 'ladder', contain: true },
   { src: '/images/leider_folded.jpg',            key: 'folded2',        tag: 'ladder' },
   { src: '/images/leider_cabinet.jpg',           key: 'cabinet',        tag: 'storage' },
   { src: '/images/leider_cabinet2.jpg',          key: 'cabinetOpen',    tag: 'storage' },
