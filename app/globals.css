@@ -1709,18 +1709,14 @@ footer {
 }
 
 .team-avatar {
+  position: relative;
   width: 3.5rem;
   height: 3.5rem;
   border-radius: var(--r-md);
   overflow: hidden;
-  border: 2px solid var(--green);
+  border: 1.5px solid var(--green);
   margin: 0 auto 0.4rem;
   background: var(--navy-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--green);
-  font-size: 1.2rem;
 }
 
 .team-name {
@@ -5285,19 +5281,15 @@ a.supplier-card:focus-visible { border-color: var(--green-dark); }
   border-radius: var(--r-lg);
 }
 
-.founder-initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.2rem;
-  height: 3.2rem;
-  margin-bottom: 1.1rem;
-  border: 1.5px solid var(--green);
+.founder-photo {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
   border-radius: var(--r-md);
-  font-family: var(--font-playfair), 'Playfair Display', serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--green);
+  background: var(--navy-light);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .founder-card h3 {

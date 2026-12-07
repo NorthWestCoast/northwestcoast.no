@@ -117,6 +117,36 @@ export const ORG = {
 } as const;
 
 /**
+ * Grunnleggerne, i samme rekkefølge overalt: /om-oss, kontaktseksjonen og
+ * JSON-LD. Bildene er de samme filene som lå på den gamle siden
+ * (northwestcoast.no/static/images/<Navn>.jpg), 450×450 uten EXIF.
+ * `phone` viser selskapets nummer (ORG.phone) under den som tar telefonen.
+ */
+export const FOUNDERS = [
+  {
+    name: 'Kristian Bjarne Dyb',
+    shortName: 'Kristian B. Dyb',
+    email: 'kristian@astep.no',
+    photo: '/images/grunnleggere/kristian-bjarne-dyb.jpg',
+    phone: false,
+  },
+  {
+    name: 'Arve Toven',
+    shortName: 'Arve Toven',
+    email: 'arve@astep.no',
+    photo: '/images/grunnleggere/arve-toven.jpg',
+    phone: true,
+  },
+  {
+    name: 'Tor Arne Reitan',
+    shortName: 'Tor Arne Reitan',
+    email: 'tor@astep.no',
+    photo: '/images/grunnleggere/tor-arne-reitan.jpg',
+    phone: false,
+  },
+] as const;
+
+/**
  * Hvor lenge lenken og koden i en innloggings-e-post virker, i minutter.
  * Tekstene i e-postene og på innloggingssiden bruker tallet. Selve grensen
  * settes i Supabase (Authentication → Sign In / Providers → Email → «Email

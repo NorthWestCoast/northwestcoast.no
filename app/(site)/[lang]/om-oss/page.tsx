@@ -7,7 +7,7 @@ import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import Nav from '@/components/nav';
 import Wave from '@/components/wave';
 import Footer from '@/components/footer';
-import { ORG } from '@/lib/site';
+import { FOUNDERS, ORG } from '@/lib/site';
 import type { Dict } from '@/lib/dictionaries/no';
 import { DEFAULT_LANG, getDict, isLang, localePath, pageMetadata } from '@/lib/i18n';
 
@@ -33,12 +33,6 @@ const SUPPLIERS: Supplier[] = [
   { key: 'mesterplast', name: 'Mesterplast', url: 'https://www.mesterplast.no' },
   { key: 'sula', name: 'Sula Bedriftstjeneste' },
   { key: 'haram', name: 'Haram Industrier' },
-];
-
-const FOUNDERS = [
-  { name: 'Kristian Bjarne Dyb', initials: 'KD', email: 'kristian@astep.no', phone: false },
-  { name: 'Arve Toven', initials: 'AT', email: 'arve@astep.no', phone: true },
-  { name: 'Tor Arne Reitan', initials: 'TR', email: 'tor@astep.no', phone: false },
 ];
 
 export default async function OmOssPage({
@@ -133,7 +127,10 @@ export default async function OmOssPage({
           <ul className="founder-grid">
             {FOUNDERS.map((f) => (
               <li className="founder-card" key={f.email}>
-                <div className="founder-initials" aria-hidden="true">{f.initials}</div>
+                {/* Tom alt: navnet står rett under bildet. */}
+                <div className="founder-photo">
+                  <Image src={f.photo} alt="" fill sizes="8rem" style={{ objectFit: 'cover' }} />
+                </div>
                 <h3>{f.name}</h3>
                 <p className="founder-role">{a.founders.role}</p>
                 <div className="founder-contact">
