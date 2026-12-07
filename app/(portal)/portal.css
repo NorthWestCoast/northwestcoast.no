@@ -562,6 +562,12 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
   .pt-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pt-form-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 900px) {
+  .pt-form-row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Datablad: fire tekstfelt per linje, uten ekstra luft rundt tabellen. */
+.pt-spec-table td { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+.pt-spec-table .pt-input { width: 100%; }
 .pt-field { display: grid; gap: 0.3rem; min-width: 0; }
 .pt-field > label, .pt-label { font-size: 0.84rem; font-weight: 600; }
 .pt-field small { color: var(--pt-muted); font-size: 0.8rem; }

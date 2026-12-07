@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getArticles } from '@/lib/posts';
+import { getCatalog } from '@/lib/catalog';
+import { datasheetSlug } from '@/lib/datasheet';
 import { SITE_URL } from '@/lib/site';
 import { LANGS, buildAlternates, localePath } from '@/lib/i18n';
 
@@ -62,7 +64,7 @@ const modified = (a: { modifiedAt: string | null; date: string }) =>
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await getArticles('no');
+  const [articles, { cabinets }] = await Promise.all([getArticles('no'), getCatalog()]);
 
   // Bare offentlige sider. Innlogging og de innloggede områdene (/logg-inn,
   // /minside, /admin, /produksjon, /los) hører ikke hjemme her.
@@ -84,6 +86,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         [...new Set([a.image, ...a.images].map(absImage))].slice(0, 20),
       ),
     ),
+    // Databladene for skapene (som i tabellen på /produkter).
+    ...cabinets
+      .filter((c) => c.fitsLengths.length > 0)
+      .flatMap((c) => entries(`/produkter/${datasheetSlug(c.productNumber)}`, 0.5, 'monthly')),
     // Personvernerklæringen finnes bare på norsk.
     { url: `${SITE_URL}/personvern`, changeFrequency: 'yearly', priority: 0.3 },
   ];

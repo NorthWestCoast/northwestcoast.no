@@ -96,7 +96,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     },
     {
       title: 'Innhold',
-      items: [...MEDIA_ITEMS, { href: '/admin/priser', label: 'Produkter og priser', icon: 'prices' }],
+      items: [
+        ...MEDIA_ITEMS,
+        { href: '/admin/priser', label: 'Produkter og priser', icon: 'prices' },
+        { href: '/admin/datablad', label: 'Datablad', icon: 'doc' },
+      ],
     },
     {
       title: 'Oppsett',

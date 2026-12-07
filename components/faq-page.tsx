@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { answerParagraphs, type FaqCategory, type FaqEntry } from '@/lib/faq';
+import { plainAnswer, type FaqCategory, type FaqEntry } from '@/lib/faq';
 import { useLang, useT } from '@/components/lang-provider';
+import FaqAnswer from '@/components/faq-answer';
 import { track } from '@/lib/analytics';
 
 const CATEGORIES: (FaqCategory | 'all')[] = [
@@ -27,7 +28,7 @@ export default function FaqPageContent({ items }: { items: FaqEntry[] }) {
     const matchCat = category === 'all' || item.category === category;
     const q = search.toLowerCase();
     const matchSearch =
-      !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+      !q || item.q.toLowerCase().includes(q) || plainAnswer(item.a).toLowerCase().includes(q);
     return matchCat && matchSearch;
   });
 
@@ -92,9 +93,7 @@ export default function FaqPageContent({ items }: { items: FaqEntry[] }) {
                   {item.q}
                   <span className="fi-icon">+</span>
                 </summary>
-                {answerParagraphs(item.a).map((part, index) => (
-                  <p className="fa" key={index}>{part}</p>
-                ))}
+                <FaqAnswer answer={item.a} />
               </details>
             ))
           )}

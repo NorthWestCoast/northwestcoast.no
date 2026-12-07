@@ -1,7 +1,8 @@
 import type { LocalizedArticle } from './articles';
-import type { FaqEntry } from './faq';
+import { plainAnswer, type FaqEntry } from './faq';
 import { getDict, LANGS, localePath, SITE_NAME, SITE_URL, type Lang } from './i18n';
-import type { PriceTable } from './pricing';
+import type { CabinetRow, PriceTable } from './pricing';
+import { localSpecs } from './datasheet';
 import { CONFIRMED_SOCIAL_URLS, FOUNDERS, ORG } from './site';
 
 /**
@@ -183,7 +184,7 @@ export function faqLd(lang: Lang, items: FaqEntry[]) {
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
+      acceptedAnswer: { '@type': 'Answer', text: plainAnswer(item.a) },
     })),
   };
 }
@@ -268,6 +269,51 @@ export function cabinetLd(lang: Lang, table: PriceTable) {
       url: abs(localePath(lang, '/bestill')),
       seller: { '@id': ORG_ID },
     },
+  };
+}
+
+/**
+ * Databladet for ett skap: navn, produktnummer, mål og vekt som QuantitativeValue
+ * (UN/CEFACT-koder), øvrige linjer som PropertyValue. Bare tall som er lagt inn.
+ */
+export function cabinetDatasheetLd(lang: Lang, cabinet: CabinetRow, path: string) {
+  const t = getDict(lang);
+  const sheet = cabinet.datasheet;
+  const qv = (value: number | null | undefined, unitCode: string) =>
+    value ? { '@type': 'QuantitativeValue', value, unitCode } : undefined;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: t.datasheet.title(cabinet.model),
+    sku: cabinet.productNumber,
+    description: cabinet.description || t.products.storage.desc,
+    image: [abs('/images/leider_cabinet.jpg'), abs('/images/leider_cabinet2.jpg')],
+    brand: { '@type': 'Brand', name: 'Argostep' },
+    isAccessoryOrSparePartFor: { '@id': PRODUCT_ID },
+    url: abs(localePath(lang, path)),
+    weight: qv(sheet?.weightKg, 'KGM'),
+    height: qv(sheet?.heightMm, 'MMT'),
+    width: qv(sheet?.widthMm, 'MMT'),
+    depth: qv(sheet?.depthMm, 'MMT'),
+    additionalProperty: sheet?.specs.length
+      ? localSpecs(sheet.specs, lang).map((row) => ({ '@type': 'PropertyValue', name: row.label, value: row.value }))
+      : undefined,
+    offers: cabinet.onRequest
+      ? undefined
+      : {
+          '@type': 'Offer',
+          price: cabinet.price,
+          priceCurrency: 'NOK',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: cabinet.price,
+            priceCurrency: 'NOK',
+            valueAddedTaxIncluded: false,
+          },
+          url: abs(localePath(lang, '/bestill')),
+          seller: { '@id': ORG_ID },
+        },
   };
 }
 

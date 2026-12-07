@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { CUSTOM_PRODUCT_NUMBER, PRICE_TABLE, type CabinetRow, type PriceRow, type PriceTable } from './pricing';
+import { datasheetFrom } from './datasheet';
 import { SUPABASE_ANON_KEY, SUPABASE_URL, noteSupabaseMissing, supabaseConfigured } from './supabase/config';
 
 /**
@@ -24,10 +25,17 @@ type ProductRow = {
   price_on_request: boolean;
   cabinet_product_id: string | null;
   active: boolean;
+  description?: string | null;
+  // Databladet (lib/datasheet.ts).
+  weight_kg?: number | null;
+  height_mm?: number | null;
+  width_mm?: number | null;
+  depth_mm?: number | null;
+  specs?: unknown;
 };
 
 const COLUMNS =
-  'id, product_number, name, kind, length_m, steps, price_nok, price_on_request, cabinet_product_id, active';
+  'id, product_number, name, kind, length_m, steps, price_nok, price_on_request, cabinet_product_id, active, description, weight_kg, height_mm, width_mm, depth_mm, specs';
 
 /** Skapmodellen uten «Oppbevaringsskap »-prefikset, f.eks. «ASC-LC3-5». */
 const cabinetModel = (name: string) => name.replace(/^Oppbevaringsskap\s+/i, '').trim();
@@ -53,6 +61,7 @@ export function buildPriceTable(products: ProductRow[]): PriceTable {
         cabinetNumber: usable?.product_number ?? '',
         cabinetName: usable ? cabinetModel(usable.name) : '',
         cabinetPrice: usable?.price_nok ?? 0,
+        weightKg: datasheetFrom(ladder).weightKg,
       };
     })
     .sort((a, b) => a.length - b.length);
@@ -74,6 +83,8 @@ export function buildCabinets(products: ProductRow[]): CabinetRow[] {
       model: cabinetModel(cabinet.name),
       price: cabinet.price_nok,
       onRequest: cabinet.price_on_request || undefined,
+      description: cabinet.description?.trim() || null,
+      datasheet: datasheetFrom(cabinet),
       fitsLengths: ladders
         .filter((ladder) => ladder.cabinet_product_id === cabinet.id)
         .map((ladder) => Number(ladder.length_m))
@@ -143,7 +154,9 @@ const cached = unstable_cache(
     if (!supabaseConfigured) throw new Error('Supabase er ikke konfigurert.');
     return fetchPriceTable(anonClient());
   },
-  ['price-table'],
+  // Nøkkelen byttes når formen på dataene endres, så et gammelt mellomlager
+  // ikke blir brukt etter en utrulling.
+  ['price-table-v2'],
   // Kaster vi, lagres ingenting – reserven blir altså aldri mellomlagret.
   { tags: [CATALOG_TAG], revalidate: 3600 },
 );
@@ -153,7 +166,7 @@ const cachedCatalog = unstable_cache(
     if (!supabaseConfigured) throw new Error('Supabase er ikke konfigurert.');
     return fetchCatalog(anonClient());
   },
-  ['catalog'],
+  ['catalog-v2'],
   { tags: [CATALOG_TAG], revalidate: 3600 },
 );
 

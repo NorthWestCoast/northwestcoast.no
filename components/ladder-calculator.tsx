@@ -19,6 +19,11 @@ import type { VesselHit } from '@/lib/vessel-lookup';
 
 type VesselType = 'fishing' | 'service' | 'cargo' | 'passenger' | 'other';
 
+/** Feltene som kan fylles ut fra fartøyregisteret, og målene brukeren setter selv. */
+type Field = 'name' | 'imo' | 'type' | 'loa' | 'beam' | 'freeboard' | 'mount';
+/** Målene. Registeret kjenner bare bredden; fribord og monteringshøyde må måles om bord. */
+const MEASURES: readonly Field[] = ['freeboard', 'mount', 'beam'];
+
 /** Tomt felt skal vise tom input, ikke 0 – derfor holdes målene som tekst. */
 const toNumber = (value: string) => {
   const parsed = Number.parseFloat(value.replace(',', '.'));
@@ -54,6 +59,10 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
   const [loa, setLoa] = useState('');
   /** Satt når feltene er fylt ut fra registeret. `width` sier om bredden fulgte med. */
   const [fetched, setFetched] = useState<{ width: boolean } | null>(null);
+  /** Feltene som fortsatt har verdien fra registeret. Endres et felt, faller det ut. */
+  const [fromRegister, setFromRegister] = useState<ReadonlySet<Field>>(new Set());
+  /** Målene brukeren har endret selv etter at fartøyet ble valgt. */
+  const [edited, setEdited] = useState<ReadonlySet<Field>>(new Set());
 
   // Valg
   const [override, setOverride] = useState<number | null>(null);
@@ -82,7 +91,49 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
     // Registeret inneholder bare merkeregistrerte fiskefartøy.
     setVesselType('fishing');
     setFetched({ width: Boolean(hit.width) });
+    setFromRegister(
+      new Set<Field>([
+        'name',
+        'type',
+        ...(hit.imo ? (['imo'] as const) : []),
+        ...(hit.length ? (['loa'] as const) : []),
+        ...(hit.width ? (['beam'] as const) : []),
+      ]),
+    );
+    setEdited(new Set());
   }
+
+  /** Kalles når brukeren endrer et felt: verdien er ikke lenger registerets. */
+  function touch(field: Field) {
+    setFromRegister((prev) => {
+      if (!prev.has(field)) return prev;
+      const next = new Set(prev);
+      next.delete(field);
+      return next;
+    });
+    setEdited((prev) => (prev.has(field) ? prev : new Set(prev).add(field)));
+  }
+
+  /** Etter et oppslag: hentet fra registeret, eller et mål brukeren må sette selv. */
+  function fieldState(field: Field): 'register' | 'yourself' | null {
+    if (!fetched) return null;
+    if (fromRegister.has(field)) return 'register';
+    if (MEASURES.includes(field) && !edited.has(field)) return 'yourself';
+    return null;
+  }
+
+  const fieldClass = (field: Field, base = 'calc-field') => {
+    const state = fieldState(field);
+    return state ? `${base} calc-${state}` : base;
+  };
+
+  const tag = (field: Field) => {
+    const state = fieldState(field);
+    if (!state) return null;
+    return (
+      <span className={`calc-tag calc-tag-${state}`}>{state === 'register' ? c.tagRegister : c.tagYourself}</span>
+    );
+  };
 
   const beamValue = toNumber(beam);
   const hasBeam = beamValue > 0;
@@ -208,23 +259,23 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
                 `${c.autofilled} ${c.registerName}. ${fetched.width ? '' : `${c.fetchedNoWidth} `}${c.fetchedCheck}`}
             </p>
 
-            <div className="calc-field">
-              <label htmlFor="calc-vessel">{c.vesselName}</label>
+            <div className={fieldClass('name')}>
+              <label htmlFor="calc-vessel">{c.vesselName}{tag('name')}</label>
               <input
                 id="calc-vessel"
                 type="text"
                 value={vesselName}
-                onChange={(e) => setVesselName(e.target.value)}
+                onChange={(e) => { setVesselName(e.target.value); touch('name'); }}
                 placeholder={c.vesselNamePlaceholder}
               />
             </div>
-            <div className="calc-field">
-              <label htmlFor="calc-imo">{c.imo}</label>
+            <div className={fieldClass('imo')}>
+              <label htmlFor="calc-imo">{c.imo}{tag('imo')}</label>
               <input
                 id="calc-imo"
                 type="text"
                 value={imo}
-                onChange={(e) => setImo(e.target.value)}
+                onChange={(e) => { setImo(e.target.value); touch('imo'); }}
                 placeholder={c.imoPlaceholder}
                 inputMode="numeric"
                 aria-invalid={imoBad}
@@ -234,9 +285,13 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
                 {imoBad ? c.imoInvalid : imoOk ? c.imoValid : ''}
               </p>
             </div>
-            <div className="calc-field">
-              <label htmlFor="calc-type">{c.vesselType}</label>
-              <select id="calc-type" value={vesselType} onChange={(e) => setVesselType(e.target.value as VesselType)}>
+            <div className={fieldClass('type')}>
+              <label htmlFor="calc-type">{c.vesselType}{tag('type')}</label>
+              <select
+                id="calc-type"
+                value={vesselType}
+                onChange={(e) => { setVesselType(e.target.value as VesselType); touch('type'); }}
+              >
                 <option value="fishing">{t.certs.vessels.fishing}</option>
                 <option value="service">{t.certs.vessels.service}</option>
                 <option value="cargo">{t.certs.vessels.cargo}</option>
@@ -244,9 +299,9 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
                 <option value="other">{c.vesselTypeOther}</option>
               </select>
             </div>
-            <div className="calc-field">
+            <div className={fieldClass('loa')}>
               <label htmlFor="calc-loa">
-                {c.loa} <span className="calc-unit">({c.metres})</span>
+                {c.loa} <span className="calc-unit">({c.metres})</span>{tag('loa')}
               </label>
               <input
                 id="calc-loa"
@@ -255,7 +310,7 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
                 min="0"
                 step="0.01"
                 value={loa}
-                onChange={(e) => setLoa(e.target.value)}
+                onChange={(e) => { setLoa(e.target.value); touch('loa'); }}
                 aria-describedby="calc-loa-help"
               />
               <p id="calc-loa-help" className="calc-help">{c.loaHelp}</p>
@@ -268,9 +323,9 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
           <h2 className="calc-heading">{c.measureHeading}</h2>
 
           <div className="calc-fields">
-            <div className="calc-field calc-field-wide">
+            <div className={fieldClass('freeboard', 'calc-field calc-field-wide')}>
               <label htmlFor="calc-freeboard">
-                {c.freeboard} <span className="calc-unit">(F, {c.metres})</span>
+                {c.freeboard} <span className="calc-unit">(F, {c.metres})</span>{tag('freeboard')}
               </label>
               <input
                 id="calc-freeboard"
@@ -279,15 +334,15 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
                 min="0"
                 step="0.1"
                 value={freeboard}
-                onChange={(e) => setFreeboard(e.target.value)}
+                onChange={(e) => { setFreeboard(e.target.value); touch('freeboard'); }}
                 aria-describedby="calc-freeboard-help"
               />
               <p id="calc-freeboard-help" className="calc-help">{c.freeboardHelp}</p>
             </div>
 
-            <div className="calc-field calc-field-wide">
+            <div className={fieldClass('mount', 'calc-field calc-field-wide')}>
               <label htmlFor="calc-mount">
-                {c.mountHeight} <span className="calc-unit">(h, {c.metres})</span>
+                {c.mountHeight} <span className="calc-unit">(h, {c.metres})</span>{tag('mount')}
               </label>
               <input
                 id="calc-mount"
@@ -296,15 +351,15 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
                 min="0"
                 step="0.1"
                 value={mountHeight}
-                onChange={(e) => setMountHeight(e.target.value)}
+                onChange={(e) => { setMountHeight(e.target.value); touch('mount'); }}
                 aria-describedby="calc-mount-help"
               />
               <p id="calc-mount-help" className="calc-help">{c.mountHeightHelp}</p>
             </div>
 
-            <div className="calc-field calc-field-wide">
+            <div className={fieldClass('beam', 'calc-field calc-field-wide')}>
               <label htmlFor="calc-beam">
-                {c.beam} <span className="calc-unit">(B, {c.metres})</span>
+                {c.beam} <span className="calc-unit">(B, {c.metres})</span>{tag('beam')}
               </label>
               <input
                 id="calc-beam"
@@ -313,7 +368,7 @@ export default function LadderCalculator({ rows }: { rows: PriceTable }) {
                 min="0"
                 step="0.01"
                 value={beam}
-                onChange={(e) => setBeam(e.target.value)}
+                onChange={(e) => { setBeam(e.target.value); touch('beam'); }}
                 aria-describedby="calc-beam-help"
               />
               <p id="calc-beam-help" className="calc-help">{c.beamHelp}</p>
