@@ -884,7 +884,8 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 .pt-fold > .pt-form { padding: 0.2rem 0.9rem 0.9rem; }
 /* To søkefelt side om side med ulik lengde på hjelpeteksten: feltene skal
    stå på linje, ikke strekkes for å fylle høyden til naboen. */
-.pt-form-row > .pt-combo { align-content: start; }
+.pt-form-row > .pt-combo,
+.pt-form-row > .pt-field { align-content: start; }
 /* ── Slutt: Prosjekter, oppbevaringsskap og registeroppslag ── */
 
 /* ── Nyhetsinnlegg: bilder, forhåndsvisning og .md-import ── */
@@ -1379,7 +1380,8 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 .ds-layout { display: grid; gap: 1.25rem; align-items: start; }
 @media (min-width: 900px) {
   .ds-layout { grid-template-columns: 230px minmax(0, 1fr); }
-  .ds-picker { position: sticky; top: 1rem; }
+  /* Lista ruller for seg når den er høyere enn skjermen. */
+  .ds-picker { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
 }
 .ds-main { min-width: 0; container-type: inline-size; }
 .ds-main > .pt-card { margin-bottom: 0; }
@@ -1420,6 +1422,10 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 .ds-dot { flex-shrink: 0; width: 8px; height: 8px; margin-top: 0.45rem; border-radius: 50%; background: #d9a441; }
 .ds-picker a[data-done='true'] .ds-dot { background: var(--pt-green); }
 .ds-picker a[data-hidden='true'] .ds-dot { background: var(--pt-line-strong); }
+.ds-picker a[data-kind='view'] .ds-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--pt-faint); }
+.ds-picker a.ds-picker-compact { padding-top: 0.32rem; padding-bottom: 0.32rem; }
+.ds-picker a.ds-picker-compact .ds-dot { margin-top: 0.4rem; }
+.ds-checks { display: grid; gap: 0.45rem; }
 
 /* Mobil: lista blir en rad man kan sveipe gjennom. */
 @media (max-width: 899px) {
@@ -1470,7 +1476,7 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 /* Ett skap: skjema til venstre, forhåndsvisning til høyre. */
 .ds-editor { display: grid; gap: 1.25rem; }
 /* Skjema og forhåndsvisning side om side når kortet er bredt nok. */
-@container (min-width: 780px) {
+@container (min-width: 960px) {
   .ds-editor { grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); align-items: start; }
   .ds-foot { grid-column: 1 / -1; }
   .ds-preview { position: sticky; top: 1rem; }
@@ -1565,6 +1571,8 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 .ds-preview-table th { width: 42%; font-weight: 500; color: var(--pt-muted); }
 .ds-preview-table td { font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
 .ds-soon { font-weight: 500; color: var(--pt-faint); }
+/* Linjene som står likt på alle leiderne (redigeres ikke her). */
+.ds-preview-table tr.ds-fixed td { font-weight: 500; color: var(--pt-muted); }
 .ds-warn { font-weight: 500; color: var(--pt-amber); }
 
 .ds-foot {

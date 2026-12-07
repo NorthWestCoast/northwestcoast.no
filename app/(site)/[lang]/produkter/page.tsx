@@ -1,7 +1,7 @@
 import JsonLd from '@/components/json-ld';
 import { breadcrumbLd, cabinetLd, productLd, productListLd } from '@/lib/seo';
 import { getCatalog } from '@/lib/catalog';
-import { datasheetSlug, fmtWeight } from '@/lib/datasheet';
+import { datasheetSlug, fmtWeight, ladderSlug } from '@/lib/datasheet';
 import { cabinetAvailable, fitsRange, fmt, type CabinetRow, type PriceTable } from '@/lib/pricing';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -194,7 +194,11 @@ export default async function ProdukterPage({
               <tbody>
                 {table.map((row) => (
                   <tr key={row.length}>
-                    <th scope="row">{row.length} m</th>
+                    <th scope="row">
+                      <Link href={localePath(lang, `/produkter/${ladderSlug(row.length)}`)} className="table-link">
+                        {row.length} m
+                      </Link>
+                    </th>
                     <td className="num">{row.steps > 0 ? row.steps : '–'}</td>
                     <td className="num">
                       {fmtWeight(row.weightKg ?? null, lang) ?? <span className="muted">{p.range.soon}</span>}

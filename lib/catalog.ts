@@ -62,6 +62,8 @@ export function buildPriceTable(products: ProductRow[]): PriceTable {
         cabinetName: usable ? cabinetModel(usable.name) : '',
         cabinetPrice: usable?.price_nok ?? 0,
         weightKg: datasheetFrom(ladder).weightKg,
+        datasheet: datasheetFrom(ladder),
+        description: ladder.description?.trim() || null,
       };
     })
     .sort((a, b) => a.length - b.length);

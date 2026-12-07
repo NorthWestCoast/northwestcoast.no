@@ -966,7 +966,7 @@ export const no = {
       weight: 'Vekt',
       soon: 'Kommer snart',
       overMax: (max: number) => `Over ${max} m`,
-      weightNote: 'Vekttabellen fylles ut etter hvert som lengdene er veid. Trenger du vekten nå, ring oss.',
+      weightNote: 'Trykk på en lengde for å se hele databladet. Vekttabellen fylles ut etter hvert som lengdene er veid; trenger du vekten nå, ring oss.',
     },
     storage: {
       label: 'Oppbevaring',
@@ -1043,6 +1043,28 @@ export const no = {
     questionsSub: 'Ring eller send oss en e-post, så hjelper vi deg å velge riktig modell.',
     call: 'Ring oss',
     printed: (date: string) => `Skrevet ut ${date} fra northwestcoast.no. Prisene er veiledende og oppgitt eks. mva.`,
+    ladder: {
+      title: (length: string) => `Argostep-leider ${length} m`,
+      metaTitle: (length: string) => `Argostep-leider ${length} m: trinn, vekt og pris | NorthWestCoast`,
+      metaDescription: (length: string) =>
+        `Datablad for Argostep-leideren på ${length} meter: antall trinn, vekt, mål, oppbevaringsskap og pris.`,
+      length: 'Lengde',
+      steps: 'Antall trinn',
+      dimensions: 'Mål sammenfoldet (H × B × D)',
+      cabinet: 'Oppbevaringsskap',
+      noCabinet: 'Ta kontakt',
+      // Det samme for alle lengder, hentet fra det nettsiden ellers sier.
+      common: [
+        { label: 'Materiale', value: 'Sprøytestøpt glassfiberarmert plast i trinn og fester' },
+        { label: 'Sertifisert etter', value: 'ISO 799-1:2019' },
+        { label: 'Godkjent av', value: 'Sjøfartsdirektoratet, for norske skip' },
+      ],
+      others: 'Andre lengder',
+      order: 'Bestill leideren →',
+      back: '← Alle lengder',
+      questionsTitle: 'Spørsmål om leideren?',
+      questionsSub: 'Ring eller send oss en e-post, så hjelper vi deg å finne riktig lengde.',
+    },
   },
 
   viewerPage: {

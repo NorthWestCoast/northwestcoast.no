@@ -961,7 +961,7 @@ export const en: Dict = {
       weight: 'Weight',
       soon: 'Coming soon',
       overMax: (max: number) => `Over ${max} m`,
-      weightNote: 'We fill in the weight table as each length is weighed. If you need the weight now, give us a call.',
+      weightNote: 'Click a length to see its full data sheet. We fill in the weight table as each length is weighed; if you need the weight now, give us a call.',
     },
     storage: {
       label: 'Storage',
@@ -1038,6 +1038,27 @@ export const en: Dict = {
     questionsSub: 'Call or email us and we will help you choose the right model.',
     call: 'Call us',
     printed: (date: string) => `Printed ${date} from northwestcoast.no. Prices are indicative and excl. VAT.`,
+    ladder: {
+      title: (length: string) => `Argostep ladder ${length} m`,
+      metaTitle: (length: string) => `Argostep ladder ${length} m: steps, weight and price | NorthWestCoast`,
+      metaDescription: (length: string) =>
+        `Data sheet for the ${length} metre Argostep ladder: number of steps, weight, dimensions, storage cabinet and price.`,
+      length: 'Length',
+      steps: 'Number of steps',
+      dimensions: 'Folded dimensions (H × W × D)',
+      cabinet: 'Storage cabinet',
+      noCabinet: 'Get in touch',
+      common: [
+        { label: 'Material', value: 'Injection-moulded glass-fibre reinforced plastic in steps and fittings' },
+        { label: 'Certified to', value: 'ISO 799-1:2019' },
+        { label: 'Approved by', value: 'Norwegian Maritime Authority, for Norwegian ships' },
+      ],
+      others: 'Other lengths',
+      order: 'Order the ladder →',
+      back: '← All lengths',
+      questionsTitle: 'Questions about the ladder?',
+      questionsSub: 'Call or email us and we will help you find the right length.',
+    },
   },
 
   viewerPage: {

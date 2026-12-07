@@ -32,25 +32,32 @@ const toRow = (spec?: SpecRow): Row => ({
   valueEn: spec?.valueEn ?? '',
 });
 
+type FixedRow = { label: string; value: string; mono?: boolean };
+
 /**
- * Databladet for ett skap i /admin/datablad: mål og vekt, linjer som kan
+ * Databladet for ett produkt i /admin/produkter: mål og vekt, linjer som kan
  * legges til, flyttes og fjernes, og en forhåndsvisning av tabellen slik den
  * står på nettsiden. Feltnavnene er de saveDatasheet() leser.
  */
 export default function DatasheetEditor({
   productId,
-  productNumber,
-  fits,
-  price,
+  before,
+  common = [],
+  after,
+  dimensionsLabel,
+  dimensionsHint,
   initial,
   action,
 }: {
   productId: string;
-  productNumber: string;
-  /** «3–5 m», eller null når ingen aktiv leider hører til skapet. */
-  fits: string | null;
-  /** «9 000 kr» eller «På forespørsel». */
-  price: string;
+  /** Faste linjer før mål og vekt i forhåndsvisningen (produktnummer, lengde …). */
+  before: FixedRow[];
+  /** Linjer som står på alle produkter av samme slag, og som ikke redigeres her. */
+  common?: FixedRow[];
+  /** Faste linjer til slutt (skap, pris). */
+  after: FixedRow[];
+  dimensionsLabel: string;
+  dimensionsHint: string;
   initial: Initial;
   action: (formData: FormData) => Promise<ActionResult>;
 }) {
@@ -143,7 +150,7 @@ export default function DatasheetEditor({
               </label>
             ))}
           </div>
-          <p className="pt-hint">Ytre mål i hele millimeter. Fyll inn alle tre, eller la dem stå tomme.</p>
+          <p className="pt-hint">{dimensionsHint} Hele millimeter. Fyll inn alle tre, eller la dem stå tomme.</p>
         </fieldset>
 
         <fieldset className="ds-section">
@@ -213,8 +220,8 @@ export default function DatasheetEditor({
             <Plus size={15} aria-hidden="true" /> Legg til linje
           </button>
           <p className="pt-hint">
-            Linjene vises i denne rekkefølgen under vekt og mål. Står de engelske feltene tomme, vises den norske
-            teksten på den engelske siden.
+            Linjene vises i denne rekkefølgen under mål og vekt{common.length ? ' og de faste linjene' : ''}. Står de
+            engelske feltene tomme, vises den norske teksten på den engelske siden.
           </p>
         </fieldset>
       </div>
@@ -223,17 +230,23 @@ export default function DatasheetEditor({
         <p className="ds-preview-label">Slik vises det på nettsiden</p>
         <table className="ds-preview-table">
           <tbody>
-            <tr><th scope="row">Produktnummer</th><td className="ds-mono">{productNumber}</td></tr>
-            <tr><th scope="row">Passer leider</th><td>{fits ?? '–'}</td></tr>
+            {before.map((row) => (
+              <tr key={row.label}><th scope="row">{row.label}</th><td className={row.mono ? 'ds-mono' : undefined}>{row.value}</td></tr>
+            ))}
             <tr>
-              <th scope="row">Ytre mål (H × B × D)</th>
+              <th scope="row">{dimensionsLabel}</th>
               <td>{preview.dims ?? (preview.partialDims ? <span className="ds-warn">Mangler et mål</span> : soon)}</td>
             </tr>
             <tr><th scope="row">Vekt</th><td>{preview.weight ?? soon}</td></tr>
+            {common.map((row) => (
+              <tr key={row.label} className="ds-fixed" title="Står likt på alle leiderne"><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+            ))}
             {preview.specs.map((row) => (
               <tr key={row.key}><th scope="row">{row.label}</th><td>{row.value}</td></tr>
             ))}
-            <tr><th scope="row">Pris eks. mva.</th><td>{price}</td></tr>
+            {after.map((row) => (
+              <tr key={row.label}><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+            ))}
           </tbody>
         </table>
       </aside>

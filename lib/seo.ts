@@ -1,8 +1,8 @@
 import type { LocalizedArticle } from './articles';
 import { plainAnswer, type FaqEntry } from './faq';
 import { getDict, LANGS, localePath, SITE_NAME, SITE_URL, type Lang } from './i18n';
-import type { CabinetRow, PriceTable } from './pricing';
-import { localSpecs } from './datasheet';
+import type { PriceTable } from './pricing';
+import { localSpecs, type Datasheet } from './datasheet';
 import { CONFIRMED_SOCIAL_URLS, FOUNDERS, ORG } from './site';
 
 /**
@@ -273,41 +273,58 @@ export function cabinetLd(lang: Lang, table: PriceTable) {
 }
 
 /**
- * Databladet for ett skap: navn, produktnummer, mål og vekt som QuantitativeValue
- * (UN/CEFACT-koder), øvrige linjer som PropertyValue. Bare tall som er lagt inn.
+ * Databladet for ett produkt (skap eller leiderlengde): navn, produktnummer,
+ * mål og vekt som QuantitativeValue (UN/CEFACT-koder), øvrige linjer som
+ * PropertyValue. Bare tall som er lagt inn.
  */
-export function cabinetDatasheetLd(lang: Lang, cabinet: CabinetRow, path: string) {
-  const t = getDict(lang);
-  const sheet = cabinet.datasheet;
+export function datasheetLd(
+  lang: Lang,
+  item: {
+    name: string;
+    sku: string;
+    description: string;
+    images: string[];
+    path: string;
+    sheet?: Datasheet;
+    /** Linjer som står på alle produktene av samme slag (materiale, godkjenning). */
+    common?: { label: string; value: string }[];
+    price: number;
+    onRequest?: boolean;
+    /** Skapet er tilbehør til leideren (isAccessoryOrSparePartFor). */
+    accessory?: boolean;
+  },
+) {
+  const sheet = item.sheet;
   const qv = (value: number | null | undefined, unitCode: string) =>
     value ? { '@type': 'QuantitativeValue', value, unitCode } : undefined;
+  const properties = [...(item.common ?? []), ...(sheet ? localSpecs(sheet.specs, lang) : [])];
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: t.datasheet.title(cabinet.model),
-    sku: cabinet.productNumber,
-    description: cabinet.description || t.products.storage.desc,
-    image: [abs('/images/leider_cabinet.jpg'), abs('/images/leider_cabinet2.jpg')],
+    name: item.name,
+    sku: item.sku,
+    description: item.description,
+    image: item.images.map(abs),
     brand: { '@type': 'Brand', name: 'Argostep' },
-    isAccessoryOrSparePartFor: { '@id': PRODUCT_ID },
-    url: abs(localePath(lang, path)),
+    ...(item.accessory ? { isAccessoryOrSparePartFor: { '@id': PRODUCT_ID } } : {}),
+    url: abs(localePath(lang, item.path)),
     weight: qv(sheet?.weightKg, 'KGM'),
     height: qv(sheet?.heightMm, 'MMT'),
     width: qv(sheet?.widthMm, 'MMT'),
     depth: qv(sheet?.depthMm, 'MMT'),
-    additionalProperty: sheet?.specs.length
-      ? localSpecs(sheet.specs, lang).map((row) => ({ '@type': 'PropertyValue', name: row.label, value: row.value }))
+    additionalProperty: properties.length
+      ? properties.map((row) => ({ '@type': 'PropertyValue', name: row.label, value: row.value }))
       : undefined,
-    offers: cabinet.onRequest
+    offers: item.onRequest
       ? undefined
       : {
           '@type': 'Offer',
-          price: cabinet.price,
+          price: item.price,
           priceCurrency: 'NOK',
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
-            price: cabinet.price,
+            price: item.price,
             priceCurrency: 'NOK',
             valueAddedTaxIncluded: false,
           },

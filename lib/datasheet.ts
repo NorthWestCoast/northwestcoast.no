@@ -2,7 +2,7 @@
  * Produktdatablad: vekt, ytre mål og øvrige data per produkt.
  *
  * Tallene ligger i products-tabellen (weight_kg, height_mm, width_mm,
- * depth_mm og specs) og redigeres i /admin/datablad. Et tomt felt betyr at
+ * depth_mm og specs) og redigeres i /admin/produkter. Et tomt felt betyr at
  * tallet ikke er klart, og nettsiden viser da «kommer snart».
  *
  * Uten importer, så modulen kan brukes på serveren, i klientkomponenter og
@@ -111,6 +111,9 @@ export function fmtDimensions(sheet: Pick<Datasheet, 'heightMm' | 'widthMm' | 'd
   const n = (mm: number) => mm.toLocaleString(locale(lang));
   return `${n(heightMm)} × ${n(widthMm)} × ${n(depthMm)} mm`;
 }
+
+/** Adressedelen til databladet for en leider: «argostep-6m», «argostep-4-5m». */
+export const ladderSlug = (length: number) => `argostep-${String(length).replace('.', '-')}m`;
 
 /** Adressedelen til databladet for et skap: produktnummeret med små bokstaver. */
 export const datasheetSlug = (productNumber: string) =>

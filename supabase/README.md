@@ -148,7 +148,7 @@ slik kolonne: la den stå uten fremmednøkkel, eller rett alle oppslagene til
   400-063 er tre ulike). Skapene er derfor seedet på modellnavn. De offisielle
   400-0xx-numrene må avklares med NWC.
 - 2 m-leideren ligger inne med plassholdernummeret `ARG-2ML` og «pris på
-  forespørsel». Nummer, trinn og pris settes i `/admin/priser`.
+  forespørsel». Nummer, trinn og pris settes i `/admin/produkter`.
 - `ARG-SPES` («Argostep – spesiallengde») er ikke et vanlig produkt, men
   holderen for halvmetere og andre lengder på forespørsel. Lengden står på
   ordrelinja (`custom_length_m`). Deaktiveres det, kan spesiallengder ikke

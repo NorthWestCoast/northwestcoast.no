@@ -2,7 +2,7 @@
  * Prislogikk for konfigurator, kalkulator og /api/order.
  *
  * KILDE: products-tabellen i Supabase er fasit, og NWC vedlikeholder den selv
- * i /admin/priser. lib/catalog.ts leser den og gir sidene en PriceTable.
+ * i /admin/produkter. lib/catalog.ts leser den og gir sidene en PriceTable.
  *
  * PRICE_TABLE under er bare RESERVEN: den brukes når databasen ikke svarer
  * eller ikke er konfigurert (lokal utvikling, nedetid), slik at nettsiden
@@ -29,6 +29,10 @@ export type PriceRow = {
   productId?: string;
   /** Vekt i kg (vekttabellen). Null eller mangler: ikke klar ennå. */
   weightKg?: number | null;
+  /** Hele databladet. Finnes bare når raden kommer fra databasen. */
+  datasheet?: Datasheet;
+  /** Beskrivelsen fra admin, eller null. */
+  description?: string | null;
 };
 
 export type PriceTable = PriceRow[];

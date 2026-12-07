@@ -3,6 +3,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireStaff } from '@/lib/supabase/staff';
 import { CATALOG_TAG } from '@/lib/catalog';
+import { MAX_LABEL, MAX_SPECS, MAX_VALUE, specsToJson, type SpecRow } from '@/lib/datasheet';
 import { MAX_PRICE, planPriceUpdate, type CurrentProduct } from '@/lib/price-plan';
 import { type ActionResult, checked, err, fail, int, ok, optional, text, uuid } from '@/lib/portal/forms';
 import { PRODUCT_KINDS } from '@/lib/portal/labels';
@@ -140,41 +141,162 @@ export async function createProduct(formData: FormData): Promise<ActionResult> {
   );
 }
 
-/** Navn, beskrivelse, sortering og om produktet er aktivt. Pris endres i prislista. */
-export async function updateProduct(formData: FormData): Promise<ActionResult> {
+/**
+ * Ett produkt i /admin/produkter: nummer, pris, trinn, «på forespørsel» og
+ * «aktiv» (samme regler som prislista, via planPriceUpdate) sammen med navn,
+ * beskrivelse og sortering, lagret i én oppdatering.
+ */
+export async function saveProduct(formData: FormData): Promise<ActionResult> {
   const { supabase } = await requireStaff();
 
   const id = uuid(formData.get('product_id'));
   const name = text(formData.get('name'), 160);
   const sortOrder = int(formData.get('sort_order') || '0', 0, 9999);
-  const active = checked(formData.get('active'));
   if (!id) return err('Fant ikke produktet.');
   if (name.length < 2) return err('Navn er påkrevd.');
   if (sortOrder === null) return err('Sorteringen må være et tall fra 0 til 9999.');
 
-  if (!active) {
-    // Samme vern som i prislista: uten en aktiv leider med fast pris faller
-    // nettsiden tilbake på den innebygde reservelista.
-    const { data: ladders } = await supabase
-      .from('products')
-      .select('id')
-      .eq('kind', 'ladder')
-      .eq('active', true)
-      .eq('price_on_request', false)
-      .neq('id', id)
-      .limit(1);
-    const { data: self } = await supabase.from('products').select('kind').eq('id', id).maybeSingle();
-    if (self?.kind === 'ladder' && !ladders?.length) {
-      return err('Minst én leider må være aktiv og ha fast pris, ellers vises ikke prislista.');
-    }
-  }
+  const { data, error: readError } = await supabase
+    .from('products')
+    .select('id, product_number, name, kind, steps, price_nok, price_on_request, active');
+  if (readError || !data) return fail(readError, 'Kunne ikke lese produktene. Prøv igjen.');
+  if (!data.some((p) => p.id === id)) return err('Fant ikke produktet.');
+
+  // Bare dette produktets felt er med i skjemaet; de andre blir urørt.
+  const plan = planPriceUpdate(data as CurrentProduct[], formData);
+  if (!plan.ok) return plan;
 
   const { error } = await supabase
     .from('products')
-    .update({ name, description: optional(formData.get('description'), 2000), sort_order: sortOrder, active })
+    .update({
+      ...(plan.patches.get(id) ?? {}),
+      name,
+      description: optional(formData.get('description'), 2000),
+      sort_order: sortOrder,
+    })
     .eq('id', id);
-  if (error) return fail(error);
+  if (error) return error.code === '23505' ? err('Produktnummeret er allerede i bruk.') : fail(error);
 
   refreshCatalog();
-  return ok(active ? 'Produktet er lagret.' : 'Produktet er lagret og deaktivert. Det vises ikke lenger for kundene.');
+  return ok('Produktet er lagret. Nettsiden og bestillingsskjemaet bruker endringene med en gang.');
+}
+
+/** «12,5» eller «12.5» kg med høyst én desimal. Tomt felt = null (ikke klar). */
+function parseWeight(raw: FormDataEntryValue | null): number | null | 'invalid' {
+  const value = text(raw, 12).replace(/\s/g, '').replace(',', '.');
+  if (!value) return null;
+  if (!/^\d{1,5}(\.\d)?$/.test(value)) return 'invalid';
+  const n = Number(value);
+  return n > 0 ? n : 'invalid';
+}
+
+/** Hele millimeter. Tomt felt = null. */
+function parseMm(raw: FormDataEntryValue | null): number | null | 'invalid' {
+  const value = text(raw, 12).replace(/\s/g, '');
+  if (!value) return null;
+  if (!/^\d{1,5}$/.test(value)) return 'invalid';
+  const n = Number(value);
+  return n >= 1 && n <= 50000 ? n : 'invalid';
+}
+
+/**
+ * Vekttabellen: vekt per leiderlengde i ett skjema. Bare rader som er endret
+ * skrives. Gjennom administratorens egen sesjon (RLS products_manage).
+ */
+export async function saveLadderWeights(formData: FormData): Promise<ActionResult> {
+  const { supabase } = await requireStaff();
+
+  const { data, error } = await supabase
+    .from('products')
+    .select('id, name, weight_kg')
+    .eq('kind', 'ladder');
+  if (error || !data) return fail(error, 'Kunne ikke lese leiderne. Prøv igjen.');
+
+  const changes: { id: string; weight: number | null }[] = [];
+  for (const ladder of data) {
+    if (!formData.has(`w:${ladder.id}`)) continue;
+    const weight = parseWeight(formData.get(`w:${ladder.id}`));
+    if (weight === 'invalid') {
+      return err(`${ladder.name}: vekten må være et tall i kg, for eksempel 18 eller 18,5. Ingenting er lagret.`);
+    }
+    const current = ladder.weight_kg === null ? null : Number(ladder.weight_kg);
+    if (current !== weight) changes.push({ id: ladder.id, weight });
+  }
+  if (changes.length === 0) return ok('Ingen endringer å lagre.');
+
+  for (const change of changes) {
+    const { error: updateError } = await supabase
+      .from('products')
+      .update({ weight_kg: change.weight })
+      .eq('id', change.id);
+    if (updateError) return fail(updateError, 'Noe ble ikke lagret. Last siden på nytt og prøv igjen.');
+  }
+
+  refreshCatalog();
+  return ok(`${changes.length} ${changes.length === 1 ? 'vekt' : 'vekter'} lagret. Vekttabellen på nettsiden er oppdatert.`);
+}
+
+/** Linjene i databladet fra skjemaet (s:0:label, s:0:value …). Tomme linjer hoppes over. */
+function readSpecs(formData: FormData): SpecRow[] | string {
+  const rows: SpecRow[] = [];
+  for (let i = 0; i < MAX_SPECS + 5; i += 1) {
+    if (!formData.has(`s:${i}:label`)) continue;
+    const label = text(formData.get(`s:${i}:label`), MAX_LABEL + 1);
+    const value = text(formData.get(`s:${i}:value`), MAX_VALUE + 1);
+    const labelEn = text(formData.get(`s:${i}:label_en`), MAX_LABEL + 1);
+    const valueEn = text(formData.get(`s:${i}:value_en`), MAX_VALUE + 1);
+    if (!label && !value && !labelEn && !valueEn) continue;
+    if (!label || !value) return `Linje ${i + 1}: fyll inn både betegnelse og verdi, eller tøm linjen.`;
+    if (label.length > MAX_LABEL || labelEn.length > MAX_LABEL) {
+      return `Linje ${i + 1}: betegnelsen kan ha høyst ${MAX_LABEL} tegn.`;
+    }
+    if (value.length > MAX_VALUE || valueEn.length > MAX_VALUE) {
+      return `Linje ${i + 1}: verdien kan ha høyst ${MAX_VALUE} tegn.`;
+    }
+    rows.push({ label, value, ...(labelEn ? { labelEn } : {}), ...(valueEn ? { valueEn } : {}) });
+  }
+  if (rows.length > MAX_SPECS) return `Et datablad kan ha høyst ${MAX_SPECS} linjer.`;
+  return rows;
+}
+
+/** Mål, vekt og øvrige data for ett produkt (skapene). */
+export async function saveDatasheet(formData: FormData): Promise<ActionResult> {
+  const { supabase } = await requireStaff();
+
+  const id = uuid(formData.get('product_id'));
+  if (!id) return err('Fant ikke produktet.');
+
+  const weight = parseWeight(formData.get('weight_kg'));
+  const height = parseMm(formData.get('height_mm'));
+  const width = parseMm(formData.get('width_mm'));
+  const depth = parseMm(formData.get('depth_mm'));
+  if (weight === 'invalid') return err('Vekten må være et tall i kg, for eksempel 24 eller 24,5.');
+  if (height === 'invalid' || width === 'invalid' || depth === 'invalid') {
+    return err('Målene må være hele millimeter, for eksempel 1250.');
+  }
+  const filled = [height, width, depth].filter((v) => v !== null).length;
+  if (filled > 0 && filled < 3) {
+    return err('Fyll inn høyde, bredde og dybde, eller la alle tre stå tomme. Nettsiden viser bare hele mål.');
+  }
+
+  const specs = readSpecs(formData);
+  if (typeof specs === 'string') return err(specs);
+
+  const { data, error } = await supabase
+    .from('products')
+    .update({
+      weight_kg: weight,
+      height_mm: height,
+      width_mm: width,
+      depth_mm: depth,
+      specs: specsToJson(specs),
+    })
+    .eq('id', id)
+    .select('id')
+    .maybeSingle();
+  if (error) return fail(error);
+  if (!data) return err('Fant ikke produktet.');
+
+  refreshCatalog();
+  return ok('Databladet er lagret og vises på nettsiden med en gang.');
 }
