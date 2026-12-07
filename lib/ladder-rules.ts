@@ -31,13 +31,6 @@ export const HEEL_ANGLE_DEG = 20;
  */
 export const DEFAULT_WATERLINE_MARGIN_M = 0.5;
 
-/**
- * Godkjenningen som er omtalt på nettstedet («Godkjent for norske fartøy under
- * 15 meter») gjelder fartøy under denne lengden. Over dette viser kalkulatoren
- * en oppfordring om å ta kontakt i stedet for å påstå at leideren er godkjent.
- */
-export const APPROVED_VESSEL_LOA_LIMIT_M = 15;
-
 export const maxLength = (table: PriceTable = PRICE_TABLE) =>
   Math.max(...table.map((r) => r.length));
 export const minLength = (table: PriceTable = PRICE_TABLE) =>

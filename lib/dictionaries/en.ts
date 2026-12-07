@@ -226,14 +226,14 @@ export const en: Dict = {
       iso: { title: 'ISO 799-1:2019', sub: 'Certified for ships and marine technology' },
       nma: {
         title: 'Norwegian Maritime Authority',
-        sub: 'Approved for Norwegian vessels under 15 metres',
+        sub: 'Approved for Norwegian ships',
       },
       solas: { title: 'SOLAS compatible', sub: 'Meets international safety requirements' },
     },
     vesselsLabel: 'Suitable for',
     vessels: {
-      fishing: 'Fishing vessels under 15 m',
-      service: 'Service vessels under 15 m',
+      fishing: 'Fishing vessels',
+      service: 'Service vessels',
       cargo: 'Smaller cargo ships',
       passenger: 'Passenger vessels',
     },
@@ -362,7 +362,7 @@ export const en: Dict = {
 
   product: {
     answerTitle: 'What is Argostep?',
-    answerBody: 'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic from NorthWestCoast. It is tested to ISO 799-1:2019, approved by the Norwegian Maritime Authority for Norwegian vessels under 15 metres, and comes in standard lengths from 2 to 15 metres. Worn steps can be replaced individually, and the ladder is mounted without special tools.',
+    answerBody: 'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic from NorthWestCoast. It is tested to ISO 799-1:2019, approved by the Norwegian Maritime Authority for Norwegian ships, and comes in standard lengths from 2 to 15 metres. Worn steps can be replaced individually, and the ladder is mounted without special tools.',
     lengthTitle: 'Which length does my vessel need?',
     lengthBody: 'The length depends on the freeboard, the height up to the mounting point and how far the ladder must reach below the waterline. Enter your measurements in the ladder calculator to get a recommended length and order it directly.',
     lengthCta: 'Open the ladder calculator →',
@@ -499,7 +499,7 @@ export const en: Dict = {
     vesselType: 'Vessel type',
     vesselTypeOther: 'Other vessel',
     loa: 'Length overall (LOA)',
-    loaHelp: 'Only used to check which approval applies.',
+    loaHelp: 'Optional. Sent with the order so we know which vessel the ladder is for.',
 
     measureHeading: 'Measurements',
     freeboard: 'Freeboard to embarkation deck',
@@ -541,8 +541,6 @@ export const en: Dict = {
     tooLongBody:
       'The requirement exceeds the longest standard ladder of 15 metres. Get in touch and we will put together a solution for your vessel.',
     atMinimumNote: 'The requirement is covered by the shortest ladder in the range.',
-    loaNote:
-      'The Norwegian Maritime Authority approval described here applies to vessels under 15 metres. Get in touch and we will confirm what applies to your vessel.',
     belowRequiredNote: 'This length is shorter than the calculation requires.',
 
     halfName: (length: string) => `Argostep – ${length} m`,

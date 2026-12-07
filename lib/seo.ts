@@ -128,7 +128,7 @@ export function productLd(lang: Lang, table: PriceTable) {
         '@type': 'PropertyValue',
         name: key,
         value: val,
-        // Godkjenningen gjelder norske fartøy under 15 meter: si det her også.
+        // Hvem godkjenningen gjelder for står på kortet: si det her også.
         ...(key === t.product.specs.approval.key ? { description: t.certs.cards.nma.sub } : {}),
       })),
       {
