@@ -1869,6 +1869,9 @@ footer {
   opacity: 0.6;
 }
 
+/* Lenke tilbake til en oversikt: ingen pil ned, den står i teksten. */
+.subpage-back::after { content: none; }
+
 .subpage-nav-link:hover {
   border-color: var(--green);
   color: var(--green);
@@ -5227,11 +5230,16 @@ a.ms-card:hover { border-color: rgba(46, 204, 113, 0.55); background: rgba(46, 2
 .print-only { display: none; }
 
 @media print {
+  @page { size: A4; margin: 14mm 16mm; }
   body:has(.datasheet) #navbar,
   body:has(.datasheet) .nav-drawer,
+  body:has(.datasheet) .nav-backdrop,
   body:has(.datasheet) .wave,
   body:has(.datasheet) footer,
+  body:has(.datasheet) .fbot,
+  body:has(.datasheet) .subpage-nav-links,
   body:has(.datasheet) .no-print { display: none !important; }
+  body:has(.datasheet) { background: #fff !important; }
   body:has(.datasheet) .print-only { display: block; }
   body:has(.datasheet) .subpage-header {
     background: #fff;
@@ -5242,10 +5250,25 @@ a.ms-card:hover { border-color: rgba(46, 204, 113, 0.55); background: rgba(46, 2
   body:has(.datasheet) .subpage-header h1,
   body:has(.datasheet) .subpage-header p,
   body:has(.datasheet) .subpage-header .lbl { color: #000; margin-left: 0; }
+  body:has(.datasheet) .subpage-header .lbl-center { justify-content: flex-start; }
   body:has(.datasheet) .product-intro { background: #fff; padding: 0; }
-  body:has(.datasheet) .product-grid { grid-template-columns: 0.8fr 1.2fr; gap: 8mm; }
+  body:has(.datasheet) .product-grid { grid-template-columns: 0.8fr 1.2fr; gap: 8mm; align-items: start; }
+  body:has(.datasheet) .datasheet .range-title { margin-top: 0; }
+  body:has(.datasheet) .data-table-box,
+  body:has(.datasheet) .data-table tr { break-inside: avoid; }
   body:has(.datasheet) .product-img { height: 70mm; }
   .datasheet-printed { margin-top: 6mm; font-size: 8.5pt; color: #444; }
+  body:has(.datasheet) .datasheet-print-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 4mm;
+    margin-bottom: 8mm;
+    border-bottom: 0.6pt solid #cfc7ba;
+    font-size: 9pt;
+    color: #333;
+  }
+  body:has(.datasheet) .datasheet-print-head img { width: 48mm; height: auto; }
 }
 
 /* Produkter: lengder og priser */

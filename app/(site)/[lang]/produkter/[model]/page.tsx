@@ -124,12 +124,18 @@ export default async function DatasheetPage({
 
       <Nav />
 
+      {/* Bare på utskriften: logo og kontakt øverst på arket. */}
+      <div className="print-only datasheet-print-head">
+        <Image src="/images/logo/logo-dark.png" alt="NorthWestCoast" width={190} height={35} />
+        <span>northwestcoast.no · {ORG.phoneDisplay}</span>
+      </div>
+
       <div className="subpage-header">
         <div className="lbl lbl-center" style={{ marginBottom: '1rem' }}>{d.label}</div>
         <h1>{d.title(cabinet.model)}</h1>
         <p>{cabinet.description || t.products.storage.desc}</p>
         <div className="subpage-nav-links">
-          <Link href={`${localePath(lang, '/produkter')}#oppbevaring`} className="subpage-nav-link">
+          <Link href={`${localePath(lang, '/produkter')}#oppbevaring`} className="subpage-nav-link subpage-back">
             {d.back}
           </Link>
         </div>
@@ -175,7 +181,7 @@ export default async function DatasheetPage({
               </Link>
               <PrintButton label={d.print} />
             </div>
-            <p className="print-only datasheet-printed">{d.printed(today)} {ORG.phoneDisplay}</p>
+            <p className="print-only datasheet-printed">{d.printed(today)}</p>
           </div>
         </div>
 

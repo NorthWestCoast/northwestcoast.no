@@ -562,12 +562,6 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
   .pt-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pt-form-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 900px) {
-  .pt-form-row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-/* Datablad: fire tekstfelt per linje, uten ekstra luft rundt tabellen. */
-.pt-spec-table td { padding-top: 0.35rem; padding-bottom: 0.35rem; }
-.pt-spec-table .pt-input { width: 100%; }
 .pt-field { display: grid; gap: 0.3rem; min-width: 0; }
 .pt-field > label, .pt-label { font-size: 0.84rem; font-weight: 600; }
 .pt-field small { color: var(--pt-muted); font-size: 0.8rem; }
@@ -1379,3 +1373,179 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
   background: var(--pt-blue-bg);
 }
 .pt-preview-banner p { margin: 0; font-size: 0.9rem; }
+
+/* ── Datablad (/admin/datablad) ── */
+.ds-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin: 2rem 0 0.8rem;
+}
+.ds-heading { font-size: 1.15rem; font-weight: 600; }
+.ds-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ds-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--pt-line-strong);
+  border-radius: var(--pt-radius);
+  background: #fff;
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: var(--pt-ink);
+}
+.ds-jump a::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d9a441; }
+.ds-jump a[data-done='true']::before { background: var(--pt-green); }
+.ds-jump a:hover { border-color: var(--pt-ink); }
+.pt-card[id^='skap-'] { scroll-margin-top: 1rem; }
+.ds-card-title { display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.ds-mono { font-family: var(--font-dm-mono), ui-monospace, monospace; font-size: 0.82rem; color: var(--pt-muted); }
+.ds-progress { display: flex; align-items: center; gap: 0.6rem; font-size: 0.84rem; }
+.ds-progress .pt-progress { width: 120px; }
+
+/* Felt med enhet til høyre (mm, kg). */
+.ds-unit-input { position: relative; display: block; }
+.ds-unit-input .pt-input { padding-right: 2.6rem; font-variant-numeric: tabular-nums; }
+.ds-unit-input > span {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pt-faint);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+/* Vekttabellen: ett felt per lengde i et rutenett. */
+.ds-weights {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+.ds-weight {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.6rem 0.7rem 0.7rem;
+  border: 1px solid var(--pt-line);
+  border-left: 3px solid var(--pt-line-strong);
+  border-radius: var(--pt-radius);
+  background: var(--pt-sunken);
+}
+.ds-weight[data-filled='true'] { border-left-color: var(--pt-green); background: #fff; }
+.ds-weight-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.ds-weight-head strong { font-size: 0.95rem; }
+.ds-weight-note { font-size: 0.78rem; }
+
+/* Ett skap: skjema til venstre, forhåndsvisning til høyre. */
+.ds-editor { display: grid; gap: 1.25rem; }
+@media (min-width: 1100px) {
+  .ds-editor { grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); align-items: start; }
+  .ds-foot { grid-column: 1 / -1; }
+}
+.ds-fields { display: grid; gap: 1.4rem; min-width: 0; }
+.ds-section { border: 0; padding: 0; margin: 0; display: grid; gap: 0.7rem; min-width: 0; }
+.ds-section > legend {
+  padding: 0;
+  margin-bottom: 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pt-muted);
+}
+.ds-measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+@media (min-width: 640px) { .ds-measures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ds-measure { display: grid; gap: 0.3rem; }
+.ds-measure-label { font-size: 0.84rem; font-weight: 600; }
+
+.ds-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ds-row {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.6rem;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: var(--pt-sunken);
+}
+.ds-row-num {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pt-faint);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ds-row-fields { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 0.4rem; }
+.ds-row-fields .pt-input { min-height: 38px; }
+.ds-row-fields .ds-en { min-height: 34px; font-size: 0.9rem; background: #fff; border-style: dashed; }
+.ds-row-fields .ds-en:focus { border-style: solid; }
+.ds-row-tools { display: flex; flex-direction: column; gap: 0.2rem; }
+@media (max-width: 639px) {
+  .ds-row-fields { grid-template-columns: minmax(0, 1fr); }
+  .ds-row-tools { flex-direction: row; grid-column: 2 / -1; }
+}
+.ds-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: #fff;
+  color: var(--pt-muted);
+  cursor: pointer;
+}
+.ds-icon:hover:not(:disabled) { color: var(--pt-ink); border-color: var(--pt-line-strong); }
+.ds-icon:disabled { opacity: 0.35; cursor: default; }
+.ds-icon-remove:hover:not(:disabled) { color: var(--pt-red); border-color: #e3b5b1; }
+.ds-section > .pt-btn { justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* Forhåndsvisningen: samme oppbygning som tabellen på nettsiden. */
+.ds-preview {
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: var(--pt-sunken);
+  padding: 0.9rem;
+}
+@media (min-width: 1100px) { .ds-preview { position: sticky; top: 1rem; } }
+.ds-preview-label {
+  margin-bottom: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pt-muted);
+}
+.ds-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--pt-line);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.ds-preview-table th,
+.ds-preview-table td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--pt-line); text-align: left; vertical-align: top; }
+.ds-preview-table tr:last-child th,
+.ds-preview-table tr:last-child td { border-bottom: 0; }
+.ds-preview-table th { width: 48%; font-weight: 500; color: var(--pt-muted); }
+.ds-preview-table td { font-weight: 600; overflow-wrap: anywhere; }
+.ds-soon { font-weight: 500; color: var(--pt-faint); }
+.ds-warn { font-weight: 500; color: var(--pt-amber); }
+
+.ds-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pt-line);
+}
+.ds-dirty { font-size: 0.86rem; color: var(--pt-amber); font-weight: 500; }
