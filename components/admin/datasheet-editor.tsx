@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import type { ActionResult } from '@/lib/portal/forms';
 import { MAX_LABEL, MAX_SPECS, MAX_VALUE, fmtDimensions, fmtWeight, type SpecRow } from '@/lib/datasheet';
@@ -62,6 +62,14 @@ export default function DatasheetEditor({
   const [dirty, setDirty] = useState(false);
   const [state, setState] = useState<ActionResult | null>(null);
   const [pending, startTransition] = useTransition();
+
+  // Lista over produkter laster en ny side: advar før ulagrede endringer går tapt.
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
 
   const change = <T,>(set: (value: T) => void) => (value: T) => {
     set(value);
@@ -211,7 +219,7 @@ export default function DatasheetEditor({
         </fieldset>
       </div>
 
-      <aside className="ds-preview" aria-label="Forhåndsvisning">
+      <aside className="ds-preview" aria-label="Forhåndsvisning" lang="nb">
         <p className="ds-preview-label">Slik vises det på nettsiden</p>
         <table className="ds-preview-table">
           <tbody>

@@ -1375,33 +1375,59 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 .pt-preview-banner p { margin: 0; font-size: 0.9rem; }
 
 /* ── Datablad (/admin/datablad) ── */
-.ds-heading-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem 1rem;
-  margin: 2rem 0 0.8rem;
+/* Ett produkt om gangen: lista til venstre, det valgte til høyre. */
+.ds-layout { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 900px) {
+  .ds-layout { grid-template-columns: 230px minmax(0, 1fr); }
+  .ds-picker { position: sticky; top: 1rem; }
 }
-.ds-heading { font-size: 1.15rem; font-weight: 600; }
-.ds-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.ds-jump a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--pt-line-strong);
+.ds-main { min-width: 0; container-type: inline-size; }
+.ds-main > .pt-card { margin-bottom: 0; }
+
+.ds-picker {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem;
+  border: 1px solid var(--pt-line);
   border-radius: var(--pt-radius);
-  background: #fff;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.8rem;
+  background: var(--pt-surface);
+}
+.ds-picker-group {
+  margin: 0.5rem 0.5rem 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pt-faint);
+}
+.ds-picker-group:first-child { margin-top: 0.2rem; }
+.ds-picker a {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: var(--pt-radius);
+  border-left: 2px solid transparent;
   text-decoration: none;
   color: var(--pt-ink);
 }
-.ds-jump a::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d9a441; }
-.ds-jump a[data-done='true']::before { background: var(--pt-green); }
-.ds-jump a:hover { border-color: var(--pt-ink); }
-.pt-card[id^='skap-'] { scroll-margin-top: 1rem; }
+.ds-picker a:hover { background: var(--pt-sunken); }
+.ds-picker a[aria-current='page'] { background: var(--pt-sunken); border-left-color: var(--pt-navy); }
+.ds-picker-text { display: grid; gap: 0.1rem; min-width: 0; }
+.ds-picker-text strong { font-size: 0.92rem; font-weight: 600; }
+.ds-picker-text small { font-size: 0.78rem; color: var(--pt-muted); }
+.ds-mono-strong { font-family: var(--font-dm-mono), ui-monospace, monospace; font-size: 0.86rem !important; }
+.ds-dot { flex-shrink: 0; width: 8px; height: 8px; margin-top: 0.45rem; border-radius: 50%; background: #d9a441; }
+.ds-picker a[data-done='true'] .ds-dot { background: var(--pt-green); }
+.ds-picker a[data-hidden='true'] .ds-dot { background: var(--pt-line-strong); }
+
+/* Mobil: lista blir en rad man kan sveipe gjennom. */
+@media (max-width: 899px) {
+  .ds-picker { display: flex; overflow-x: auto; gap: 0.3rem; -webkit-overflow-scrolling: touch; }
+  .ds-picker-group { display: none; }
+  .ds-picker a { flex: 0 0 auto; border-left: 0; border-bottom: 2px solid transparent; }
+  .ds-picker a[aria-current='page'] { border-bottom-color: var(--pt-navy); }
+}
 .ds-card-title { display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 .ds-mono { font-family: var(--font-dm-mono), ui-monospace, monospace; font-size: 0.82rem; color: var(--pt-muted); }
 .ds-progress { display: flex; align-items: center; gap: 0.6rem; font-size: 0.84rem; }
@@ -1443,9 +1469,11 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 
 /* Ett skap: skjema til venstre, forhåndsvisning til høyre. */
 .ds-editor { display: grid; gap: 1.25rem; }
-@media (min-width: 1100px) {
-  .ds-editor { grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); align-items: start; }
+/* Skjema og forhåndsvisning side om side når kortet er bredt nok. */
+@container (min-width: 780px) {
+  .ds-editor { grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); align-items: start; }
   .ds-foot { grid-column: 1 / -1; }
+  .ds-preview { position: sticky; top: 1rem; }
 }
 .ds-fields { display: grid; gap: 1.4rem; min-width: 0; }
 .ds-section { border: 0; padding: 0; margin: 0; display: grid; gap: 0.7rem; min-width: 0; }
@@ -1514,7 +1542,6 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
   background: var(--pt-sunken);
   padding: 0.9rem;
 }
-@media (min-width: 1100px) { .ds-preview { position: sticky; top: 1rem; } }
 .ds-preview-label {
   margin-bottom: 0.6rem;
   font-size: 0.78rem;
@@ -1535,8 +1562,8 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 .ds-preview-table td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--pt-line); text-align: left; vertical-align: top; }
 .ds-preview-table tr:last-child th,
 .ds-preview-table tr:last-child td { border-bottom: 0; }
-.ds-preview-table th { width: 48%; font-weight: 500; color: var(--pt-muted); }
-.ds-preview-table td { font-weight: 600; overflow-wrap: anywhere; }
+.ds-preview-table th { width: 42%; font-weight: 500; color: var(--pt-muted); }
+.ds-preview-table td { font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
 .ds-soon { font-weight: 500; color: var(--pt-faint); }
 .ds-warn { font-weight: 500; color: var(--pt-amber); }
 
