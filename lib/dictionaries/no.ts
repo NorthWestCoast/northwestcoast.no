@@ -181,8 +181,6 @@ export const no = {
       renderHanging: { alt: 'Argostep livbåtleider foldet sammen og hengt opp i festet', label: 'Foldet i festet' },
       renderFolded: { alt: 'Argostep livbåtleider foldet sammen til en kompakt pakke', label: 'Sammenfoldet' },
       renderSteps: { alt: 'Nærbilde av trinnene på Argostep livbåtleider', label: 'Trinn – nærbilde' },
-      full: { alt: 'Full utfelling', label: 'Full Utfelling' },
-      folded: { alt: 'Foldet', label: 'Ultrakompakt – Foldet' },
       folded2: { alt: 'Leider foldet', label: 'Kompakt sammenfoldet' },
       cabinet: { alt: 'Oppbevaringsskap', label: 'Oppbevaringsskap' },
       cabinetOpen: { alt: 'Åpen kasse', label: 'Innvendig lagringsskap' },

@@ -180,8 +180,6 @@ export const en: Dict = {
       renderHanging: { alt: 'Argostep lifeboat ladder folded and hanging from its mounting', label: 'Hanging, folded' },
       renderFolded: { alt: 'Argostep lifeboat ladder folded into a compact pack', label: 'Folded' },
       renderSteps: { alt: 'Close-up of the steps on the Argostep lifeboat ladder', label: 'Steps – close-up' },
-      full: { alt: 'Fully deployed', label: 'Fully Deployed' },
-      folded: { alt: 'Folded', label: 'Ultra-compact – Folded' },
       folded2: { alt: 'Ladder folded', label: 'Compact when folded' },
       cabinet: { alt: 'Storage cabinet', label: 'Storage cabinet' },
       cabinetOpen: { alt: 'Open case', label: 'Cabinet interior' },

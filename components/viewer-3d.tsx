@@ -132,7 +132,7 @@ export default function Viewer3D() {
             >
             {/* @ts-expect-error – model-viewer is a custom web component */}
             <model-viewer
-              src="/3d-models/leider-compressed-v2.glb"
+              src="/3d-models/leider-uten-stang.glb"
               alt={t.viewer.modelAlt}
               auto-rotate
               camera-controls

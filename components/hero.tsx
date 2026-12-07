@@ -48,7 +48,7 @@ export default function Hero() {
 
       <div className="hero-product-img">
         <Image
-          src="/images/ladder-hero.png"
+          src="/images/ladder-hero-uten-stang.png"
           alt="Argostep leider"
           fill sizes="(max-width: 960px) 100vw, 50vw"
           style={{ objectFit: 'contain' }}

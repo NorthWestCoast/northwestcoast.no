@@ -310,7 +310,7 @@ export function model3dLd(lang: Lang) {
     encoding: [
       {
         '@type': 'MediaObject',
-        contentUrl: abs('/3d-models/leider-compressed-v2.glb'),
+        contentUrl: abs('/3d-models/leider-uten-stang.glb'),
         encodingFormat: 'model/gltf-binary',
       },
     ],

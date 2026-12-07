@@ -1729,6 +1729,12 @@ footer {
   color: var(--text-muted);
 }
 
+/* De smaleste telefonene: alle tre på én rad. */
+@media (max-width: 380px) {
+  .team-list { gap: 0.5rem; justify-content: space-between; }
+  .team-email { font-size: 0.64rem; }
+}
+
 /* ── FAQ FULL PAGE ── */
 .faq-full {
   background: var(--navy);
@@ -5330,6 +5336,41 @@ a.supplier-card:focus-visible { border-color: var(--green-dark); }
 .founder-contact a:hover { color: var(--green); }
 .founder-contact svg { flex-shrink: 0; color: var(--green); }
 
+.founder-info { min-width: 0; }
+
+/* Smalere enn tre kolonner: bildet ved siden av teksten, så kortene ikke
+   blir brede og tomme. Med god plass står kontaktinfoen til høyre. */
+@media (max-width: 960px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+  .founder-card { display: flex; align-items: center; gap: 1.6rem; }
+  .founder-photo { flex-shrink: 0; width: 7.5rem; height: 7.5rem; margin-bottom: 0; }
+  .founder-info { flex: 1; }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .founder-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: center;
+  }
+  .founder-info h3 { grid-column: 1; grid-row: 1; }
+  .founder-role { grid-column: 1; grid-row: 2; margin-bottom: 0; }
+  .founder-contact { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+@media (max-width: 580px) {
+  .founder-card { padding: 1.25rem; gap: 1.1rem; }
+  .founder-photo { width: 5.5rem; height: 5.5rem; }
+  .founder-card h3 { font-size: 1.15rem; }
+  .founder-role { margin-bottom: 0.8rem; }
+}
+
+/* De smaleste telefonene: bildet over teksten igjen, så e-posten får plass. */
+@media (max-width: 359px) {
+  .founder-card { flex-direction: column; align-items: flex-start; }
+}
+
 /* Om oss: støttespillere */
 .supporters { background: var(--sand); }
 
@@ -5422,8 +5463,7 @@ a.supplier-card:focus-visible { border-color: var(--green-dark); }
   }
   .range-intro { position: static; }
   .photo-trio { height: 380px; }
-  .info-cards,
-  .founder-grid { grid-template-columns: 1fr; }
+  .info-cards { grid-template-columns: 1fr; }
   .supporters-grid { grid-template-columns: 1fr; gap: 2rem; }
   .supplier-block { margin-top: 3rem; }
   .supplier-grid { grid-template-columns: 1fr 1fr; }
