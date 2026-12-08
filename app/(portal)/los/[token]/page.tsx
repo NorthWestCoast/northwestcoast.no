@@ -145,7 +145,7 @@ export default async function LosPage({ params }: { params: Promise<{ token: str
 
       <Card
         title="Leider"
-        footer="Sertifisert etter ISO 799-1:2019 · Godkjent av Sjøfartsdirektoratet"
+        footer="Bygget etter ISO 799-1 · Godkjent av Sjøfartsdirektoratet"
       >
         <KV
           items={[

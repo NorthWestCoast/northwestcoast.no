@@ -19,7 +19,7 @@ export const no = {
       'Argostep',
       'NorthWestCoast',
       'Sjøfartsdirektoratet',
-      'ISO 799-1:2019',
+      'ISO 799-1',
       'fiskebåt',
       'ombordstigning',
     ],
@@ -28,12 +28,12 @@ export const no = {
       description:
         'Argostep er en lett, modulær leider til båt: entrings- og livbåtleider i glassfiberarmert plast, fra 2 til 15 meter. Godkjent av Sjøfartsdirektoratet. Produsert på Sunnmøre.',
       // Står også som tekst i delingsbildet (app/og/[lang]/route.tsx): hold den kort.
-      ogDescription: 'Lett, modulær leider til båt. ISO 799-1:2019 sertifisert. Norsk produksjon.',
+      ogDescription: 'Lett, modulær leider til båt. Bygget etter ISO 799-1. Norsk produksjon.',
     },
     produkt: {
       title: 'Argostep livbåtleider – modulær leider, 2–15 m | NorthWestCoast',
       description:
-        'Argostep livbåtleider i glassfiberarmert plast: en modulær, lett og sterk leider til båt. ISO 799-1:2019 sertifisert og godkjent av Sjøfartsdirektoratet. Leveres fra 2 til 15 meter.',
+        'Argostep livbåtleider i glassfiberarmert plast: en modulær, lett og sterk leider til båt. Bygget etter ISO 799-1 og godkjent av Sjøfartsdirektoratet. Leveres fra 2 til 15 meter.',
     },
     galleri: {
       title: 'Bilder av Argostep-leideren i bruk | NorthWestCoast',
@@ -105,7 +105,7 @@ export const no = {
     ctaOrder: 'Bestill nå →',
     ctaHow: '▶ Se hvordan den virker',
     statLengths: 'Lengder',
-    statIso: '799-1:2019',
+    statIso: '799-1',
     statMade: 'Norsk produksjon',
   },
 
@@ -222,11 +222,11 @@ export const no = {
   certs: {
     label: 'Godkjenninger',
     title: 'Testet og godkjent',
-    sub: 'Leideren er testet etter ISO 799-1:2019 og godkjent av Sjøfartsdirektoratet for norske skip.',
+    sub: 'Leideren er bygget etter ISO 799-1 og godkjent av Sjøfartsdirektoratet for norske skip. Materialene er testet av DNV.',
     cards: {
-      iso: { title: 'ISO 799-1:2019', sub: 'Sertifisert etter den internasjonale leiderstandarden' },
+      iso: { title: 'ISO 799-1', sub: 'Bygget etter den internasjonale standarden for leidere' },
       nma: { title: 'Sjøfartsdirektoratet', sub: 'Godkjent for norske skip' },
-      solas: { title: 'SOLAS-kompatibel', sub: 'Oppfyller internasjonale sikkerhetskrav' },
+      dnv: { title: 'DNV', sub: 'Materialene er testet av DNV' },
     },
     vesselsLabel: 'Egnet for',
     vessels: {
@@ -287,7 +287,7 @@ export const no = {
     categories: {
       all: 'Alle',
       product: 'Produkt',
-      certification: 'Sertifisering',
+      certification: 'Godkjenning',
       installation: 'Montering',
       delivery: 'Leveranse',
     },
@@ -343,7 +343,7 @@ export const no = {
     parts: 'Reservedeler',
     company: 'Selskap',
     about: 'Om oss',
-    certifications: 'Sertifiseringer',
+    certifications: 'Godkjenninger',
     orderList: 'Bestill / prisliste',
     maintenance: 'Vedlikehold',
     news: 'Nyheter',
@@ -360,7 +360,7 @@ export const no = {
 
   product: {
     answerTitle: 'Hva er Argostep?',
-    answerBody: 'Argostep er en lett, modulær entrings- og livbåtleider i glassfiberarmert plast fra NorthWestCoast. Den er testet etter ISO 799-1:2019, godkjent av Sjøfartsdirektoratet for norske skip, og leveres i standardlengder fra 2 til 15 meter. Slitte trinn kan byttes enkeltvis, og leideren monteres uten spesialverktøy.',
+    answerBody: 'Argostep er en lett, modulær entrings- og livbåtleider i glassfiberarmert plast fra NorthWestCoast. Den er bygget etter ISO 799-1, godkjent av Sjøfartsdirektoratet for norske skip, og leveres i standardlengder fra 2 til 15 meter. Slitte trinn kan byttes enkeltvis, og leideren monteres uten spesialverktøy.',
     lengthTitle: 'Hvilken lengde trenger fartøyet mitt?',
     lengthBody: 'Lengden avhenger av fribordet, høyden opp til festepunktet og hvor langt leideren skal nå under vannlinjen. Legg inn målene i leiderkalkulatoren, så får du anbefalt lengde og kan bestille den direkte.',
     lengthCta: 'Åpne leiderkalkulatoren →',
@@ -375,7 +375,7 @@ export const no = {
     specs: {
       lengths: { key: 'Lengder', val: '2–15 meter (standard)' },
       material: { key: 'Materiale', val: 'Glassfiberarmert plast' },
-      certification: { key: 'Sertifisering', val: 'ISO 799-1:2019' },
+      certification: { key: 'Standard', val: 'ISO 799-1' },
       approval: { key: 'Godkjenning', val: 'Sjøfartsdirektoratet' },
       system: { key: 'System', val: 'Modulært klikk-koblet' },
       maintenance: { key: 'Vedlikehold', val: 'Utskiftbare enkelttrinn' },
@@ -808,7 +808,7 @@ export const no = {
         'Trinnene som ikke trengs, samles nederst på leideren, så ingen trinn ligger og flyter i sjøen.',
         'Monter mannetau og magnetklemmer hvis Kystvakten krever det.',
       ],
-      note: 'Riggingen følger IMO-plakaten «Required boarding arrangements for pilot» (SOLAS V/23 og IMO-resolusjon A.1045(27)).',
+      note: 'Riggingen følger IMO-plakaten «Required boarding arrangements for pilot», som også står i manualen.',
       imageAlt: 'Argostep-leideren rigget langs skutesiden',
     },
     storage: {
@@ -1056,8 +1056,9 @@ export const no = {
       // Det samme for alle lengder, hentet fra det nettsiden ellers sier.
       common: [
         { label: 'Materiale', value: 'Sprøytestøpt glassfiberarmert plast i trinn og fester' },
-        { label: 'Sertifisert etter', value: 'ISO 799-1:2019' },
+        { label: 'Bygget etter', value: 'ISO 799-1' },
         { label: 'Godkjent av', value: 'Sjøfartsdirektoratet, for norske skip' },
+        { label: 'Materialene testet av', value: 'DNV' },
       ],
       others: 'Andre lengder',
       order: 'Bestill leideren →',

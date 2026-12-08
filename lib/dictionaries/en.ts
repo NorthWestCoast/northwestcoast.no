@@ -18,7 +18,7 @@ export const en: Dict = {
       'Argostep',
       'NorthWestCoast',
       'Norwegian Maritime Authority',
-      'ISO 799-1:2019',
+      'ISO 799-1',
       'fishing vessel',
       'boarding',
     ],
@@ -27,12 +27,12 @@ export const en: Dict = {
       description:
         'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic, from 2 to 15 metres. Approved by the Norwegian Maritime Authority. Made in Norway.',
       // Also printed in the share image (app/og/[lang]/route.tsx): keep it short.
-      ogDescription: 'Lightweight, modular ladder for vessels. Certified to ISO 799-1:2019. Made in Norway.',
+      ogDescription: 'Lightweight, modular ladder for vessels. Built to ISO 799-1. Made in Norway.',
     },
     produkt: {
       title: 'Argostep lifeboat ladder – modular, 2–15 m | NorthWestCoast',
       description:
-        'The Argostep lifeboat and embarkation ladder in glass-fibre reinforced plastic: modular, lightweight and strong. Certified to ISO 799-1:2019, approved by the Norwegian Maritime Authority. 2 to 15 metres.',
+        'The Argostep lifeboat and embarkation ladder in glass-fibre reinforced plastic: modular, lightweight and strong. Built to ISO 799-1 and approved by the Norwegian Maritime Authority. 2 to 15 metres.',
     },
     galleri: {
       title: 'Pictures of the Argostep ladder in use | NorthWestCoast',
@@ -104,7 +104,7 @@ export const en: Dict = {
     ctaOrder: 'Order now →',
     ctaHow: '▶ See how it works',
     statLengths: 'Lengths',
-    statIso: '799-1:2019',
+    statIso: '799-1',
     statMade: 'Made in Norway',
   },
 
@@ -221,14 +221,14 @@ export const en: Dict = {
   certs: {
     label: 'Approvals',
     title: 'Tested and approved',
-    sub: 'The ladder is tested to ISO 799-1:2019 and approved by the Norwegian Maritime Authority for Norwegian ships.',
+    sub: 'The ladder is built to ISO 799-1 and approved by the Norwegian Maritime Authority for Norwegian ships. The materials are tested by DNV.',
     cards: {
-      iso: { title: 'ISO 799-1:2019', sub: 'Certified to the international ladder standard' },
+      iso: { title: 'ISO 799-1', sub: 'Built to the international standard for ladders' },
       nma: {
         title: 'Norwegian Maritime Authority',
         sub: 'Approved for Norwegian ships',
       },
-      solas: { title: 'SOLAS compatible', sub: 'Meets international safety requirements' },
+      dnv: { title: 'DNV', sub: 'The materials are tested by DNV' },
     },
     vesselsLabel: 'Suitable for',
     vessels: {
@@ -289,7 +289,7 @@ export const en: Dict = {
     categories: {
       all: 'All',
       product: 'Product',
-      certification: 'Certification',
+      certification: 'Approval',
       installation: 'Installation',
       delivery: 'Delivery',
     },
@@ -345,7 +345,7 @@ export const en: Dict = {
     parts: 'Spare parts',
     company: 'Company',
     about: 'About us',
-    certifications: 'Certifications',
+    certifications: 'Approvals',
     orderList: 'Order / price list',
     maintenance: 'Maintenance',
     news: 'News',
@@ -362,7 +362,7 @@ export const en: Dict = {
 
   product: {
     answerTitle: 'What is Argostep?',
-    answerBody: 'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic from NorthWestCoast. It is tested to ISO 799-1:2019, approved by the Norwegian Maritime Authority for Norwegian ships, and comes in standard lengths from 2 to 15 metres. Worn steps can be replaced individually, and the ladder is mounted without special tools.',
+    answerBody: 'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic from NorthWestCoast. It is built to ISO 799-1, approved by the Norwegian Maritime Authority for Norwegian ships, and comes in standard lengths from 2 to 15 metres. Worn steps can be replaced individually, and the ladder is mounted without special tools.',
     lengthTitle: 'Which length does my vessel need?',
     lengthBody: 'The length depends on the freeboard, the height up to the mounting point and how far the ladder must reach below the waterline. Enter your measurements in the ladder calculator to get a recommended length and order it directly.',
     lengthCta: 'Open the ladder calculator →',
@@ -377,7 +377,7 @@ export const en: Dict = {
     specs: {
       lengths: { key: 'Lengths', val: '2–15 metres (standard)' },
       material: { key: 'Material', val: 'Glass-fibre reinforced plastic' },
-      certification: { key: 'Certification', val: 'ISO 799-1:2019' },
+      certification: { key: 'Standard', val: 'ISO 799-1' },
       approval: { key: 'Approval', val: 'Norwegian Maritime Authority' },
       system: { key: 'System', val: 'Modular click coupling' },
       maintenance: { key: 'Maintenance', val: 'Replaceable individual steps' },
@@ -806,7 +806,7 @@ export const en: Dict = {
         'Steps not in use are stacked at the bottom of the ladder, so no steps are left floating in the sea.',
         'Fit man ropes and magnetic clamps if required by the coast guard.',
       ],
-      note: 'Rigging follows the IMO poster “Required boarding arrangements for pilot” (SOLAS V/23 and IMO Resolution A.1045(27)).',
+      note: 'Rigging follows the IMO poster “Required boarding arrangements for pilot”, which is also shown in the manual.',
       imageAlt: 'The Argostep ladder rigged along the ship’s side',
     },
     storage: {
@@ -1050,8 +1050,9 @@ export const en: Dict = {
       noCabinet: 'Get in touch',
       common: [
         { label: 'Material', value: 'Injection-moulded glass-fibre reinforced plastic in steps and fittings' },
-        { label: 'Certified to', value: 'ISO 799-1:2019' },
+        { label: 'Built to', value: 'ISO 799-1' },
         { label: 'Approved by', value: 'Norwegian Maritime Authority, for Norwegian ships' },
+        { label: 'Materials tested by', value: 'DNV' },
       ],
       others: 'Other lengths',
       order: 'Order the ladder →',

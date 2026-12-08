@@ -37,7 +37,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ lang: s
           </div>
         </div>
         <div style={{ display: 'flex', fontSize: 26, color: 'rgba(255,255,255,0.6)' }}>
-          ISO 799-1:2019 · 2–15 m · northwestcoast.no
+          ISO 799-1 · 2–15 m · northwestcoast.no
         </div>
       </div>
     ),
