@@ -817,7 +817,7 @@ model-viewer {
 }
 
 /* ── CERTS ── */
-.certs { background: var(--navy-mid); }
+.certs { background: var(--navy); }
 
 .certs-grid {
   display: grid;
@@ -1088,7 +1088,7 @@ model-viewer {
 }
 
 /* ── TESTIMONIALS ── */
-.testi { background: var(--navy); }
+.testi { background: var(--navy-mid); }
 
 .testi-grid {
   display: grid;

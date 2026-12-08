@@ -51,9 +51,20 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       <HowItWorks />
 
-      {/* Sand-light wave */}
+      {/* Navy wave */}
       <Wave
         top="var(--navy-mid)"
+        bottom="var(--navy)"
+        dual
+        dualBottomFill="var(--navy)"
+      />
+
+      {/* Godkjenningene rett etter «Slik virker den»: det kjøperen må vite før bildene og 3D-modellen. */}
+      <Certifications />
+
+      {/* Sand-light wave */}
+      <Wave
+        top="var(--navy)"
         bottom="var(--sand-light)"
         dual
         dualBottomFill="var(--sand-light)"
@@ -79,21 +90,11 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         dualBottomFill="var(--navy-mid)"
       />
 
-      <Certifications />
-
-      {/* Navy wave */}
-      <Wave
-        top="var(--navy-mid)"
-        bottom="var(--navy)"
-        dual
-        dualBottomFill="var(--navy)"
-      />
-
       <Testimonials />
 
       {/* Sand-light wave */}
       <Wave
-        top="var(--navy)"
+        top="var(--navy-mid)"
         bottom="var(--sand-light)"
         dual
         dualBottomFill="var(--sand-light)"
