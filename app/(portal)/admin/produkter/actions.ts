@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { requireStaff } from '@/lib/supabase/staff';
 import { CATALOG_TAG } from '@/lib/catalog';
 import { MAX_LABEL, MAX_SPECS, MAX_VALUE, specsToJson, type SpecRow } from '@/lib/datasheet';
@@ -15,66 +16,14 @@ function refreshCatalog() {
   revalidatePath('/', 'layout');
 }
 
-/**
- * Lagrer prislista. Alle felt kommer fra ett skjema (én «Lagre»-knapp), så en
- * årlig prisjustering kan gjøres i én operasjon. Reglene ligger i
- * lib/price-plan.ts; her skjer bare lesing, skriving og cache-oppdatering.
- *
- * Skriver gjennom administratorens EGEN sesjon: RLS (products_manage) er
- * autorisasjonslaget, ikke denne koden. Prisendringer havner i
- * product_price_history via en trigger.
- */
-export async function updatePrices(formData: FormData): Promise<ActionResult> {
-  const { supabase } = await requireStaff();
-
-  const { data, error: readError } = await supabase
-    .from('products')
-    .select('id, product_number, name, kind, steps, price_nok, price_on_request, active');
-
-  if (readError || !data) return fail(readError, 'Kunne ikke lese produktene. Prøv igjen.');
-
-  const current: CurrentProduct[] = data;
-  const plan = planPriceUpdate(current, formData);
-  if (!plan.ok) return plan;
-  if (plan.patches.size === 0) return ok('Ingen endringer å lagre.');
-
-  const names = new Map(current.map((p) => [p.id, p.name]));
-  const failures: string[] = [];
-  let saved = 0;
-
-  for (const [id, patch] of plan.patches) {
-    const { error } = await supabase.from('products').update(patch).eq('id', id);
-    if (error) {
-      failures.push(
-        error.code === '23505'
-          ? `${names.get(id)}: produktnummeret er allerede i bruk.`
-          : `${names.get(id)}: ble ikke lagret.`,
-      );
-      if (error.code !== '23505') console.error('[priser] Lagring feilet:', error.code, error.message);
-    } else {
-      saved += 1;
-    }
-  }
-
-  // Selv ved delvis feil: det som ble lagret skal vises på nettsiden.
-  if (saved > 0) refreshCatalog();
-
-  if (failures.length > 0) {
-    return err(`${saved} lagret, men ${failures.length} feilet: ${failures.join(' ')}`);
-  }
-
-  return ok(
-    `${saved} ${saved === 1 ? 'endring' : 'endringer'} lagret. Nettsiden og bestillingsskjemaet bruker de nye prisene med en gang.`,
-  );
-}
-
 const NUMBER_RE = /^[A-Za-z0-9][A-Za-z0-9._\-/ ]{0,39}$/;
 
 /**
- * Oppretter et produkt. Reglene er de samme som prislista bruker
- * (lib/price-plan.ts), så et nytt produkt aldri hindrer neste prislagring:
- * fast pris krever pris over 0, og for leidere også antall trinn og et
- * offisielt produktnummer. «Pris på forespørsel» finnes bare for leidere.
+ * Oppretter et produkt og sender brukeren til siden for det. Reglene er de
+ * samme som når et produkt lagres (lib/price-plan.ts), så et nytt produkt
+ * aldri hindrer neste lagring: fast pris krever pris over 0, og for leidere
+ * også antall trinn og et offisielt produktnummer. «Pris på forespørsel»
+ * finnes bare for leidere.
  */
 export async function createProduct(formData: FormData): Promise<ActionResult> {
   const { supabase } = await requireStaff();
@@ -119,7 +68,7 @@ export async function createProduct(formData: FormData): Promise<ActionResult> {
     cabinetId = uuid(formData.get('cabinet_product_id'));
   }
 
-  const { error } = await supabase.from('products').insert({
+  const { data: created, error } = await supabase.from('products').insert({
     kind,
     product_number: number,
     name,
@@ -130,21 +79,21 @@ export async function createProduct(formData: FormData): Promise<ActionResult> {
     cabinet_product_id: cabinetId,
     description: optional(formData.get('description'), 2000),
     sort_order: sortOrder,
-  });
+  }).select('id').single();
   if (error) return error.code === '23505' ? err(`Produktnummeret «${number}» er allerede i bruk.`) : fail(error);
 
   refreshCatalog();
-  return ok(
-    kind === 'spare_part'
-      ? `${name} er opprettet og kan bestilles på Min side.`
-      : `${name} er opprettet.`,
-  );
+  redirect(`/admin/produkter/${created.id}?opprettet=1`);
 }
 
 /**
- * Ett produkt i /admin/produkter: nummer, pris, trinn, «på forespørsel» og
- * «aktiv» (samme regler som prislista, via planPriceUpdate) sammen med navn,
- * beskrivelse og sortering, lagret i én oppdatering.
+ * Ett produkt (/admin/produkter/[id]): nummer, pris, trinn, «på forespørsel»
+ * og «aktiv» (reglene i lib/price-plan.ts) sammen med navn, beskrivelse og
+ * sortering, lagret i én oppdatering.
+ *
+ * Skriver gjennom administratorens EGEN sesjon: RLS (products_manage) er
+ * autorisasjonslaget, ikke denne koden. Prisendringer havner i
+ * product_price_history via en trigger.
  */
 export async function saveProduct(formData: FormData): Promise<ActionResult> {
   const { supabase } = await requireStaff();
@@ -199,43 +148,6 @@ function parseMm(raw: FormDataEntryValue | null): number | null | 'invalid' {
   return n >= 1 && n <= 50000 ? n : 'invalid';
 }
 
-/**
- * Vekttabellen: vekt per leiderlengde i ett skjema. Bare rader som er endret
- * skrives. Gjennom administratorens egen sesjon (RLS products_manage).
- */
-export async function saveLadderWeights(formData: FormData): Promise<ActionResult> {
-  const { supabase } = await requireStaff();
-
-  const { data, error } = await supabase
-    .from('products')
-    .select('id, name, weight_kg')
-    .eq('kind', 'ladder');
-  if (error || !data) return fail(error, 'Kunne ikke lese leiderne. Prøv igjen.');
-
-  const changes: { id: string; weight: number | null }[] = [];
-  for (const ladder of data) {
-    if (!formData.has(`w:${ladder.id}`)) continue;
-    const weight = parseWeight(formData.get(`w:${ladder.id}`));
-    if (weight === 'invalid') {
-      return err(`${ladder.name}: vekten må være et tall i kg, for eksempel 18 eller 18,5. Ingenting er lagret.`);
-    }
-    const current = ladder.weight_kg === null ? null : Number(ladder.weight_kg);
-    if (current !== weight) changes.push({ id: ladder.id, weight });
-  }
-  if (changes.length === 0) return ok('Ingen endringer å lagre.');
-
-  for (const change of changes) {
-    const { error: updateError } = await supabase
-      .from('products')
-      .update({ weight_kg: change.weight })
-      .eq('id', change.id);
-    if (updateError) return fail(updateError, 'Noe ble ikke lagret. Last siden på nytt og prøv igjen.');
-  }
-
-  refreshCatalog();
-  return ok(`${changes.length} ${changes.length === 1 ? 'vekt' : 'vekter'} lagret. Vekttabellen på nettsiden er oppdatert.`);
-}
-
 /** Linjene i databladet fra skjemaet (s:0:label, s:0:value …). Tomme linjer hoppes over. */
 function readSpecs(formData: FormData): SpecRow[] | string {
   const rows: SpecRow[] = [];
@@ -259,7 +171,7 @@ function readSpecs(formData: FormData): SpecRow[] | string {
   return rows;
 }
 
-/** Mål, vekt og øvrige data for ett produkt (skapene). */
+/** Mål, vekt og øvrige data for ett produkt (databladet). */
 export async function saveDatasheet(formData: FormData): Promise<ActionResult> {
   const { supabase } = await requireStaff();
 

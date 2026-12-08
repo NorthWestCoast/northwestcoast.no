@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-/** Prislista ligger nå under Produkter. Adressen beholdes for gamle lenker. */
+/** Prisene endres nå på siden til hvert produkt under Produkter. Adressen beholdes for gamle lenker. */
 export default function PriserPage() {
-  redirect('/admin/produkter?produkt=prisliste');
+  redirect('/admin/produkter');
 }
