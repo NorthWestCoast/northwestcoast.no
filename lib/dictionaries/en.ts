@@ -18,7 +18,7 @@ export const en: Dict = {
       'Argostep',
       'NorthWestCoast',
       'Norwegian Maritime Authority',
-      'ISO 799-1:2019',
+      'ISO 799-1',
       'fishing vessel',
       'boarding',
     ],
@@ -27,17 +27,17 @@ export const en: Dict = {
       description:
         'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic, from 2 to 15 metres. Approved by the Norwegian Maritime Authority. Made in Norway.',
       // Also printed in the share image (app/og/[lang]/route.tsx): keep it short.
-      ogDescription: 'Lightweight, modular ladder for vessels. Certified to ISO 799-1:2019. Made in Norway.',
+      ogDescription: 'Lightweight, modular ladder for vessels. Built to ISO 799-1. Made in Norway.',
     },
     produkt: {
       title: 'Argostep lifeboat ladder – modular, 2–15 m | NorthWestCoast',
       description:
-        'The Argostep lifeboat and embarkation ladder in glass-fibre reinforced plastic: modular, lightweight and strong. Certified to ISO 799-1:2019, approved by the Norwegian Maritime Authority. 2 to 15 metres.',
+        'The Argostep lifeboat and embarkation ladder in glass-fibre reinforced plastic: modular, lightweight and strong. Built to ISO 799-1 and approved by the Norwegian Maritime Authority. 2 to 15 metres.',
     },
     galleri: {
       title: 'Pictures of the Argostep ladder in use | NorthWestCoast',
       description:
-        'See the Argostep lifeboat ladder in pictures – the product, storage cabinets and the ladder in daily use along the Norwegian coast.',
+        'Pictures of the Argostep lifeboat ladder: the ladder, the storage cabinets and the ladder in use on board along the Norwegian coast.',
     },
     nyheter: {
       title: 'News about maritime ladders | NorthWestCoast',
@@ -61,12 +61,12 @@ export const en: Dict = {
     kalkulator: {
       title: 'Ladder calculator – find the right length | NorthWestCoast',
       description:
-        'Work out which Argostep lifeboat ladder your vessel needs from freeboard and mounting point – and order the right length directly.',
+        'Work out which Argostep lifeboat ladder your vessel needs from freeboard and mounting point, and order the right length directly.',
     },
     bestill: {
       title: 'Order the Argostep ladder – lengths and prices | NorthWestCoast',
       description:
-        'Order the Argostep lifeboat ladder: choose a length between 2 and 15 metres and a storage cabinet, see the indicative price excl. VAT and view the ladder in 3D as you configure it.',
+        'Order the Argostep lifeboat ladder: choose a length between 2 and 15 metres and a storage cabinet, and see the indicative price excl. VAT and the ladder in 3D as you choose.',
     },
     omOss: {
       title: 'About us – maritime ladders from Sunnmøre | NorthWestCoast',
@@ -81,7 +81,7 @@ export const en: Dict = {
     leider3d: {
       title: 'Argostep ladder in 3D – interactive model | NorthWestCoast',
       description:
-        'Interactive 3D model of the Argostep ladder. Rotate, zoom and explore it in detail – and view it in AR on your phone.',
+        'Interactive 3D model of the Argostep ladder. Rotate and zoom, or view the ladder in AR on your phone.',
     },
   },
 
@@ -99,64 +99,64 @@ export const en: Dict = {
 
   hero: {
     h1Suffix: 'lifeboat ladder',
-    eyebrow: 'The future of boarding',
-    desc: 'A lightweight, modular ladder designed around safety. Approved by the Norwegian Maritime Authority. Made in Sunnmøre, Norway.',
+    eyebrow: 'Glass-fibre reinforced ladder',
+    desc: 'A light, modular ladder for boats. Worn steps are replaced one at a time, and the ladder is approved by the Norwegian Maritime Authority. Made in Sunnmøre, Norway.',
     ctaOrder: 'Order now →',
     ctaHow: '▶ See how it works',
     statLengths: 'Lengths',
-    statIso: '799-1:2019',
+    statIso: '799-1',
     statMade: 'Made in Norway',
   },
 
   features: {
     handling: {
-      title: 'Easy Handling',
-      desc: 'Considerably lighter than wooden ladders. The click coupling makes deploying and retrieving quick.',
+      title: 'Easy handling',
+      desc: 'Much lighter than a wooden ladder. The steps click together, so the ladder is quick to put out and bring back in.',
     },
     storage: {
-      title: 'Compact Storage',
-      desc: 'Stored in its own weatherproof cabinet – protects against wear and saves deck space.',
+      title: 'Compact storage',
+      desc: 'The ladder folds up and goes in its own cabinet, which stands up to wind and weather. It stays protected and takes little deck space.',
     },
     lifetime: {
-      title: 'Long Service Life',
-      desc: 'Replaceable components in reinforced plastic – change a single step, not the whole ladder.',
+      title: 'Long service life',
+      desc: 'The parts are reinforced plastic and can be replaced one by one. If a step is damaged, you replace just that step.',
     },
-    custom: {
-      title: 'Made to Measure',
-      desc: 'Adapted to your specifications. A flexible solution from 2 to 15 metres.',
+    delivery: {
+      title: 'Fast delivery',
+      desc: 'We make the ladders ourselves in Sunnmøre and deliver fast. If it is urgent, we can deliver the same day.',
     },
   },
 
   how: {
-    label: 'See it in action',
-    title: 'How Argostep Works',
-    sub: 'Argostep makes boarding simpler. Compared with traditional wooden ladders, Argostep is lighter, stronger and more durable – thanks to glass-fibre reinforced plastic.',
+    label: 'How it works',
+    title: 'How Argostep works',
+    sub: 'Argostep is made of glass-fibre reinforced plastic. Compared with a traditional wooden ladder, it is lighter, stronger and more durable.',
     playLabel: 'Play video',
     steps: {
       modular: {
-        title: 'Modular System',
-        desc: 'A simple click coupling for every step. Maintenance without special tools – replace a single step when needed.',
+        title: 'Modular system',
+        desc: 'Each step clicks into place. You need no special tools, and a worn step can be replaced on its own.',
       },
       material: {
-        title: 'Material Choice',
-        desc: 'High-quality glass-fibre reinforced plastic for steps and fittings. Straps securely fastened to every step – low weight and high strength.',
+        title: 'The material',
+        desc: 'Steps and fittings are glass-fibre reinforced plastic, and the straps are fastened to every step. That gives low weight and high strength.',
       },
       storage: {
-        title: 'Storage Solution',
-        desc: 'A dedicated cabinet protected from wind and weather. Extends service life and eliminates wear from exposure.',
+        title: 'Storage',
+        desc: 'A cabinet of its own protects the ladder from wind and weather, so it lasts longer.',
       },
       deploy: {
-        title: 'Rapid Deployment',
-        desc: 'Click-on extenders give stable support. Mounting and dismounting is done quickly by one person.',
+        title: 'Quick to deploy',
+        desc: 'The extenders click on and keep the ladder steady. One person can mount and dismount it in a short time.',
       },
     },
   },
 
   gallery: {
-    pageSub: 'From product to practice – see the ladder from every angle and in daily use along the Norwegian coast.',
+    pageSub: 'The ladder from every side, the cabinets, and the ladder in use on board along the coast.',
     label: 'Product gallery',
     title: 'Argostep in pictures',
-    sub: 'From product to practice – see Argostep from every angle and in daily use along the Norwegian coast.',
+    sub: 'Argostep from every side, and in use on board vessels along the coast.',
     seeAll: 'See all pictures →',
     zoomHint: 'Click the images to enlarge.',
     enlargedAlt: 'Enlarged image',
@@ -171,7 +171,7 @@ export const en: Dict = {
     images: {
       inUse: { alt: 'Ladder in use', label: 'Boarding from the ship’s side' },
       mounted: { alt: 'Mounted on a vessel', label: 'Mounted on a passenger vessel' },
-      practice: { alt: 'Lifeboat ladder in use', label: 'Lifeboat ladder – test drill' },
+      practice: { alt: 'Lifeboat ladder in use', label: 'Test drill with the lifeboat ladder' },
       renderDeployed: { alt: 'Argostep lifeboat ladder fully deployed, hanging from its mounting', label: 'Fully deployed' },
       renderPartly: {
         alt: 'Argostep lifeboat ladder partly deployed, with the remaining steps folded at the bottom',
@@ -179,56 +179,56 @@ export const en: Dict = {
       },
       renderHanging: { alt: 'Argostep lifeboat ladder folded and hanging from its mounting', label: 'Hanging, folded' },
       renderFolded: { alt: 'Argostep lifeboat ladder folded into a compact pack', label: 'Folded' },
-      renderSteps: { alt: 'Close-up of the steps on the Argostep lifeboat ladder', label: 'Steps – close-up' },
+      renderSteps: { alt: 'Close-up of the steps on the Argostep lifeboat ladder', label: 'The steps up close' },
       folded2: { alt: 'Ladder folded', label: 'Compact when folded' },
       cabinet: { alt: 'Storage cabinet', label: 'Storage cabinet' },
-      cabinetOpen: { alt: 'Open case', label: 'Cabinet interior' },
+      cabinetOpen: { alt: 'Open case', label: 'Inside the cabinet' },
       case1: { alt: 'Case on board', label: 'Compact storage on board' },
       case2: { alt: 'Argostep case', label: 'Argostep case on deck' },
-      case3: { alt: 'Case detail', label: 'Case – detail' },
+      case3: { alt: 'Case detail', label: 'The case in detail' },
       case4: { alt: 'Case on the quay', label: 'Ready for use at the quay' },
-      veidar: { alt: 'M/S Veidar', label: 'Installed on board M/S Veidar' },
+      veidar: { alt: 'M/S Veidar', label: 'On board M/S Veidar' },
       tindskjaer: { alt: 'M/S Tindskjær', label: 'M/S Tindskjær' },
       skar1: { alt: 'M/S Skår Senior', label: 'M/S Skår Senior' },
       skar2: { alt: 'M/S Skår Senior installation', label: 'Argostep on M/S Skår Senior' },
-      skar3: { alt: 'M/S Skår Senior detail', label: 'Detail – M/S Skår Senior' },
+      skar3: { alt: 'M/S Skår Senior detail', label: 'Detail from M/S Skår Senior' },
     },
   },
 
   viewer: {
     label: 'Interactive 3D model',
-    title: 'See the Ladder in 3D',
-    sub: 'Rotate, zoom and explore Argostep in detail. Click and drag to rotate – scroll to zoom.',
+    title: 'See the ladder in 3D',
+    sub: 'Click and drag to rotate, and scroll to zoom.',
     modelAlt: 'Argostep 3D model',
     fullscreen: 'View in full screen',
     exitFullscreen: 'Exit full screen',
     infos: {
       deployed: {
-        title: 'Fully Deployed',
-        desc: 'See the ladder as it looks ready for use – with every step and strap in place.',
+        title: 'Ready for use',
+        desc: 'The ladder as it hangs when deployed, with every step and strap in place.',
       },
       detail: {
-        title: 'True-to-Detail Model',
-        desc: 'Glass-fibre reinforced steps, click fittings and side straps shown in detail.',
+        title: 'Every detail',
+        desc: 'The glass-fibre reinforced steps, the click fittings and the straps along the sides.',
       },
       scale: {
-        title: 'Correctly Scaled',
-        desc: 'The model shows the standard 7-step variant. Can you find the right length for your vessel?',
+        title: 'True to scale',
+        desc: 'The model shows the standard version with 7 steps. Not sure which length your vessel needs?',
       },
     },
   },
 
   certs: {
-    label: 'Safety first',
-    title: 'Certified for Safety',
-    sub: 'Argostep is built to the highest standards – and we always aim to exceed them.',
+    label: 'Approvals',
+    title: 'Tested and approved',
+    sub: 'The ladder is built to ISO 799-1 and approved by the Norwegian Maritime Authority for Norwegian ships. The materials are tested by DNV.',
     cards: {
-      iso: { title: 'ISO 799-1:2019', sub: 'Certified for ships and marine technology' },
+      iso: { title: 'ISO 799-1', sub: 'Built to the international standard for ladders' },
       nma: {
         title: 'Norwegian Maritime Authority',
         sub: 'Approved for Norwegian ships',
       },
-      solas: { title: 'SOLAS compatible', sub: 'Meets international safety requirements' },
+      dnv: { title: 'DNV', sub: 'The materials are tested by DNV' },
     },
     vesselsLabel: 'Suitable for',
     vessels: {
@@ -240,9 +240,9 @@ export const en: Dict = {
   },
 
   testimonials: {
-    label: 'Customer feedback',
-    title: 'What our customers say',
-    sub: 'Choose Argostep and join our many satisfied customers along the Norwegian coast.',
+    label: 'Our customers',
+    title: 'From the people who use it',
+    sub: 'Some of the shipowners who have Argostep on board.',
     quotes: {
       tindskjaer:
         'We got our approval! Very pleased with this. Also excellent for small jobs along the ship’s side.',
@@ -253,13 +253,13 @@ export const en: Dict = {
 
   news: {
     label: 'Latest news',
-    title: 'From the Blog',
-    sub: 'Keep up to date with news, cases and regulations for maritime ladders.',
+    title: 'News from us',
+    sub: 'Deliveries, product news and regulations for ladders.',
     readFull: 'Read the full article →',
     seeAll: 'See all posts →',
     readMore: 'Read more →',
     back: '← Back to news',
-    pageLabel: 'From the blog',
+    pageLabel: 'News',
     pageTitle: 'Latest news',
     slides: {
       prev: 'Previous image',
@@ -272,24 +272,24 @@ export const en: Dict = {
 
   faq: {
     contactLabel: 'Contact',
-    label: 'Questions & Answers',
+    label: 'Questions and answers',
     title: 'Frequently asked questions',
-    sub: 'Haven’t found your answer? Contact us directly – we’re happy to help.',
+    sub: 'Can’t find the answer? Ask us directly.',
     contactCta: 'Get in touch →',
     allCta: 'See all questions →',
-    pageLabel: 'Help & Support',
+    pageLabel: 'Help',
     pageSub: 'Find answers to the most common questions about Argostep.',
     searchPlaceholder: 'Search questions and answers…',
-    noMatch: 'No questions match your search.',
-    contactHeading: 'Haven’t found your answer?',
-    contactSub: 'Contact us directly – we’re happy to help.',
+    noMatch: 'No questions match that search.',
+    contactHeading: 'Can’t find the answer?',
+    contactSub: 'Send us your question and we will reply by email.',
     questionLabel: 'Question *',
     questionPlaceholder: 'What would you like to know?',
     submit: 'Send question →',
     categories: {
       all: 'All',
       product: 'Product',
-      certification: 'Certification',
+      certification: 'Approval',
       installation: 'Installation',
       delivery: 'Delivery',
     },
@@ -297,8 +297,8 @@ export const en: Dict = {
 
   contact: {
     label: 'Contact us',
-    title: 'Get in Touch',
-    sub: 'Ask for a quote tailored to your vessel – we reply quickly.',
+    title: 'Get in touch',
+    sub: 'Tell us about the vessel and we will send you a quote. We usually reply within one business day.',
     phone: 'Phone',
     email: 'Email',
     address: 'Address',
@@ -321,31 +321,31 @@ export const en: Dict = {
         parts: 'Spare parts',
       },
       message: 'Message',
-      messagePlaceholder: 'Tell us about your needs (ladder length, vessel type, etc.)',
-      submit: 'Send Enquiry →',
+      messagePlaceholder: 'What kind of vessel is it, and how long a ladder do you need?',
+      submit: 'Send enquiry →',
       sending: 'Sending…',
-      success: '✓ Thank you! We will be in touch shortly.',
+      success: '✓ Thank you! We have your message and will be in touch.',
     },
   },
 
   newsletter: {
     label: 'Newsletter',
-    title: 'Sign up for our newsletter',
-    sub: 'The latest on maritime safety, Argostep and Norwegian maritime regulations.',
-    placeholder: 'Your email address...',
+    title: 'Get the newsletter',
+    sub: 'News about Argostep, deliveries and regulations by email.',
+    placeholder: 'Your email address',
     submit: 'Sign up',
     sending: 'Sending…',
     success: 'Check your email: we have sent a link you need to use to confirm your subscription.',
   },
 
   footer: {
-    tagline: 'High-quality maritime safety equipment. Made in Sunnmøre, Norway.',
+    tagline: 'Ladders and storage cabinets for Norwegian ships. Made in Sunnmøre, Norway.',
     products: 'Products',
     ladder: 'Argostep Lifeboat Ladder',
     parts: 'Spare parts',
     company: 'Company',
     about: 'About us',
-    certifications: 'Certifications',
+    certifications: 'Approvals',
     orderList: 'Order / price list',
     maintenance: 'Maintenance',
     news: 'News',
@@ -362,39 +362,39 @@ export const en: Dict = {
 
   product: {
     answerTitle: 'What is Argostep?',
-    answerBody: 'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic from NorthWestCoast. It is tested to ISO 799-1:2019, approved by the Norwegian Maritime Authority for Norwegian ships, and comes in standard lengths from 2 to 15 metres. Worn steps can be replaced individually, and the ladder is mounted without special tools.',
+    answerBody: 'Argostep is a lightweight, modular embarkation and lifeboat ladder in glass-fibre reinforced plastic from NorthWestCoast. It is built to ISO 799-1, approved by the Norwegian Maritime Authority for Norwegian ships, and comes in standard lengths from 2 to 15 metres. Worn steps can be replaced individually, and the ladder is mounted without special tools.',
     lengthTitle: 'Which length does my vessel need?',
     lengthBody: 'The length depends on the freeboard, the height up to the mounting point and how far the ladder must reach below the waterline. Enter your measurements in the ladder calculator to get a recommended length and order it directly.',
     lengthCta: 'Open the ladder calculator →',
     label: 'Product',
     title: 'Argostep Lifeboat Ladder',
-    sub: 'The lightweight, modular maritime ladder – built for safe boarding along the Norwegian coast. Certified, durable and tailored to your vessel.',
+    sub: 'A light, modular ladder for safe boarding, made for vessels along the Norwegian coast.',
     introLabel: 'Maritime ladder',
     introTitle: 'Built for vessels on the Norwegian coast',
-    introSub: 'The Argostep Lifeboat Ladder is considerably lighter than traditional wooden ladders and far more durable. The modular click system makes deploying and retrieving fast – and worn steps can be replaced individually instead of the whole ladder.',
+    introSub: 'The Argostep Lifeboat Ladder is considerably lighter than a traditional wooden ladder and lasts much longer. The steps click together, so the ladder is quick to put out and bring in. If a step is worn, you replace just that step.',
     fullAlt: 'Argostep Lifeboat Ladder at full length',
     inUseAlt: 'Argostep Lifeboat Ladder in use',
     specs: {
-      lengths: { key: 'Lengths', val: '2 – 15 metres (standard)' },
+      lengths: { key: 'Lengths', val: '2–15 metres (standard)' },
       material: { key: 'Material', val: 'Glass-fibre reinforced plastic' },
-      certification: { key: 'Certification', val: 'ISO 799-1:2019' },
+      certification: { key: 'Standard', val: 'ISO 799-1' },
       approval: { key: 'Approval', val: 'Norwegian Maritime Authority' },
       system: { key: 'System', val: 'Modular click coupling' },
       maintenance: { key: 'Maintenance', val: 'Replaceable individual steps' },
     },
     call: 'Call +47 904 07 341',
     fitLabel: 'Customisation',
-    fitTitle: 'Tailored to your vessel',
-    fitSub: 'The Argostep Lifeboat Ladder comes in standard lengths from 2 to 15 metres. Get in touch if you need something else and we will put together a package for you – including storage cabinets and spare parts.',
-    bandLabel: 'Ready to order?',
-    bandTitle: 'Secure your vessel with Argostep',
-    bandSub: 'Tell us about your vessel and we will put together the right ladder solution and send you a quote quickly.',
+    fitTitle: 'Fitted to your vessel',
+    fitSub: 'The Argostep Lifeboat Ladder comes in standard lengths from 2 to 15 metres. If you need something else, we will put together a solution, with storage cabinets and spare parts if you like.',
+    bandLabel: 'Ordering',
+    bandTitle: 'Ready to order?',
+    bandSub: 'Tell us about the vessel and we will find the right ladder and send you a quote. If it is urgent, we can deliver the same day.',
   },
 
   order: {
     errorSend: 'We could not send the order. Please call +47 904 07 341.',
     errorRetry: 'We could not send the order. Please try again.',
-    checkoutSub: 'We confirm price and delivery time – no obligation.',
+    checkoutSub: 'We confirm price and delivery time before anything is binding. If it is urgent, we can deliver the same day.',
     sendRequest: 'Send request →',
     sendRequestValue: (amount: string) => `Send request · ${amount} kr →`,
     confirmRequest: (what: string) => `✓ Thank you! We have received your request for ${what} and sent you a confirmation by email. We will be in touch with a final quote and delivery time.`,
@@ -424,9 +424,9 @@ export const en: Dict = {
         cabinets > 0 ? `${cabinets} ${cabinets === 1 ? 'cabinet' : 'cabinets'}` : '',
       ].filter(Boolean).join(' and '),
     label: 'Ordering',
-    title: 'Order your Argostep',
-    sub: 'Configure the ladder for your vessel. Choose a length between 2 and 15 metres plus accessories – and see it in 3D as you go. Half-metre lengths and storage cabinets without a ladder can be ordered here too.',
-    configureLabel: 'Configure your ladder',
+    title: 'Order Argostep',
+    sub: 'Put together the ladder for your vessel. Choose a length between 2 and 15 metres and accessories, and see the ladder in 3D as you go. Half-metre lengths and storage cabinets without a ladder can be ordered here too.',
+    configureLabel: 'Put the ladder together',
     productNo: 'Product no.',
     steps: 'steps',
     length: 'Length',
@@ -445,11 +445,11 @@ export const en: Dict = {
     ladderCount: 'ladder(s)',
     rotateHint: 'Drag to rotate',
     leadTitle: 'Where should we send the quote?',
-    leadSub: 'We confirm price and delivery time – normally within one business day.',
+    leadSub: 'We confirm price and delivery time, normally within one business day.',
     submit: 'Send order →',
     sending: 'Sending…',
     confirm:
-      '✓ Thank you! We have received your order. You will get a receipt by email, and we will be in touch with confirmation and delivery time – normally within one business day.',
+      '✓ Thank you! We have received your order. You will get a receipt by email, and we will be in touch with confirmation and delivery time, normally within one business day.',
     note: 'Prices are indicative and exclude VAT. The final quote is confirmed after contact.',
     fields: {
       name: 'Name *',
@@ -470,7 +470,7 @@ export const en: Dict = {
   calculator: {
     label: 'Ladder calculator',
     title: 'Find the right ladder for your vessel',
-    sub: 'Enter the measurements from your vessel and we work out the length you need – then you can order the right ladder straight away.',
+    sub: 'Enter the measurements from your vessel and we work out the length you need. You can order the right ladder straight away.',
     navLabel: 'Calculator',
 
     vesselHeading: 'The vessel',
@@ -480,14 +480,17 @@ export const en: Dict = {
       'The search uses the Norwegian Directorate of Fisheries vessel register, which only lists fishing vessels. For any other vessel, fill in the fields below yourself.',
     search: {
       loading: 'Searching …',
-      empty: 'No vessels found. The register only lists fishing vessels – fill in the details yourself.',
+      empty: 'No vessels found. The register only lists fishing vessels, so fill in the details yourself.',
       unavailable: 'The vessel register is not responding right now. Fill in the details yourself.',
       count: '{n} results. Use the arrow keys and Enter to choose.',
       owner: 'Owner',
     },
     registerName: 'the Norwegian Directorate of Fisheries vessel register',
-    fetchedCheck: 'Check the figures. Every field can be changed.',
-    fetchedNoWidth: 'The register has no beam for this vessel. Enter it yourself.',
+    fetchedCheck:
+      'Fields marked “From the register” have been filled in for you. Fields marked “Enter yourself” are up to you, including the freeboard, which is not in any register. Every field can be changed.',
+    fetchedNoWidth: 'The register has no beam for this vessel.',
+    tagRegister: 'From the register',
+    tagYourself: 'Enter yourself',
     vesselName: 'Vessel name',
     vesselNamePlaceholder: 'e.g. MS Havbris',
     imo: 'IMO no.',
@@ -504,7 +507,7 @@ export const en: Dict = {
     measureHeading: 'Measurements',
     freeboard: 'Freeboard to embarkation deck',
     freeboardHelp:
-      'Vertical height from the waterline up to the deck where the ladder is deployed. Use the lightest seagoing condition – that gives the greatest freeboard.',
+      'Vertical height from the waterline up to the deck where the ladder is deployed. Use the lightest seagoing condition, which gives the greatest freeboard.',
     mountHeight: 'Height from deck to mounting point',
     mountHeightHelp: 'Set 0 if the ladder is fastened at deck level. Otherwise the height up to the rail or bulwark.',
     beam: 'Beam of the vessel',
@@ -563,7 +566,7 @@ export const en: Dict = {
     priceNote: 'Prices are indicative and exclude VAT. The final quote is confirmed after contact.',
 
     disclaimer:
-      'This calculator is a sizing aid – not a certificate of compliance. Final requirements for length and installation are confirmed by your class society, flag state or the Norwegian Maritime Authority. We go through the measurements with you before any order is confirmed.',
+      'This calculator helps you find the right length, but it is not a certificate of compliance. Final requirements for length and installation are confirmed by your class society, flag state or the Norwegian Maritime Authority. We go through the measurements with you before any order is confirmed.',
 
     orderHeading: 'Order this ladder',
     requestHeading: 'Ask for a price on this ladder',
@@ -572,9 +575,9 @@ export const en: Dict = {
     submit: 'Send order →',
     sending: 'Sending…',
     confirm:
-      '✓ Thank you! We have received your order together with your calculation. You will get a receipt by email and we will be in touch with confirmation – normally within one business day.',
+      '✓ Thank you! We have received your order together with your calculation. You will get a receipt by email and we will be in touch with confirmation, normally within one business day.',
     confirmRequest:
-      '✓ Thank you! We have received your request together with your calculation. You will get a receipt by email and we will be in touch with price and delivery time – normally within one business day.',
+      '✓ Thank you! We have received your request together with your calculation. You will get a receipt by email and we will be in touch with price and delivery time, normally within one business day.',
 
     diagram: {
       heading: 'How the length is worked out',
@@ -803,7 +806,7 @@ export const en: Dict = {
         'Steps not in use are stacked at the bottom of the ladder, so no steps are left floating in the sea.',
         'Fit man ropes and magnetic clamps if required by the coast guard.',
       ],
-      note: 'Rigging follows the IMO poster “Required boarding arrangements for pilot” (SOLAS V/23 and IMO Resolution A.1045(27)).',
+      note: 'Rigging follows the IMO poster “Required boarding arrangements for pilot”, which is also shown in the manual.',
       imageAlt: 'The Argostep ladder rigged along the ship’s side',
     },
     storage: {
@@ -888,13 +891,13 @@ export const en: Dict = {
   about: {
     navLabel: 'About us',
     label: 'About NorthWestCoast',
-    title: 'Innovation from Ålesund',
+    title: 'Three founders from Ålesund',
     intro:
-      'NorthWestCoast was founded by three entrepreneurs from Ålesund. With support from local investors and organisations such as Innovation Norway and the Municipality of Ålesund, we have developed a ladder that sets new standards for safety and efficiency.',
+      'NorthWestCoast was started by three founders from Ålesund. With support from local investors, Innovation Norway and the Municipality of Ålesund, we have developed Argostep, a ladder that is easier to handle and simpler to maintain than a traditional wooden ladder.',
     production: {
       label: 'Made in Sunnmøre',
       title: 'Local production',
-      sub: 'Our ladders are proudly made in Sunnmøre, with components from local suppliers. This ensures high quality and supports local business.',
+      sub: 'The ladders are made in Sunnmøre, and the parts come from suppliers nearby. That keeps us close to the people who make the parts, and lets us follow up the quality ourselves.',
       chain:
         'Step and strap fittings are supplied by Pla-Mek, the extenders are made by Rempro, the blocks come from Mesterplast and the straps are sewn at Sula Bedriftstjeneste, before everything is assembled at Haram Industrier.',
       suppliersLabel: 'Our suppliers',
@@ -911,13 +914,13 @@ export const en: Dict = {
     founders: {
       label: 'The founders',
       title: 'Over 80 years of combined experience',
-      sub: 'With more than 80 years of combined maritime experience, our team brings a deep understanding of life at sea and a passion for improving it. Based in Ålesund, we continue our journey towards innovation and safety.',
+      sub: 'Between us we have more than 80 years of experience from the maritime industry. We are based in Ålesund, and you reach us directly by phone and email.',
       role: 'Founder',
     },
     supporters: {
       label: 'Supporters',
-      title: 'Backed by leading organisations',
-      sub: 'Our development has been made possible by support from Innovation Norway and the Municipality of Ålesund, together with local investors who share our vision of safer and more efficient maritime operations.',
+      title: 'Those who have backed us',
+      sub: 'Argostep has been developed with support from Innovation Norway, the Municipality of Ålesund and local investors.',
       names: ['Innovation Norway', 'Municipality of Ålesund'],
     },
   },
@@ -926,8 +929,8 @@ export const en: Dict = {
     navLabel: 'Products',
     overview: 'Product overview',
     label: 'Range',
-    title: 'Our products',
-    sub: 'Innovative maritime solutions for safe boarding and practical storage.',
+    title: 'Ladders, cabinets and spare parts',
+    sub: 'The ladder, the cabinet it is stored in, and the parts you need to keep it in good order.',
     anchors: {
       ladders: 'Ladders',
       storage: 'Storage',
@@ -936,11 +939,11 @@ export const en: Dict = {
     ladder: {
       label: 'Ladders',
       title: 'Argostep embarkation and lifeboat ladder',
-      desc: 'The ultimate modular ladder for both embarkation and lifeboat use. Ultra-compact when folded, robust and safe when deployed.',
+      desc: 'A modular ladder for both embarkation and lifeboat use. It is compact when folded, and steady when deployed.',
       features: [
-        'Modular construction from 2 to 15 metres',
+        'Standard lengths from 2 to 15 metres, longer on request',
         'Approved by the Norwegian Maritime Authority',
-        'Folds ultra-compact',
+        'Compact when folded',
         'Considerably lighter than traditional wooden ladders',
         'Weather-resistant materials',
         'Easy to mount and store',
@@ -952,25 +955,31 @@ export const en: Dict = {
       label: 'Lengths and prices',
       title: 'Find the length that fits',
       sub: (min: number, max: number) =>
-        `Argostep comes in standard lengths from ${min} to ${max} metres. Get in touch if you need something else and we will put together a package for you.`,
-      caption: 'Standard lengths, number of steps and indicative prices for Argostep',
+        `Argostep comes in standard lengths from ${min} to ${max} metres. Half metres and ladders over ${max} metres are made on request.`,
+      caption: 'Standard lengths, number of steps, weight and indicative prices for Argostep',
       price: 'Price excl. VAT',
+      weight: 'Weight',
+      soon: 'Coming soon',
+      overMax: (max: number) => `Over ${max} m`,
+      weightNote: 'Click a length to see its full data sheet. We fill in the weight table as each length is weighed; if you need the weight now, give us a call.',
     },
     storage: {
       label: 'Storage',
       title: 'Storage cabinet',
-      desc: 'A compact, robust storage solution designed specifically for Argostep ladders. Protects the equipment from wind and weather.',
+      desc: 'The cabinet is made for the Argostep ladder. It protects the ladder from wind and weather and takes little space.',
       features: [
         'Weatherproof construction',
         'Easy to mount on a bulkhead or on deck',
-        'Compact design',
-        'Lockable for security',
+        'Takes little space',
+        'Can be locked',
       ],
       caption: 'Cabinet models, the ladder lengths they fit and indicative prices',
       model: 'Model',
       fits: 'Fits ladder',
       fitsRange: (min: number, max: number) => (min === max ? `${min} m` : `${min}–${max} m`),
       from: 'from',
+      datasheet: 'Data sheet',
+      seeDatasheet: 'See data sheet →',
       order: 'Order a ladder with cabinet →',
       alts: {
         closed: 'Closed storage cabinet mounted on a bulkhead on board',
@@ -990,7 +999,7 @@ export const en: Dict = {
         },
         service: {
           title: 'Service and maintenance',
-          desc: 'Contact us about a service agreement, and log completed maintenance for your vessel – with an email receipt as documentation at inspection.',
+          desc: 'Contact us about a service agreement. You log completed maintenance yourself, and the email receipt is your documentation at inspection.',
           cta: 'Log maintenance →',
         },
         customer: {
@@ -1001,9 +1010,55 @@ export const en: Dict = {
       },
     },
     help: {
-      title: 'Need help choosing the right product?',
-      sub: 'Contact us for a no-obligation chat about your needs.',
+      title: 'Not sure what you need?',
+      sub: 'Call or email us and we will work it out together.',
       cta: 'Contact us →',
+    },
+  },
+
+  datasheet: {
+    label: 'Data sheet',
+    title: (model: string) => `Storage cabinet ${model}`,
+    metaTitle: (model: string) => `Storage cabinet ${model}: dimensions, weight and price | NorthWestCoast`,
+    metaDescription: (model: string, range: string) =>
+      `Data sheet for the ${model} storage cabinet for Argostep ladders of ${range} m: dimensions, weight, price and other data.`,
+    specsTitle: 'Technical data',
+    productNo: 'Product number',
+    fits: 'Fits ladder',
+    dimensions: 'Outer dimensions (H × W × D)',
+    weight: 'Weight',
+    price: 'Price excl. VAT',
+    soon: 'Coming soon',
+    onRequest: 'On request',
+    order: 'Order the cabinet →',
+    print: 'Print data sheet',
+    back: '← All products',
+    others: 'Other cabinet models',
+    questionsTitle: 'Questions about the cabinet?',
+    questionsSub: 'Call or email us and we will help you choose the right model.',
+    call: 'Call us',
+    printed: (date: string) => `Printed ${date} from northwestcoast.no. Prices are indicative and excl. VAT.`,
+    ladder: {
+      title: (length: string) => `Argostep ladder ${length} m`,
+      metaTitle: (length: string) => `Argostep ladder ${length} m: steps, weight and price | NorthWestCoast`,
+      metaDescription: (length: string) =>
+        `Data sheet for the ${length} metre Argostep ladder: number of steps, weight, dimensions, storage cabinet and price.`,
+      length: 'Length',
+      steps: 'Number of steps',
+      dimensions: 'Folded dimensions (H × W × D)',
+      cabinet: 'Storage cabinet',
+      noCabinet: 'Get in touch',
+      common: [
+        { label: 'Material', value: 'Injection-moulded glass-fibre reinforced plastic in steps and fittings' },
+        { label: 'Built to', value: 'ISO 799-1' },
+        { label: 'Approved by', value: 'Norwegian Maritime Authority, for Norwegian ships' },
+        { label: 'Materials tested by', value: 'DNV' },
+      ],
+      others: 'Other lengths',
+      order: 'Order the ladder →',
+      back: '← All lengths',
+      questionsTitle: 'Questions about the ladder?',
+      questionsSub: 'Call or email us and we will help you find the right length.',
     },
   },
 
@@ -1034,7 +1089,7 @@ export const en: Dict = {
     },
     specsLabel: 'Specifications',
     specsTitle: 'Technical details',
-    specsSub: 'Technical details for the Argostep maritime ladder.',
+    specsSub: 'Size and weight of a single step.',
     specs: {
       stepWeight: { key: 'Weight per step', val: '1.2 kg' },
       width: { key: 'Width', val: '45 cm' },

@@ -817,7 +817,7 @@ model-viewer {
 }
 
 /* ── CERTS ── */
-.certs { background: var(--navy-mid); }
+.certs { background: var(--navy); }
 
 .certs-grid {
   display: grid;
@@ -1088,7 +1088,7 @@ model-viewer {
 }
 
 /* ── TESTIMONIALS ── */
-.testi { background: var(--navy); }
+.testi { background: var(--navy-mid); }
 
 .testi-grid {
   display: grid;
@@ -1349,10 +1349,22 @@ details.fi[open] .fi-icon { transform: rotate(45deg); }
 
 .fa {
   padding: 0 1.4rem 1.1rem;
-  font-size: 0.86rem;
-  color: var(--text-muted);
+  font-size: 0.9rem;
+  color: var(--text-dim);
   line-height: 1.7;
 }
+
+/* Lenker i svarene (skrives som [tekst](/sti) i admin): grønne og
+   understreket, så de skiller seg tydelig fra teksten rundt. */
+.fa-link {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.fa-link::after { content: '\00a0→'; }
+.fa-link:hover { text-decoration-thickness: 2px; }
 
 /* ── CONTACT ── */
 .contact { background: var(--navy-mid); }
@@ -1856,6 +1868,9 @@ footer {
   font-size: 0.75rem;
   opacity: 0.6;
 }
+
+/* Lenke tilbake til en oversikt: ingen pil ned, den står i teksten. */
+.subpage-back::after { content: none; }
 
 .subpage-nav-link:hover {
   border-color: var(--green);
@@ -4521,6 +4536,27 @@ a.ms-card:hover { border-color: rgba(46, 204, 113, 0.55); background: rgba(46, 2
 }
 .calc-fetched:empty { display: none; }
 
+/* Etter et oppslag: hva registeret fylte ut, og hva brukeren må sette selv. */
+.calc-tag {
+  display: inline-block;
+  margin-left: 0.55rem;
+  padding: 0.08rem 0.4rem;
+  border-radius: var(--r-sm);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.calc-tag-register { background: rgba(46, 204, 113, 0.14); color: var(--green); }
+.calc-tag-yourself { background: rgba(241, 196, 15, 0.13); color: #f4d35e; }
+.calc-field.calc-register input,
+.calc-field.calc-register select {
+  border-color: rgba(46, 204, 113, 0.5);
+  background: rgba(46, 204, 113, 0.07);
+}
+.calc-field.calc-yourself input { border-color: rgba(241, 196, 15, 0.55); }
+
 /* Fartøysøk (components/vessel-search.tsx, variant="site") */
 .calc-combo-box { position: relative; }
 .calc-combo-pop {
@@ -4929,6 +4965,37 @@ a.ms-card:hover { border-color: rgba(46, 204, 113, 0.55); background: rgba(46, 2
 
 .nav-drawer ul li a.nav-drawer-sub:hover { color: var(--green); }
 
+/* Grupper i mobilmenyen (Produkter, Vedlikehold): samme undersider som
+   nedtrekksmenyen på desktop, felt ut under gruppenavnet. */
+.nav-drawer-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-drawer-toggle:hover,
+.nav-drawer-group.open > .nav-drawer-toggle { color: var(--green); }
+.nav-drawer-caret { flex-shrink: 0; transition: transform 0.2s; }
+.nav-drawer-group.open .nav-drawer-caret { transform: rotate(180deg); }
+.nav-drawer ul.nav-drawer-subs {
+  gap: 0;
+  padding: 0.2rem 0 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.nav-drawer ul.nav-drawer-subs[hidden] { display: none; }
+.nav-drawer ul.nav-drawer-subs li a.nav-drawer-sub { border-bottom: none; }
+
 .nav-drawer ul li a.nav-drawer-account {
   display: flex;
   align-items: center;
@@ -4939,6 +5006,7 @@ a.ms-card:hover { border-color: rgba(46, 204, 113, 0.55); background: rgba(46, 2
   .nav-drawer { padding-top: 5rem; }
   .nav-drawer ul li a { padding-top: 0.7rem; padding-bottom: 0.7rem; }
   .nav-drawer ul li a.nav-drawer-sub { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .nav-drawer-toggle { padding-top: 0.7rem; padding-bottom: 0.7rem; }
 }
 
 /* Mellombredder: strammere luft, så alt får plass uten å trenge seg. */
@@ -5110,6 +5178,98 @@ a.ms-card:hover { border-color: rgba(46, 204, 113, 0.55); background: rgba(46, 2
 }
 
 .on-dark .data-table .mono { color: var(--text-dim); }
+
+/* Lenker i tabeller: understreket, så de ikke forveksles med vanlig tekst. */
+.table-link {
+  color: var(--green-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.table-link:hover { text-decoration-thickness: 2px; }
+.on-dark .table-link { color: var(--green); }
+
+.data-table-note {
+  margin: 0;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #678;
+  border-top: 1px solid rgba(10, 22, 40, 0.06);
+  background: rgba(10, 22, 40, 0.02);
+}
+
+/* Mål for en lenke med #anker: under den faste navigasjonslinja. */
+.anchor-target { scroll-margin-top: 6rem; }
+
+/* Datablad for et skap (/produkter/[modell]) */
+.datasheet .range-title { margin-bottom: 1.2rem; }
+.datasheet-table tbody th {
+  width: 45%;
+  font-weight: 500;
+  color: #567;
+}
+.datasheet-table td { font-weight: 600; }
+.datasheet .prod-actions { margin-top: 1.6rem; }
+.datasheet-others {
+  max-width: 1200px;
+  margin: 4rem auto 0;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(10, 22, 40, 0.1);
+}
+.datasheet-others ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+}
+.datasheet-others .muted { color: #678; font-size: 0.88rem; }
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+  body:has(.datasheet) #navbar,
+  body:has(.datasheet) .nav-drawer,
+  body:has(.datasheet) .nav-backdrop,
+  body:has(.datasheet) .wave,
+  body:has(.datasheet) footer,
+  body:has(.datasheet) .fbot,
+  body:has(.datasheet) .subpage-nav-links,
+  body:has(.datasheet) .no-print { display: none !important; }
+  body:has(.datasheet) { background: #fff !important; }
+  body:has(.datasheet) .print-only { display: block; }
+  body:has(.datasheet) .subpage-header {
+    background: #fff;
+    color: #000;
+    padding: 0 0 6mm;
+    text-align: left;
+  }
+  body:has(.datasheet) .subpage-header h1,
+  body:has(.datasheet) .subpage-header p,
+  body:has(.datasheet) .subpage-header .lbl { color: #000; margin-left: 0; }
+  body:has(.datasheet) .subpage-header .lbl-center { justify-content: flex-start; }
+  body:has(.datasheet) .product-intro { background: #fff; padding: 0; }
+  body:has(.datasheet) .product-grid { grid-template-columns: 0.8fr 1.2fr; gap: 8mm; align-items: start; }
+  body:has(.datasheet) .datasheet .range-title { margin-top: 0; }
+  body:has(.datasheet) .data-table-box,
+  body:has(.datasheet) .data-table tr { break-inside: avoid; }
+  body:has(.datasheet) .product-img { height: 70mm; }
+  .datasheet-printed { margin-top: 6mm; font-size: 8.5pt; color: #444; }
+  body:has(.datasheet) .datasheet-print-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 4mm;
+    margin-bottom: 8mm;
+    border-bottom: 0.6pt solid #cfc7ba;
+    font-size: 9pt;
+    color: #333;
+  }
+  body:has(.datasheet) .datasheet-print-head img { width: 48mm; height: auto; }
+}
 
 /* Produkter: lengder og priser */
 .range-wrap {

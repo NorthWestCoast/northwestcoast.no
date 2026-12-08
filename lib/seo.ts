@@ -1,7 +1,8 @@
 import type { LocalizedArticle } from './articles';
-import type { FaqEntry } from './faq';
+import { plainAnswer, type FaqEntry } from './faq';
 import { getDict, LANGS, localePath, SITE_NAME, SITE_URL, type Lang } from './i18n';
 import type { PriceTable } from './pricing';
+import { localSpecs, type Datasheet } from './datasheet';
 import { CONFIRMED_SOCIAL_URLS, FOUNDERS, ORG } from './site';
 
 /**
@@ -183,7 +184,7 @@ export function faqLd(lang: Lang, items: FaqEntry[]) {
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
+      acceptedAnswer: { '@type': 'Answer', text: plainAnswer(item.a) },
     })),
   };
 }
@@ -268,6 +269,68 @@ export function cabinetLd(lang: Lang, table: PriceTable) {
       url: abs(localePath(lang, '/bestill')),
       seller: { '@id': ORG_ID },
     },
+  };
+}
+
+/**
+ * Databladet for ett produkt (skap eller leiderlengde): navn, produktnummer,
+ * mål og vekt som QuantitativeValue (UN/CEFACT-koder), øvrige linjer som
+ * PropertyValue. Bare tall som er lagt inn.
+ */
+export function datasheetLd(
+  lang: Lang,
+  item: {
+    name: string;
+    sku: string;
+    description: string;
+    images: string[];
+    path: string;
+    sheet?: Datasheet;
+    /** Linjer som står på alle produktene av samme slag (materiale, godkjenning). */
+    common?: { label: string; value: string }[];
+    price: number;
+    onRequest?: boolean;
+    /** Skapet er tilbehør til leideren (isAccessoryOrSparePartFor). */
+    accessory?: boolean;
+  },
+) {
+  const sheet = item.sheet;
+  const qv = (value: number | null | undefined, unitCode: string) =>
+    value ? { '@type': 'QuantitativeValue', value, unitCode } : undefined;
+  const properties = [...(item.common ?? []), ...(sheet ? localSpecs(sheet.specs, lang) : [])];
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: item.name,
+    sku: item.sku,
+    description: item.description,
+    image: item.images.map(abs),
+    brand: { '@type': 'Brand', name: 'Argostep' },
+    ...(item.accessory ? { isAccessoryOrSparePartFor: { '@id': PRODUCT_ID } } : {}),
+    url: abs(localePath(lang, item.path)),
+    weight: qv(sheet?.weightKg, 'KGM'),
+    height: qv(sheet?.heightMm, 'MMT'),
+    width: qv(sheet?.widthMm, 'MMT'),
+    depth: qv(sheet?.depthMm, 'MMT'),
+    additionalProperty: properties.length
+      ? properties.map((row) => ({ '@type': 'PropertyValue', name: row.label, value: row.value }))
+      : undefined,
+    offers: item.onRequest
+      ? undefined
+      : {
+          '@type': 'Offer',
+          price: item.price,
+          priceCurrency: 'NOK',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: item.price,
+            priceCurrency: 'NOK',
+            valueAddedTaxIncluded: false,
+          },
+          url: abs(localePath(lang, '/bestill')),
+          seller: { '@id': ORG_ID },
+        },
   };
 }
 

@@ -19,7 +19,7 @@ export const no = {
       'Argostep',
       'NorthWestCoast',
       'Sjøfartsdirektoratet',
-      'ISO 799-1:2019',
+      'ISO 799-1',
       'fiskebåt',
       'ombordstigning',
     ],
@@ -28,17 +28,17 @@ export const no = {
       description:
         'Argostep er en lett, modulær leider til båt: entrings- og livbåtleider i glassfiberarmert plast, fra 2 til 15 meter. Godkjent av Sjøfartsdirektoratet. Produsert på Sunnmøre.',
       // Står også som tekst i delingsbildet (app/og/[lang]/route.tsx): hold den kort.
-      ogDescription: 'Lett, modulær leider til båt. ISO 799-1:2019 sertifisert. Norsk produksjon.',
+      ogDescription: 'Lett, modulær leider til båt. Bygget etter ISO 799-1. Norsk produksjon.',
     },
     produkt: {
       title: 'Argostep livbåtleider – modulær leider, 2–15 m | NorthWestCoast',
       description:
-        'Argostep livbåtleider i glassfiberarmert plast: en modulær, lett og sterk leider til båt. ISO 799-1:2019 sertifisert og godkjent av Sjøfartsdirektoratet. Leveres fra 2 til 15 meter.',
+        'Argostep livbåtleider i glassfiberarmert plast: en modulær, lett og sterk leider til båt. Bygget etter ISO 799-1 og godkjent av Sjøfartsdirektoratet. Leveres fra 2 til 15 meter.',
     },
     galleri: {
       title: 'Bilder av Argostep-leideren i bruk | NorthWestCoast',
       description:
-        'Se Argostep livbåtleider i bilder – produkt, oppbevaringsskap og leideren i daglig bruk langs norskekysten.',
+        'Bilder av Argostep livbåtleider: leideren, oppbevaringsskapene og leideren i bruk om bord langs norskekysten.',
     },
     nyheter: {
       title: 'Nyheter om maritime leidere | NorthWestCoast',
@@ -62,12 +62,12 @@ export const no = {
     kalkulator: {
       title: 'Leiderkalkulator – finn riktig lengde | NorthWestCoast',
       description:
-        'Regn ut hvilken Argostep livbåtleider fartøyet ditt trenger ut fra fribord og festepunkt – og bestill riktig lengde direkte.',
+        'Regn ut hvilken Argostep livbåtleider fartøyet ditt trenger ut fra fribord og festepunkt, og bestill riktig lengde direkte.',
     },
     bestill: {
       title: 'Bestill Argostep-leider – lengder og priser | NorthWestCoast',
       description:
-        'Bestill Argostep livbåtleider: velg lengde mellom 2 og 15 meter og oppbevaringsskap, se veiledende pris eks. mva. og leideren i 3D mens du konfigurerer.',
+        'Bestill Argostep livbåtleider: velg lengde mellom 2 og 15 meter og oppbevaringsskap, og se veiledende pris eks. mva. og leideren i 3D mens du velger.',
     },
     omOss: {
       title: 'Om oss – maritime leidere fra Sunnmøre | NorthWestCoast',
@@ -82,7 +82,7 @@ export const no = {
     leider3d: {
       title: 'Argostep-leideren i 3D – interaktiv modell | NorthWestCoast',
       description:
-        'Interaktiv 3D-modell av Argostep-leideren. Roter, zoom og utforsk i detalj – og se den i AR på mobil.',
+        'Interaktiv 3D-modell av Argostep-leideren. Roter og zoom, eller se leideren i AR på mobilen.',
     },
   },
 
@@ -100,64 +100,64 @@ export const no = {
 
   hero: {
     h1Suffix: 'livbåtleider',
-    eyebrow: 'Fremtidens ombordstigning',
-    desc: 'En lett og modulær leider, designet med fokus på sikkerhet. Godkjent av Sjøfartsdirektoratet. Produsert på Sunnmøre.',
+    eyebrow: 'Leider i glassfiberarmert plast',
+    desc: 'En lett og modulær leider til båt. Slitte trinn byttes enkeltvis, og leideren er godkjent av Sjøfartsdirektoratet. Laget på Sunnmøre.',
     ctaOrder: 'Bestill nå →',
-    ctaHow: '▶ Se hvordan det virker',
+    ctaHow: '▶ Se hvordan den virker',
     statLengths: 'Lengder',
-    statIso: '799-1:2019',
+    statIso: '799-1',
     statMade: 'Norsk produksjon',
   },
 
   features: {
     handling: {
-      title: 'Enkel Håndtering',
-      desc: 'Betydelig lettere enn treleidere. Klikk-kobling gjør utsetting og innhenting raskt.',
+      title: 'Enkel håndtering',
+      desc: 'Mye lettere enn en treleider. Trinnene klikkes sammen, så leideren er rask å sette ut og ta inn igjen.',
     },
     storage: {
-      title: 'Kompakt Lagring',
-      desc: 'Lagres i eget værbestandig skap – beskytt mot slitasje, spar dekksplass.',
+      title: 'Kompakt lagring',
+      desc: 'Leideren foldes sammen og står i et eget skap som tåler vær og vind. Den er beskyttet og tar lite plass på dekk.',
     },
     lifetime: {
-      title: 'Lang Levetid',
-      desc: 'Utskiftbare komponenter av armert plast – bytt ett trinn, ikke hele leideren.',
+      title: 'Lang levetid',
+      desc: 'Delene er av armert plast og kan byttes hver for seg. Er ett trinn skadet, bytter du bare det.',
     },
-    custom: {
-      title: 'Skreddersydd',
-      desc: 'Tilpasset dine spesifikasjoner. Fleksibel løsning fra 2 til 15 meter.',
+    delivery: {
+      title: 'Rask levering',
+      desc: 'Vi lager leiderne selv på Sunnmøre og leverer raskt. Haster det, kan vi levere samme dag.',
     },
   },
 
   how: {
-    label: 'Se den i aksjon',
-    title: 'Hvordan Argostep Fungerer',
-    sub: 'Argostep forenkler ombordstigning. Sammenlignet med tradisjonelle treleidere er Argostep lettere, sterkere og mer holdbar – takket være glassfiberarmert plast.',
+    label: 'Slik virker den',
+    title: 'Slik fungerer Argostep',
+    sub: 'Argostep er laget av glassfiberarmert plast. Sammenlignet med en tradisjonell treleider er den lettere, sterkere og mer holdbar.',
     playLabel: 'Spill av video',
     steps: {
       modular: {
-        title: 'Modulært System',
-        desc: 'Enkel klikk-kobling for hvert trinn. Vedlikehold uten spesialverktøy – bytt ett trinn ved behov.',
+        title: 'Modulært system',
+        desc: 'Hvert trinn klikkes på plass. Du trenger ikke spesialverktøy, og et slitt trinn kan byttes for seg.',
       },
       material: {
-        title: 'Materialvalg',
-        desc: 'Høykvalitets glassfiberarmert plast for trinn og fester. Stropper sikkert festet til hvert trinn – lett vekt og høy styrke.',
+        title: 'Materialet',
+        desc: 'Trinn og fester er av glassfiberarmert plast, og stroppene er festet til hvert trinn. Det gir lav vekt og høy styrke.',
       },
       storage: {
-        title: 'Lagringsløsning',
-        desc: 'Dedikert skap beskyttet mot vær og vind. Forlenger levetiden og eliminerer slitasje fra eksponering.',
+        title: 'Oppbevaring',
+        desc: 'Et eget skap beskytter leideren mot vær og vind, så den holder lenger.',
       },
       deploy: {
-        title: 'Rask Utsetting',
-        desc: 'Klikkbare forlengere gir stabil støtte. Montering og demontering utføres raskt av én person.',
+        title: 'Rask utsetting',
+        desc: 'Forlengerne klikkes på og holder leideren stødig. Én person kan montere og demontere den på kort tid.',
       },
     },
   },
 
   gallery: {
-    pageSub: 'Fra produkt til praksis – se leideren fra alle vinkler og i daglig bruk langs norskekysten.',
+    pageSub: 'Leideren fra alle kanter, skapene og leideren i bruk om bord langs kysten.',
     label: 'Produktgalleri',
     title: 'Argostep i bilder',
-    sub: 'Fra produkt til praksis – se Argostep fra alle vinkler og i daglig bruk langs norskekysten.',
+    sub: 'Argostep fra alle kanter, og i bruk om bord på fartøy langs kysten.',
     seeAll: 'Se alle bilder →',
     zoomHint: 'Klikk på bildene for å forstørre.',
     enlargedAlt: 'Forstørret bilde',
@@ -172,7 +172,7 @@ export const no = {
     images: {
       inUse: { alt: 'Leider i bruk', label: 'Ombordstigning fra skutesiden' },
       mounted: { alt: 'Montert fartøy', label: 'Montert på passasjerfartøy' },
-      practice: { alt: 'Livbåtleider i bruk', label: 'Livbåtleider – testdykk' },
+      practice: { alt: 'Livbåtleider i bruk', label: 'Testdykk med livbåtleideren' },
       renderDeployed: { alt: 'Argostep livbåtleider helt utfelt, hengt opp i festet', label: 'Helt utfelt' },
       renderPartly: {
         alt: 'Argostep livbåtleider delvis utfelt, med resten av trinnene foldet sammen nederst',
@@ -180,53 +180,53 @@ export const no = {
       },
       renderHanging: { alt: 'Argostep livbåtleider foldet sammen og hengt opp i festet', label: 'Foldet i festet' },
       renderFolded: { alt: 'Argostep livbåtleider foldet sammen til en kompakt pakke', label: 'Sammenfoldet' },
-      renderSteps: { alt: 'Nærbilde av trinnene på Argostep livbåtleider', label: 'Trinn – nærbilde' },
+      renderSteps: { alt: 'Nærbilde av trinnene på Argostep livbåtleider', label: 'Trinnene på nært hold' },
       folded2: { alt: 'Leider foldet', label: 'Kompakt sammenfoldet' },
       cabinet: { alt: 'Oppbevaringsskap', label: 'Oppbevaringsskap' },
-      cabinetOpen: { alt: 'Åpen kasse', label: 'Innvendig lagringsskap' },
+      cabinetOpen: { alt: 'Åpen kasse', label: 'Inne i skapet' },
       case1: { alt: 'Kasse ombord', label: 'Kompakt oppbevaring ombord' },
-      case2: { alt: 'Argostep kasse', label: 'Argostep kasse på dekk' },
-      case3: { alt: 'Kasse detalj', label: 'Kasse – detalj' },
+      case2: { alt: 'Argostep kasse', label: 'Argostep-kasse på dekk' },
+      case3: { alt: 'Kasse detalj', label: 'Kassen i detalj' },
       case4: { alt: 'Kasse på kai', label: 'Klar for bruk ved kai' },
-      veidar: { alt: 'M/S Veidar', label: 'Plassert ombord M/S Veidar' },
+      veidar: { alt: 'M/S Veidar', label: 'Om bord på M/S Veidar' },
       tindskjaer: { alt: 'M/S Tindskjær', label: 'M/S Tindskjær' },
       skar1: { alt: 'M/S Skår Senior', label: 'M/S Skår Senior' },
       skar2: { alt: 'M/S Skår Senior installasjon', label: 'Argostep på M/S Skår Senior' },
-      skar3: { alt: 'M/S Skår Senior detalj', label: 'Detalj – M/S Skår Senior' },
+      skar3: { alt: 'M/S Skår Senior detalj', label: 'Detalj fra M/S Skår Senior' },
     },
   },
 
   viewer: {
     label: 'Interaktiv 3D-modell',
-    title: 'Se Stigen i 3D',
-    sub: 'Roter, zoom og utforsk Argostep i detalj. Klikk og dra for å rotere – skroll for å zoome.',
+    title: 'Se leideren i 3D',
+    sub: 'Klikk og dra for å rotere, og skroll for å zoome.',
     modelAlt: 'Argostep 3D modell',
     fullscreen: 'Vis i fullskjerm',
     exitFullscreen: 'Lukk fullskjerm',
     infos: {
       deployed: {
-        title: 'Full Utfelling',
-        desc: 'Se leideren slik den ser ut klar for bruk – med alle trinn og stropper på plass.',
+        title: 'Klar til bruk',
+        desc: 'Leideren slik den henger når den er satt ut, med alle trinn og stropper på plass.',
       },
       detail: {
-        title: 'Detaljtro Modell',
-        desc: 'Glassfiberarmert plast trinn, klikkfester og sidestropper vist i detalj.',
+        title: 'Alle detaljer',
+        desc: 'Trinnene i glassfiberarmert plast, klikkfestene og stroppene på sidene.',
       },
       scale: {
-        title: 'Skalert korrekt',
-        desc: 'Modellen representerer standard 7-trinns variant. Finner du riktig lengde for ditt fartøy?',
+        title: 'Riktig skala',
+        desc: 'Modellen viser standardvarianten med 7 trinn. Lurer du på hvilken lengde fartøyet trenger?',
       },
     },
   },
 
   certs: {
-    label: 'Sikkerhet først',
-    title: 'Sertifisert for Sikkerhet',
-    sub: 'Argostep er bygget etter de høyeste standarder – og vi sikter alltid mot å overgå dem.',
+    label: 'Godkjenninger',
+    title: 'Testet og godkjent',
+    sub: 'Leideren er bygget etter ISO 799-1 og godkjent av Sjøfartsdirektoratet for norske skip. Materialene er testet av DNV.',
     cards: {
-      iso: { title: 'ISO 799-1:2019', sub: 'Sertifisert for skip og maritim teknologi' },
+      iso: { title: 'ISO 799-1', sub: 'Bygget etter den internasjonale standarden for leidere' },
       nma: { title: 'Sjøfartsdirektoratet', sub: 'Godkjent for norske skip' },
-      solas: { title: 'SOLAS-kompatibel', sub: 'Oppfyller internasjonale sikkerhetskrav' },
+      dnv: { title: 'DNV', sub: 'Materialene er testet av DNV' },
     },
     vesselsLabel: 'Egnet for',
     vessels: {
@@ -238,9 +238,9 @@ export const no = {
   },
 
   testimonials: {
-    label: 'Kundetilbakemeldinger',
-    title: 'Hva våre kunder sier',
-    sub: 'Velg Argostep og bli en av våre mange fornøyde kunder langs norskekysten.',
+    label: 'Kundene våre',
+    title: 'Fra dem som bruker den',
+    sub: 'Noen av rederiene som har Argostep om bord.',
     quotes: {
       tindskjaer:
         'Vi fikk godkjenning! Veldig fornøyd med dette. Også flott for små jobber langs skutesiden.',
@@ -251,13 +251,13 @@ export const no = {
 
   news: {
     label: 'Siste nytt',
-    title: 'Fra Bloggen',
-    sub: 'Hold deg oppdatert med nyheter, caser og forskrifter for maritime leidere.',
+    title: 'Nytt fra oss',
+    sub: 'Leveranser, produktnytt og regelverk for leidere.',
     readFull: 'Les hele artikkelen →',
     seeAll: 'Se alle innlegg →',
     readMore: 'Les mer →',
     back: '← Tilbake til nyheter',
-    pageLabel: 'Fra bloggen',
+    pageLabel: 'Nyheter',
     pageTitle: 'Siste nytt',
     slides: {
       prev: 'Forrige bilde',
@@ -270,24 +270,24 @@ export const no = {
 
   faq: {
     contactLabel: 'Kontakt',
-    label: 'Spørsmål & Svar',
+    label: 'Spørsmål og svar',
     title: 'Ofte stilte spørsmål',
-    sub: 'Ikke funnet svaret? Kontakt oss direkte – vi hjelper gjerne.',
+    sub: 'Finner du ikke svaret? Spør oss direkte.',
     contactCta: 'Ta kontakt →',
     allCta: 'Se alle spørsmål →',
-    pageLabel: 'Hjelp & Support',
+    pageLabel: 'Hjelp',
     pageSub: 'Finn svar på de vanligste spørsmålene om Argostep.',
     searchPlaceholder: 'Søk i spørsmål og svar…',
-    noMatch: 'Ingen spørsmål matcher søket ditt.',
-    contactHeading: 'Ikke funnet svaret?',
-    contactSub: 'Kontakt oss direkte – vi hjelper gjerne.',
+    noMatch: 'Fant ingen spørsmål som passer.',
+    contactHeading: 'Finner du ikke svaret?',
+    contactSub: 'Send oss spørsmålet, så svarer vi på e-post.',
     questionLabel: 'Spørsmål *',
     questionPlaceholder: 'Hva lurer du på?',
     submit: 'Send spørsmål →',
     categories: {
       all: 'Alle',
       product: 'Produkt',
-      certification: 'Sertifisering',
+      certification: 'Godkjenning',
       installation: 'Montering',
       delivery: 'Leveranse',
     },
@@ -295,8 +295,8 @@ export const no = {
 
   contact: {
     label: 'Kontakt oss',
-    title: 'Ta Kontakt',
-    sub: 'Be om tilbud tilpasset ditt fartøy – vi svarer raskt.',
+    title: 'Ta kontakt',
+    sub: 'Fortell oss om fartøyet, så sender vi et tilbud. Vi svarer som regel innen én virkedag.',
     phone: 'Telefon',
     email: 'E-post',
     address: 'Adresse',
@@ -305,7 +305,7 @@ export const no = {
     founders: 'Grunnleggerne',
     form: {
       name: 'Navn *',
-      namePlaceholder: 'Ditt navn',
+      namePlaceholder: 'Navnet ditt',
       email: 'E-post *',
       emailPlaceholder: 'epost@firma.no',
       phone: 'Telefon',
@@ -319,31 +319,31 @@ export const no = {
         parts: 'Reservedeler',
       },
       message: 'Melding',
-      messagePlaceholder: 'Fortell oss om dine behov (lengde på leider, fartøystype, osv.)',
-      submit: 'Send Forespørsel →',
+      messagePlaceholder: 'Hva slags fartøy er det, og hvor lang leider trenger dere?',
+      submit: 'Send forespørsel →',
       sending: 'Sender…',
-      success: '✓ Takk! Vi tar kontakt snart.',
+      success: '✓ Takk! Vi har fått meldingen og tar kontakt.',
     },
   },
 
   newsletter: {
     label: 'Nyhetsbrev',
-    title: 'Registrer deg for å motta nyhetsbrev',
-    sub: 'Siste nyheter om maritim sikkerhet, Argostep og norske sjøfartsforskrifter.',
-    placeholder: 'Din e-postadresse...',
-    submit: 'Registrer',
+    title: 'Få nyhetsbrevet',
+    sub: 'Nytt om Argostep, leveranser og regelverk på e-post.',
+    placeholder: 'E-postadressen din',
+    submit: 'Meld meg på',
     sending: 'Sender…',
     success: 'Sjekk e-posten din: vi har sendt en lenke du må trykke på for å bekrefte påmeldingen.',
   },
 
   footer: {
-    tagline: 'Maritimt sikkerhetsutstyr av høy kvalitet. Norsk produksjon fra Sunnmøre.',
+    tagline: 'Leidere og oppbevaringsskap for norske skip. Laget på Sunnmøre.',
     products: 'Produkter',
     ladder: 'Argostep Livbåtleider',
     parts: 'Reservedeler',
     company: 'Selskap',
     about: 'Om oss',
-    certifications: 'Sertifiseringer',
+    certifications: 'Godkjenninger',
     orderList: 'Bestill / prisliste',
     maintenance: 'Vedlikehold',
     news: 'Nyheter',
@@ -360,39 +360,39 @@ export const no = {
 
   product: {
     answerTitle: 'Hva er Argostep?',
-    answerBody: 'Argostep er en lett, modulær entrings- og livbåtleider i glassfiberarmert plast fra NorthWestCoast. Den er testet etter ISO 799-1:2019, godkjent av Sjøfartsdirektoratet for norske skip, og leveres i standardlengder fra 2 til 15 meter. Slitte trinn kan byttes enkeltvis, og leideren monteres uten spesialverktøy.',
+    answerBody: 'Argostep er en lett, modulær entrings- og livbåtleider i glassfiberarmert plast fra NorthWestCoast. Den er bygget etter ISO 799-1, godkjent av Sjøfartsdirektoratet for norske skip, og leveres i standardlengder fra 2 til 15 meter. Slitte trinn kan byttes enkeltvis, og leideren monteres uten spesialverktøy.',
     lengthTitle: 'Hvilken lengde trenger fartøyet mitt?',
     lengthBody: 'Lengden avhenger av fribordet, høyden opp til festepunktet og hvor langt leideren skal nå under vannlinjen. Legg inn målene i leiderkalkulatoren, så får du anbefalt lengde og kan bestille den direkte.',
     lengthCta: 'Åpne leiderkalkulatoren →',
     label: 'Produkt',
     title: 'Argostep Livbåtleider',
-    sub: 'Den lette, modulære maritime leideren – bygget for trygg ombordstigning langs norskekysten. Sertifisert, holdbar og skreddersydd ditt fartøy.',
+    sub: 'En lett, modulær leider for trygg ombordstigning, laget for fartøy langs norskekysten.',
     introLabel: 'Maritim leider',
     introTitle: 'Bygget for norske fartøy',
-    introSub: 'Argostep Livbåtleider er betydelig lettere enn tradisjonelle treleidere og langt mer holdbar. Det modulære klikk-systemet gjør utsetting og innhenting raskt – og slitte trinn kan byttes enkeltvis i stedet for hele leideren.',
+    introSub: 'Argostep Livbåtleider er betydelig lettere enn en tradisjonell treleider og holder mye lenger. Trinnene klikkes sammen, så leideren er rask å sette ut og ta inn. Er et trinn slitt, bytter du bare det trinnet.',
     fullAlt: 'Argostep Livbåtleider i full lengde',
     inUseAlt: 'Argostep Livbåtleider i bruk',
     specs: {
-      lengths: { key: 'Lengder', val: '2 – 15 meter (standard)' },
+      lengths: { key: 'Lengder', val: '2–15 meter (standard)' },
       material: { key: 'Materiale', val: 'Glassfiberarmert plast' },
-      certification: { key: 'Sertifisering', val: 'ISO 799-1:2019' },
+      certification: { key: 'Standard', val: 'ISO 799-1' },
       approval: { key: 'Godkjenning', val: 'Sjøfartsdirektoratet' },
       system: { key: 'System', val: 'Modulært klikk-koblet' },
       maintenance: { key: 'Vedlikehold', val: 'Utskiftbare enkelttrinn' },
     },
     call: 'Ring +47 904 07 341',
     fitLabel: 'Tilpasning',
-    fitTitle: 'Skreddersydd ditt fartøy',
-    fitSub: 'Argostep Livbåtleider leveres som standard lengder fra 2 til 15 meter. Ta kontakt ved andre behov, så skreddersyr vi en pakke for deg – inkludert oppbevaringsskap og reservedeler.',
-    bandLabel: 'Klar til å bestille?',
-    bandTitle: 'Sikre fartøyet ditt med Argostep',
-    bandSub: 'Fortell oss om fartøyet ditt, så setter vi sammen riktig leiderløsning og sender deg et tilbud raskt.',
+    fitTitle: 'Tilpasset fartøyet ditt',
+    fitSub: 'Argostep Livbåtleider leveres i standardlengder fra 2 til 15 meter. Trenger du noe annet, setter vi sammen en løsning, gjerne med oppbevaringsskap og reservedeler.',
+    bandLabel: 'Bestilling',
+    bandTitle: 'Klar til å bestille?',
+    bandSub: 'Fortell oss om fartøyet, så finner vi riktig leider og sender deg et tilbud. Haster det, kan vi levere samme dag.',
   },
 
   order: {
     errorSend: 'Vi klarte ikke å sende bestillingen. Ring +47 904 07 341.',
     errorRetry: 'Vi klarte ikke å sende bestillingen. Prøv igjen.',
-    checkoutSub: 'Vi bekrefter pris og leveringstid – ingen forpliktelse.',
+    checkoutSub: 'Vi bekrefter pris og leveringstid før noe er bindende. Haster det, kan vi levere samme dag.',
     sendRequest: 'Send forespørsel →',
     sendRequestValue: (amount: string) => `Send forespørsel · ${amount} kr →`,
     confirmRequest: (what: string) => `✓ Takk! Vi har mottatt forespørselen på ${what} og sendt deg en bekreftelse på e-post. Vi tar kontakt for endelig tilbud og leveringstid.`,
@@ -422,9 +422,9 @@ export const no = {
         cabinets > 0 ? `${cabinets} skap` : '',
       ].filter(Boolean).join(' og '),
     label: 'Bestilling',
-    title: 'Bestill din Argostep',
-    sub: 'Sett sammen leideren for ditt fartøy. Velg lengde mellom 2 og 15 meter og tilbehør – se den i 3D mens du konfigurerer. Halvmetere og oppbevaringsskap uten leider bestiller du samme sted.',
-    configureLabel: 'Konfigurer din leider',
+    title: 'Bestill Argostep',
+    sub: 'Sett sammen leideren for fartøyet. Velg lengde mellom 2 og 15 meter og tilbehør, og se leideren i 3D mens du velger. Halvmetere og oppbevaringsskap uten leider bestiller du her også.',
+    configureLabel: 'Sett sammen leideren',
     productNo: 'Produktnr.',
     steps: 'trinn',
     length: 'Lengde',
@@ -437,21 +437,21 @@ export const no = {
     more: 'Flere',
     remove: 'Fjern',
     addToOrder: 'Legg til i bestilling',
-    yourOrder: 'Din bestilling',
+    yourOrder: 'Bestillingen din',
     total: 'Totalsum',
     emptyHint: 'Legg til en leider eller et skap',
     ladderCount: 'leider(e)',
     rotateHint: 'Dra for å rotere',
     leadTitle: 'Hvor skal vi sende tilbudet?',
-    leadSub: 'Vi bekrefter pris og leveringstid – normalt innen én virkedag.',
+    leadSub: 'Vi bekrefter pris og leveringstid, normalt innen én virkedag.',
     submit: 'Send bestilling →',
     sending: 'Sender…',
     confirm:
-      '✓ Takk! Vi har mottatt din bestilling. Du får en kvittering på e-post, og vi tar kontakt med bekreftelse og leveringstid – normalt innen én virkedag.',
+      '✓ Takk! Vi har fått bestillingen. Du får en kvittering på e-post, og vi tar kontakt med bekreftelse og leveringstid, normalt innen én virkedag.',
     note: 'Prisen er veiledende eks. mva. Endelig tilbud bekreftes etter kontakt.',
     fields: {
       name: 'Navn *',
-      namePlaceholder: 'Ditt navn',
+      namePlaceholder: 'Navnet ditt',
       email: 'E-post *',
       emailPlaceholder: 'epost@firma.no',
       phone: 'Telefon',
@@ -468,7 +468,7 @@ export const no = {
   calculator: {
     label: 'Leiderkalkulator',
     title: 'Finn riktig leider for fartøyet',
-    sub: 'Legg inn målene fra fartøyet, så regner vi ut hvilken lengde du trenger – og du kan bestille riktig leider med én gang.',
+    sub: 'Legg inn målene fra fartøyet, så regner vi ut hvilken lengde du trenger. Riktig leider kan du bestille med én gang.',
     navLabel: 'Kalkulator',
 
     vesselHeading: 'Fartøyet',
@@ -478,14 +478,17 @@ export const no = {
       'Søket går i Fiskeridirektoratets fartøyregister, som bare har fiskefartøy. Har du et annet fartøy, fyller du inn feltene under selv.',
     search: {
       loading: 'Søker …',
-      empty: 'Fant ingen fartøy. Registeret har bare fiskefartøy – fyll inn opplysningene selv.',
+      empty: 'Fant ingen fartøy. Registeret har bare fiskefartøy, så fyll inn opplysningene selv.',
       unavailable: 'Fartøyregisteret svarer ikke akkurat nå. Fyll inn opplysningene selv.',
       count: '{n} treff. Velg med piltastene og Enter.',
       owner: 'Eier',
     },
     registerName: 'Fiskeridirektoratets fartøyregister',
-    fetchedCheck: 'Kontroller tallene. Alle felt kan endres.',
-    fetchedNoWidth: 'Registeret har ikke bredden på dette fartøyet. Legg den inn selv.',
+    fetchedCheck:
+      'Felt merket «Fra registeret» er fylt ut for deg. Felt merket «Fyll inn selv» må du sette, blant dem fribordet, som ikke står i noe register. Alle felt kan endres.',
+    fetchedNoWidth: 'Registeret har ikke bredden på dette fartøyet.',
+    tagRegister: 'Fra registeret',
+    tagYourself: 'Fyll inn selv',
     vesselName: 'Navn på fartøy',
     vesselNamePlaceholder: 'F.eks. MS Havbris',
     imo: 'IMO nr',
@@ -502,7 +505,7 @@ export const no = {
     measureHeading: 'Mål',
     freeboard: 'Fribord til innstigningsdekk',
     freeboardHelp:
-      'Loddrett høyde fra vannlinjen opp til dekket der leideren settes ut. Bruk letteste seilingstilstand – det gir det største fribordet.',
+      'Loddrett høyde fra vannlinjen opp til dekket der leideren settes ut. Bruk letteste seilingstilstand, som gir størst fribord.',
     mountHeight: 'Høyde fra dekk til festepunkt',
     mountHeightHelp: 'Sett 0 hvis leideren festes i dekksnivå. Ellers høyden opp til rekke eller skansekledning.',
     beam: 'Bredde på fartøyet',
@@ -561,7 +564,7 @@ export const no = {
     priceNote: 'Prisen er veiledende eks. mva. Endelig tilbud bekreftes etter kontakt.',
 
     disclaimer:
-      'Kalkulatoren er et hjelpemiddel for å finne riktig lengde – ikke en godkjenning. Endelige krav til lengde og montering bekreftes av klasseselskap, flaggstat eller Sjøfartsdirektoratet. Vi går gjennom målene sammen med deg før bestillingen bekreftes.',
+      'Kalkulatoren hjelper deg å finne riktig lengde, men den er ikke en godkjenning. Endelige krav til lengde og montering bekreftes av klasseselskap, flaggstat eller Sjøfartsdirektoratet. Vi går gjennom målene sammen med deg før bestillingen bekreftes.',
 
     orderHeading: 'Bestill denne leideren',
     requestHeading: 'Be om pris på denne leideren',
@@ -570,9 +573,9 @@ export const no = {
     submit: 'Send bestilling →',
     sending: 'Sender…',
     confirm:
-      '✓ Takk! Vi har mottatt bestillingen med utregningen din. Du får kvittering på e-post, og vi tar kontakt med bekreftelse – normalt innen én virkedag.',
+      '✓ Takk! Vi har mottatt bestillingen med utregningen din. Du får kvittering på e-post, og vi tar kontakt med bekreftelse, normalt innen én virkedag.',
     confirmRequest:
-      '✓ Takk! Vi har mottatt forespørselen med utregningen din. Du får kvittering på e-post, og vi tar kontakt med pris og leveringstid – normalt innen én virkedag.',
+      '✓ Takk! Vi har mottatt forespørselen med utregningen din. Du får kvittering på e-post, og vi tar kontakt med pris og leveringstid, normalt innen én virkedag.',
 
     diagram: {
       heading: 'Slik regnes lengden',
@@ -805,7 +808,7 @@ export const no = {
         'Trinnene som ikke trengs, samles nederst på leideren, så ingen trinn ligger og flyter i sjøen.',
         'Monter mannetau og magnetklemmer hvis Kystvakten krever det.',
       ],
-      note: 'Riggingen følger IMO-plakaten «Required boarding arrangements for pilot» (SOLAS V/23 og IMO-resolusjon A.1045(27)).',
+      note: 'Riggingen følger IMO-plakaten «Required boarding arrangements for pilot», som også står i manualen.',
       imageAlt: 'Argostep-leideren rigget langs skutesiden',
     },
     storage: {
@@ -893,13 +896,13 @@ export const no = {
   about: {
     navLabel: 'Om oss',
     label: 'Om NorthWestCoast',
-    title: 'Innovasjon fra Ålesund',
+    title: 'Tre gründere fra Ålesund',
     intro:
-      'NorthWestCoast ble etablert av tre gründere fra Ålesund. Med støtte fra lokale investorer og organisasjoner som Innovasjon Norge og Ålesund kommune har vi utviklet en leider som setter nye standarder for sikkerhet og effektivitet.',
+      'NorthWestCoast ble startet av tre gründere fra Ålesund. Med støtte fra lokale investorer, Innovasjon Norge og Ålesund kommune har vi utviklet Argostep, en leider som er lettere å håndtere og enklere å vedlikeholde enn en tradisjonell treleider.',
     production: {
       label: 'Produsert på Sunnmøre',
       title: 'Lokal produksjon',
-      sub: 'Våre leidere er produsert med stolthet på Sunnmøre, med komponenter fra lokale leverandører. Dette sikrer høy kvalitet og støtter lokalt næringsliv.',
+      sub: 'Leiderne lages på Sunnmøre, og delene kommer fra leverandører i nærheten. Da har vi kort vei til dem som lager delene, og vi kan følge opp kvaliteten selv.',
       chain:
         'Trinn- og stroppefester leveres av Pla-Mek, forlengerne produseres av Rempro, klossene kommer fra Mesterplast, og stroppene sys hos Sula Bedriftstjeneste, før alt settes sammen hos Haram Industrier.',
       suppliersLabel: 'Leverandørene våre',
@@ -916,13 +919,13 @@ export const no = {
     founders: {
       label: 'Gründerne',
       title: 'Over 80 års samlet erfaring',
-      sub: 'Med over 80 års samlet maritim erfaring bringer vårt team en dyp forståelse og lidenskap for å forbedre livet til sjøs. Med base i Ålesund fortsetter vi vår reise mot innovasjon og sikkerhet.',
+      sub: 'Til sammen har vi over 80 års erfaring fra maritim næring. Vi holder til i Ålesund, og du når oss direkte på telefon og e-post.',
       role: 'Grunnlegger',
     },
     supporters: {
       label: 'Støttespillere',
-      title: 'Støttet av ledende organisasjoner',
-      sub: 'Vår utvikling har vært muliggjort gjennom støtte fra Innovasjon Norge og Ålesund kommune, sammen med lokale investorer som deler vår visjon om tryggere og mer effektive maritime operasjoner.',
+      title: 'De som har støttet oss',
+      sub: 'Utviklingen av Argostep er gjort med støtte fra Innovasjon Norge, Ålesund kommune og lokale investorer.',
       names: ['Innovasjon Norge', 'Ålesund kommune'],
     },
   },
@@ -931,8 +934,8 @@ export const no = {
     navLabel: 'Produkter',
     overview: 'Produktoversikt',
     label: 'Sortiment',
-    title: 'Våre produkter',
-    sub: 'Innovative maritime løsninger for sikker entring og praktisk lagring.',
+    title: 'Leidere, skap og reservedeler',
+    sub: 'Leideren, skapet den oppbevares i, og delene du trenger for å holde den i stand.',
     anchors: {
       ladders: 'Leidere',
       storage: 'Oppbevaring',
@@ -941,11 +944,11 @@ export const no = {
     ladder: {
       label: 'Leidere',
       title: 'Argostep entrings- og livbåtleider',
-      desc: 'Den ultimate modulære leideren for både entring og livbåt. Ultrakompakt når den er brettet sammen, robust og trygg når den er foldet ut.',
+      desc: 'En modulær leider til både entring og livbåt. Den er kompakt når den er foldet sammen, og stø når den er satt ut.',
       features: [
-        'Modulær konstruksjon fra 2 til 15 meter',
+        'Standardlengder fra 2 til 15 meter, lengre på forespørsel',
         'Godkjent av Sjøfartsdirektoratet',
-        'Ultrakompakt sammenlegging',
+        'Kompakt når den er foldet sammen',
         'Betydelig lettere enn tradisjonelle treleidere',
         'Værbestandige materialer',
         'Enkel montering og lagring',
@@ -957,25 +960,31 @@ export const no = {
       label: 'Lengder og priser',
       title: 'Finn lengden som passer',
       sub: (min: number, max: number) =>
-        `Argostep leveres i standardlengder fra ${min} til ${max} meter. Ta kontakt ved andre behov, så skreddersyr vi en pakke for deg.`,
-      caption: 'Standardlengder, antall trinn og veiledende priser for Argostep',
+        `Argostep leveres i standardlengder fra ${min} til ${max} meter. Halvmetere og leidere over ${max} meter lager vi på forespørsel.`,
+      caption: 'Standardlengder, antall trinn, vekt og veiledende priser for Argostep',
       price: 'Pris eks. mva.',
+      weight: 'Vekt',
+      soon: 'Kommer snart',
+      overMax: (max: number) => `Over ${max} m`,
+      weightNote: 'Trykk på en lengde for å se hele databladet. Vekttabellen fylles ut etter hvert som lengdene er veid; trenger du vekten nå, ring oss.',
     },
     storage: {
       label: 'Oppbevaring',
       title: 'Oppbevaringsskap',
-      desc: 'Kompakt og robust oppbevaringsløsning designet spesielt for Argostep-leidere. Beskytter utstyret mot vær og vind.',
+      desc: 'Skapet er laget for Argostep-leideren. Det beskytter leideren mot vær og vind og tar lite plass.',
       features: [
         'Værbestandig konstruksjon',
         'Enkel vegg- og dekkmontering',
-        'Kompakt design',
-        'Låsbar for sikkerhet',
+        'Tar lite plass',
+        'Kan låses',
       ],
       caption: 'Skapmodeller, hvilke leiderlengder de passer til og veiledende priser',
       model: 'Modell',
       fits: 'Passer leider',
       fitsRange: (min: number, max: number) => (min === max ? `${min} m` : `${min}–${max} m`),
       from: 'fra',
+      datasheet: 'Datablad',
+      seeDatasheet: 'Se datablad →',
       order: 'Bestill leider med skap →',
       alts: {
         closed: 'Lukket oppbevaringsskap montert på vegg om bord',
@@ -995,7 +1004,7 @@ export const no = {
         },
         service: {
           title: 'Service og vedlikehold',
-          desc: 'Ta kontakt for serviceavtale, og registrer utført vedlikehold for fartøyet – med kvittering på e-post som dokumentasjon ved tilsyn.',
+          desc: 'Ta kontakt for serviceavtale. Utført vedlikehold registrerer du selv, og kvitteringen på e-post er dokumentasjon ved tilsyn.',
           cta: 'Registrer vedlikehold →',
         },
         customer: {
@@ -1006,9 +1015,56 @@ export const no = {
       },
     },
     help: {
-      title: 'Trenger du hjelp med å velge riktig produkt?',
-      sub: 'Kontakt oss for en uforpliktende samtale om dine behov.',
+      title: 'Usikker på hva du trenger?',
+      sub: 'Ring eller send oss en e-post, så finner vi ut av det sammen.',
       cta: 'Kontakt oss →',
+    },
+  },
+
+  datasheet: {
+    label: 'Datablad',
+    title: (model: string) => `Oppbevaringsskap ${model}`,
+    metaTitle: (model: string) => `Oppbevaringsskap ${model}: mål, vekt og pris | NorthWestCoast`,
+    metaDescription: (model: string, range: string) =>
+      `Datablad for oppbevaringsskapet ${model} til Argostep-leidere på ${range} m: mål, vekt, pris og øvrige data.`,
+    specsTitle: 'Tekniske data',
+    productNo: 'Produktnummer',
+    fits: 'Passer leider',
+    dimensions: 'Ytre mål (H × B × D)',
+    weight: 'Vekt',
+    price: 'Pris eks. mva.',
+    soon: 'Kommer snart',
+    onRequest: 'På forespørsel',
+    order: 'Bestill skapet →',
+    print: 'Skriv ut datablad',
+    back: '← Alle produkter',
+    others: 'Andre skapmodeller',
+    questionsTitle: 'Spørsmål om skapet?',
+    questionsSub: 'Ring eller send oss en e-post, så hjelper vi deg å velge riktig modell.',
+    call: 'Ring oss',
+    printed: (date: string) => `Skrevet ut ${date} fra northwestcoast.no. Prisene er veiledende og oppgitt eks. mva.`,
+    ladder: {
+      title: (length: string) => `Argostep-leider ${length} m`,
+      metaTitle: (length: string) => `Argostep-leider ${length} m: trinn, vekt og pris | NorthWestCoast`,
+      metaDescription: (length: string) =>
+        `Datablad for Argostep-leideren på ${length} meter: antall trinn, vekt, mål, oppbevaringsskap og pris.`,
+      length: 'Lengde',
+      steps: 'Antall trinn',
+      dimensions: 'Mål sammenfoldet (H × B × D)',
+      cabinet: 'Oppbevaringsskap',
+      noCabinet: 'Ta kontakt',
+      // Det samme for alle lengder, hentet fra det nettsiden ellers sier.
+      common: [
+        { label: 'Materiale', value: 'Sprøytestøpt glassfiberarmert plast i trinn og fester' },
+        { label: 'Bygget etter', value: 'ISO 799-1' },
+        { label: 'Godkjent av', value: 'Sjøfartsdirektoratet, for norske skip' },
+        { label: 'Materialene testet av', value: 'DNV' },
+      ],
+      others: 'Andre lengder',
+      order: 'Bestill leideren →',
+      back: '← Alle lengder',
+      questionsTitle: 'Spørsmål om leideren?',
+      questionsSub: 'Ring eller send oss en e-post, så hjelper vi deg å finne riktig lengde.',
     },
   },
 
@@ -1039,7 +1095,7 @@ export const no = {
     },
     specsLabel: 'Spesifikasjoner',
     specsTitle: 'Tekniske detaljer',
-    specsSub: 'Tekniske detaljer for Argostep maritime leider.',
+    specsSub: 'Mål og vekt for ett trinn.',
     specs: {
       stepWeight: { key: 'Vekt per trinn', val: '1,2 kg' },
       width: { key: 'Bredde', val: '45 cm' },

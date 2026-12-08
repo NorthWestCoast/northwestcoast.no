@@ -294,8 +294,8 @@ export default function MaintenanceLogDocument({ data }: { data: MaintenanceLogD
               <Text style={s.kvVal}>{dato(ladder.next_service_due)}</Text>
             </View>
             <View style={s.kv}>
-              <Text style={s.kvKey}>Sertifisering</Text>
-              <Text style={s.kvVal}>ISO 799-1:2019</Text>
+              <Text style={s.kvKey}>Bygget etter</Text>
+              <Text style={s.kvVal}>ISO 799-1</Text>
             </View>
             {ladder.certificate && (
               <View style={s.kv}>

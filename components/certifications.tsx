@@ -12,7 +12,8 @@ export default function Certifications() {
   const lang = useLang();
   const t = useT();
 
-  const certs = [t.certs.cards.iso, t.certs.cards.nma, t.certs.cards.solas];
+  // Bare det godkjenningsbrevet fra Sjøfartsdirektoratet og manualen (rev. 7) sier.
+  const certs = [t.certs.cards.iso, t.certs.cards.nma, t.certs.cards.dnv];
   const vessels = [
     t.certs.vessels.fishing,
     t.certs.vessels.service,

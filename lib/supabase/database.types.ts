@@ -1855,7 +1855,9 @@ export type Database = {
           active: boolean
           cabinet_product_id: string | null
           created_at: string
+          depth_mm: number | null
           description: string | null
+          height_mm: number | null
           id: string
           image_url: string | null
           kind: Database["public"]["Enums"]["product_kind"]
@@ -1866,14 +1868,19 @@ export type Database = {
           product_number: string
           sort_order: number
           sourcing: string
+          specs: Json
           steps: number | null
           updated_at: string
+          weight_kg: number | null
+          width_mm: number | null
         }
         Insert: {
           active?: boolean
           cabinet_product_id?: string | null
           created_at?: string
+          depth_mm?: number | null
           description?: string | null
+          height_mm?: number | null
           id?: string
           image_url?: string | null
           kind: Database["public"]["Enums"]["product_kind"]
@@ -1884,14 +1891,19 @@ export type Database = {
           product_number: string
           sort_order?: number
           sourcing?: string
+          specs?: Json
           steps?: number | null
           updated_at?: string
+          weight_kg?: number | null
+          width_mm?: number | null
         }
         Update: {
           active?: boolean
           cabinet_product_id?: string | null
           created_at?: string
+          depth_mm?: number | null
           description?: string | null
+          height_mm?: number | null
           id?: string
           image_url?: string | null
           kind?: Database["public"]["Enums"]["product_kind"]
@@ -1902,8 +1914,11 @@ export type Database = {
           product_number?: string
           sort_order?: number
           sourcing?: string
+          specs?: Json
           steps?: number | null
           updated_at?: string
+          weight_kg?: number | null
+          width_mm?: number | null
         }
         Relationships: [
           {

@@ -90,3 +90,43 @@ export async function getFaq(lang: Lang): Promise<FaqEntry[]> {
 /** Svaret som avsnitt: blank linje skiller avsnittene. */
 export const answerParagraphs = (answer: string) =>
   answer.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+
+/**
+ * Lenker i svarene skrives som i Markdown: [Se vekttabellen](/produkter#vekt).
+ * Interne lenker starter med «/» og får språkprefikset når de vises; ellers
+ * godtas https:, mailto: og tel:. Alt annet blir stående som tekst.
+ */
+const LINK_RE = /\[([^\]\n]{1,160})\]\(((?:\/|https:\/\/|mailto:|tel:)[^)\s]{0,400})\)/g;
+
+/** Én bit av et avsnitt: vanlig tekst, eller en lenke med teksten den skal vise. */
+export type AnswerPart = { text: string; href?: string };
+
+/** Deler et avsnitt i tekst og lenker. */
+export function answerParts(paragraph: string): AnswerPart[] {
+  const parts: AnswerPart[] = [];
+  let last = 0;
+  for (const match of paragraph.matchAll(LINK_RE)) {
+    const index = match.index ?? 0;
+    if (index > last) parts.push({ text: paragraph.slice(last, index) });
+    parts.push({ text: match[1], href: match[2] });
+    last = index + match[0].length;
+  }
+  if (last < paragraph.length) parts.push({ text: paragraph.slice(last) });
+  return parts;
+}
+
+/** Svaret uten lenkesyntaks, til søk og strukturert data. */
+export const plainAnswer = (answer: string) => answer.replace(LINK_RE, '$1');
+
+/** Interne lenker til filer (/dokumenter/manual.pdf). De har ikke språkprefiks. */
+export const isFileHref = (href: string) => /^\/[^#?]*\.[a-z0-9]{2,4}$/i.test(href);
+
+/**
+ * Svaret med fulle adresser i lenkene, til llms-full.txt. `page` gir full
+ * adresse til en side på riktig språk; filer får bare `origin` foran.
+ */
+export const answerWithAbsoluteLinks = (answer: string, page: (path: string) => string, origin: string) =>
+  answer.replace(LINK_RE, (_all, label: string, href: string) => {
+    if (!href.startsWith('/')) return `[${label}](${href})`;
+    return `[${label}](${isFileHref(href) ? `${origin}${href}` : page(href)})`;
+  });

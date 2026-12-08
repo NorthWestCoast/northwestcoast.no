@@ -30,7 +30,7 @@ export type VesselSearchTexts = {
 
 export const VESSEL_SEARCH_TEXTS: VesselSearchTexts = {
   loading: 'Søker …',
-  empty: 'Fant ingen fartøy. Registeret har bare fiskefartøy – fyll inn opplysningene selv.',
+  empty: 'Fant ingen fartøy. Registeret har bare fiskefartøy, så fyll inn opplysningene selv.',
   unavailable: 'Fartøyregisteret svarer ikke akkurat nå. Fyll inn opplysningene selv.',
   count: '{n} treff. Velg med piltastene og Enter.',
   owner: 'Eier',

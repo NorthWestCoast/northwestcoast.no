@@ -147,7 +147,7 @@ export default async function StykklisterPage() {
         ) : (
           <Empty title={error ? 'Produktene kunne ikke hentes' : 'Ingen produkter ennå'}>
             {error ? 'Last siden på nytt.' : (
-              <>Leidere og skap legges inn under <Link href="/admin/priser" className="pt-link">Produkter og priser</Link>.</>
+              <>Leidere og skap legges inn under <Link href="/admin/produkter" className="pt-link">Produkter</Link>.</>
             )}
           </Empty>
         )}

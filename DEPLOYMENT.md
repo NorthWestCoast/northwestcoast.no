@@ -15,7 +15,7 @@ Supabase-prosjektet, så databasekall ikke krysser Atlanteren.
 - **Databasen er fasit, e-post er et tillegg.** Bestillinger, henvendelser og
   vedlikeholdsrapporter lagres og varsles i portalen uansett. Uten
   `RESEND_API_KEY` virker alt, men ingen får e-post.
-- **Innhold uten deploy.** Priser (`/admin/priser`) og nyheter (`/admin/nyheter`)
+- **Innhold uten deploy.** Priser (`/admin/produkter`) og nyheter (`/admin/nyheter`)
   ligger i databasen. Nettsiden mellomlagrer dem i inntil en time, og admin
   nullstiller mellomlageret når noe lagres.
 
@@ -279,7 +279,7 @@ Rekkefølgen er avhengighetsstyrt – hvert steg låser opp det neste.
 ## 8. Priser og nyheter
 
 - Prislista på nettsiden, i bestillingsskjemaet og i kalkulatoren leses fra
-  `products` og vedlikeholdes i **`/admin/priser`**. Ordresummen regnes ut av
+  `products` og vedlikeholdes i **`/admin/produkter`**. Ordresummen regnes ut av
   `place_order()` i databasen, aldri av det klienten sender.
 - Nyhetene leses fra `posts` og skrives i **`/admin/nyheter`**. Nye innlegg
   får sin egen side første gang noen åpner den. Databasen er eneste kilde:

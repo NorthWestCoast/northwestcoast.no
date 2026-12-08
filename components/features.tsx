@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Feather, Package, Shield, SlidersHorizontal } from 'lucide-react';
+import { Feather, Package, Shield, Truck } from 'lucide-react';
 import { useT } from '@/components/lang-provider';
 
-const ICONS = [Feather, Package, Shield, SlidersHorizontal];
+const ICONS = [Feather, Package, Shield, Truck];
 
 export default function Features() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,7 +14,7 @@ export default function Features() {
     t.features.handling,
     t.features.storage,
     t.features.lifetime,
-    t.features.custom,
+    t.features.delivery,
   ];
 
   useEffect(() => {

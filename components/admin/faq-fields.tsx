@@ -37,7 +37,7 @@ export default function FaqFields({ item, scope }: { item?: Item; scope?: string
         rows={4}
         maxLength={4000}
         defaultValue={item?.answer_no ?? ''}
-        hint="Blank linje gir nytt avsnitt. Skriv svaret så det står på egen hånd: Google og AI-søk kan vise det uten spørsmålet rundt."
+        hint="Blank linje gir nytt avsnitt. Lenker skrives slik: [Se vekttabellen](/produkter#vekt). Skriv svaret så det står på egen hånd: Google og AI-søk kan vise det uten spørsmålet rundt."
         scope={scope}
       />
       <div className="pt-form-row">

@@ -2,7 +2,7 @@
  * Prislogikk for konfigurator, kalkulator og /api/order.
  *
  * KILDE: products-tabellen i Supabase er fasit, og NWC vedlikeholder den selv
- * i /admin/priser. lib/catalog.ts leser den og gir sidene en PriceTable.
+ * i /admin/produkter. lib/catalog.ts leser den og gir sidene en PriceTable.
  *
  * PRICE_TABLE under er bare RESERVEN: den brukes når databasen ikke svarer
  * eller ikke er konfigurert (lokal utvikling, nedetid), slik at nettsiden
@@ -12,6 +12,8 @@
  * Serveren regner alltid ut prisen på nytt: klienten sender kun lengde,
  * antall og om skap er valgt, aldri kronebeløp.
  */
+import type { Datasheet } from './datasheet';
+
 export type PriceRow = {
   length: number;
   steps: number;
@@ -25,6 +27,12 @@ export type PriceRow = {
   onRequest?: boolean;
   /** products.id for leideren. Finnes bare når raden kommer fra databasen. */
   productId?: string;
+  /** Vekt i kg (vekttabellen). Null eller mangler: ikke klar ennå. */
+  weightKg?: number | null;
+  /** Hele databladet. Finnes bare når raden kommer fra databasen. */
+  datasheet?: Datasheet;
+  /** Beskrivelsen fra admin, eller null. */
+  description?: string | null;
 };
 
 export type PriceTable = PriceRow[];
@@ -44,6 +52,10 @@ export type CabinetRow = {
   model: string;
   price: number;
   onRequest?: boolean;
+  /** Beskrivelsen fra admin, eller null. */
+  description?: string | null;
+  /** Mål, vekt og øvrige data (lib/datasheet.ts). */
+  datasheet?: Datasheet;
   /** Standardlengdene (i meter) skapet hører til, stigende. */
   fitsLengths: number[];
 };

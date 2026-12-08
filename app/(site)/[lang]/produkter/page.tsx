@@ -1,7 +1,8 @@
 import JsonLd from '@/components/json-ld';
 import { breadcrumbLd, cabinetLd, productLd, productListLd } from '@/lib/seo';
-import { getPriceTable } from '@/lib/catalog';
-import { cabinetAvailable, fmt, type PriceTable } from '@/lib/pricing';
+import { getCatalog } from '@/lib/catalog';
+import { datasheetSlug, fmtWeight, ladderSlug } from '@/lib/datasheet';
+import { cabinetAvailable, fitsRange, fmt, type CabinetRow, type PriceTable } from '@/lib/pricing';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,9 +23,36 @@ export async function generateMetadata({
   return pageMetadata(isLang(lang) ? lang : DEFAULT_LANG, 'produkter', '/produkter');
 }
 
-type CabinetModel = { name: string; min: number; max: number; price: number; maxPrice: number };
+type CabinetModel = {
+  name: string;
+  min: number;
+  max: number;
+  price: number;
+  maxPrice: number;
+  /** Lengdene som tekst, f.eks. «3–5». */
+  range?: string;
+  onRequest?: boolean;
+  /** Adressen til databladet. Finnes bare når skapet kommer fra databasen. */
+  slug?: string;
+};
 
-/** Samler prislista til én rad per skapmodell, med leiderlengdene den passer til. */
+/** Skapene fra databasen, med datablad. Bare de som passer minst én leider. */
+function cabinetsFromCatalog(cabinets: CabinetRow[], lang: 'no' | 'en'): CabinetModel[] {
+  return cabinets
+    .filter((c) => c.fitsLengths.length > 0)
+    .map((c) => ({
+      name: c.model,
+      min: c.fitsLengths[0],
+      max: c.fitsLengths[c.fitsLengths.length - 1],
+      price: c.price,
+      maxPrice: c.price,
+      range: fitsRange(c.fitsLengths, lang),
+      onRequest: c.onRequest,
+      slug: datasheetSlug(c.productNumber),
+    }));
+}
+
+/** Reserven: én rad per skapmodell utledet av prislista, uten datablad. */
 function cabinetModels(table: PriceTable): CabinetModel[] {
   const byName = new Map<string, CabinetModel>();
   for (const row of table) {
@@ -57,12 +85,15 @@ export default async function ProdukterPage({
   const lang = isLang(raw) ? raw : DEFAULT_LANG;
   const t = getDict(lang);
   const p = t.products;
-  const table = await getPriceTable();
+  const catalog = await getCatalog();
+  const table = catalog.table;
 
   const lengths = table.map((r) => r.length);
   const minLength = Math.min(...lengths);
   const maxLength = Math.max(...lengths);
-  const cabinets = cabinetModels(table);
+  const fromCatalog = cabinetsFromCatalog(catalog.cabinets, lang);
+  const cabinets = fromCatalog.length > 0 ? fromCatalog : cabinetModels(table);
+  const hasDatasheets = cabinets.some((c) => c.slug);
   const cabinet = cabinetLd(lang, table);
   const contactHref = `${localePath(lang, '/')}#kontakt`;
 
@@ -147,13 +178,15 @@ export default async function ProdukterPage({
             </div>
           </div>
 
-          <div className="data-table-box">
+          {/* Vekttabellen: FAQ-en lenker hit (#vekt). */}
+          <div className="data-table-box anchor-target" id="vekt">
             <table className="data-table">
               <caption className="sr-only">{p.range.caption}</caption>
               <thead>
                 <tr>
                   <th scope="col">{t.order.length}</th>
                   <th scope="col" className="num">{t.order.steps}</th>
+                  <th scope="col" className="num">{p.range.weight}</th>
                   <th scope="col" className="col-number">{t.order.productNo}</th>
                   <th scope="col" className="num">{p.range.price}</th>
                 </tr>
@@ -161,8 +194,15 @@ export default async function ProdukterPage({
               <tbody>
                 {table.map((row) => (
                   <tr key={row.length}>
-                    <th scope="row">{row.length} m</th>
+                    <th scope="row">
+                      <Link href={localePath(lang, `/produkter/${ladderSlug(row.length)}`)} className="table-link">
+                        {row.length} m
+                      </Link>
+                    </th>
                     <td className="num">{row.steps > 0 ? row.steps : '–'}</td>
+                    <td className="num">
+                      {fmtWeight(row.weightKg ?? null, lang) ?? <span className="muted">{p.range.soon}</span>}
+                    </td>
                     <td className="mono col-number">{row.productNumber || '–'}</td>
                     <td className="num price">
                       {row.onRequest ? (
@@ -173,8 +213,19 @@ export default async function ProdukterPage({
                     </td>
                   </tr>
                 ))}
+                {/* Lengre leidere lages på forespørsel. */}
+                <tr>
+                  <th scope="row">{p.range.overMax(maxLength)}</th>
+                  <td className="num">–</td>
+                  <td className="num">–</td>
+                  <td className="mono col-number">–</td>
+                  <td className="num price">
+                    <Link href={contactHref} className="table-link">{t.order.onRequest}</Link>
+                  </td>
+                </tr>
               </tbody>
             </table>
+            <p className="data-table-note">{p.range.weightNote}</p>
           </div>
         </div>
       </section>
@@ -204,17 +255,39 @@ export default async function ProdukterPage({
                       <th scope="col">{p.storage.model}</th>
                       <th scope="col">{p.storage.fits}</th>
                       <th scope="col" className="num">{p.range.price}</th>
+                      {hasDatasheets && <th scope="col">{p.storage.datasheet}</th>}
                     </tr>
                   </thead>
                   <tbody>
                     {cabinets.map((c) => (
                       <tr key={c.name}>
-                        <th scope="row" className="mono">{c.name}</th>
-                        <td>{p.storage.fitsRange(c.min, c.max)}</td>
+                        <th scope="row" className="mono">
+                          {c.slug ? (
+                            <Link href={localePath(lang, `/produkter/${c.slug}`)} className="table-link">{c.name}</Link>
+                          ) : (
+                            c.name
+                          )}
+                        </th>
+                        <td>{c.range ? `${c.range} m` : p.storage.fitsRange(c.min, c.max)}</td>
                         <td className="num price">
-                          {c.price !== c.maxPrice ? `${p.storage.from} ` : ''}
-                          {fmt(c.price)} kr
+                          {c.onRequest ? (
+                            <span className="muted">{t.order.onRequest}</span>
+                          ) : (
+                            <>
+                              {c.price !== c.maxPrice ? `${p.storage.from} ` : ''}
+                              {fmt(c.price)} kr
+                            </>
+                          )}
                         </td>
+                        {hasDatasheets && (
+                          <td>
+                            {c.slug && (
+                              <Link href={localePath(lang, `/produkter/${c.slug}`)} className="table-link">
+                                {p.storage.seeDatasheet}
+                              </Link>
+                            )}
+                          </td>
+                        )}
                       </tr>
                     ))}
                   </tbody>

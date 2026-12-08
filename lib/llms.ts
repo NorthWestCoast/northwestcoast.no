@@ -1,5 +1,5 @@
 import type { LocalizedArticle } from './articles';
-import { getFaq, type FaqEntry } from './faq';
+import { answerWithAbsoluteLinks, getFaq, type FaqEntry } from './faq';
 import { getDict, LANGS, localePath, SITE_NAME, SITE_URL, type Lang } from './i18n';
 import { parseBody } from './post-markdown';
 import { getArticles } from './posts';
@@ -324,7 +324,12 @@ function fullSection(lang: Lang, table: PriceTable, content: LlmsContent): strin
     '',
     `### ${t.faq.title}`,
     '',
-    ...content.faq[lang].flatMap((item) => [`**${item.q}**`, '', item.a, '']),
+    ...content.faq[lang].flatMap((item) => [
+      `**${item.q}**`,
+      '',
+      answerWithAbsoluteLinks(item.a, (path) => abs(lang, path), SITE_URL),
+      '',
+    ]),
     ...(content.news[lang].length
       ? [
           `### ${t.nav.nyheter}`,

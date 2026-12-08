@@ -20,8 +20,13 @@ const DESKTOP_MIN = 1181;
 type NavLink = {
   href: string;
   label: string;
-  /** Undersider. `drawer: false` holder mobilmenyen kort. */
-  sub?: { href: string; label: string; drawer?: boolean }[];
+  /** Undersider: nedtrekksmeny på desktop og utfellbar gruppe i mobilmenyen. */
+  sub?: { href: string; label: string }[];
+  /**
+   * Navnet på oversiktssiden (lenkens href) i mobilmenyen. Der er
+   * gruppenavnet en knapp som åpner gruppen, så oversikten trenger en egen rad.
+   */
+  overview?: string;
 };
 
 export default function Nav() {
@@ -29,6 +34,8 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   // Undermenyen som er åpen (lenkens href), eller null.
   const [subOpen, setSubOpen] = useState<string | null>(null);
+  // Gruppen som er åpen i mobilmenyen (lenkens href), eller null.
+  const [drawerSub, setDrawerSub] = useState<string | null>(null);
   const lang = useLang();
   const t = useT();
   const pathname = usePathname() ?? '/';
@@ -48,11 +55,12 @@ export default function Nav() {
     {
       href: '/produkter',
       label: t.products.navLabel,
+      overview: t.products.overview,
       sub: [
         { href: '/produkt', label: t.footer.ladder },
         { href: '/3d-leider', label: t.viewerPage.navLabel },
-        { href: '/produkter#oppbevaring', label: t.order.cabinet, drawer: false },
-        { href: '/produkter#reservedeler', label: t.products.anchors.parts, drawer: false },
+        { href: '/produkter#oppbevaring', label: t.order.cabinet },
+        { href: '/produkter#reservedeler', label: t.products.anchors.parts },
       ],
     },
     { href: '/galleri', label: t.nav.galleri },
@@ -62,8 +70,8 @@ export default function Nav() {
       href: '/veiledning',
       label: t.nav.vedlikehold,
       sub: [
-        // Foreldrelenken går hit, så den står ikke to ganger i mobilmenyen.
-        { href: '/veiledning', label: t.guide.navLabel, drawer: false },
+        // Foreldrelenken går hit, så den trenger ingen egen oversiktsrad.
+        { href: '/veiledning', label: t.guide.navLabel },
         { href: '/vedlikehold', label: t.maintenance.title },
       ],
     },
@@ -99,6 +107,17 @@ export default function Nav() {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [open]);
+
+  // Åpner mobilmenyen med gruppen til siden man står på allerede utfelt.
+  const toggleDrawer = () => {
+    if (!open) {
+      const current = navLinks.find(
+        (l) => l.sub && (l.href === basePath || l.sub.some((s) => s.href.split('#')[0] === basePath)),
+      );
+      setDrawerSub(current?.href ?? null);
+    }
+    setOpen((v) => !v);
+  };
 
   // Språkbytte er en hard navigasjon, slik at <html lang> og metadata
   // faktisk følger med over til det andre språket.
@@ -187,35 +206,60 @@ export default function Nav() {
           >
             {t.nav.cta}
           </Link>
-          <button className="nav-burger" onClick={() => setOpen((v) => !v)} aria-label={t.nav.menu}>
+          <button
+            className="nav-burger"
+            onClick={toggleDrawer}
+            aria-label={t.nav.menu}
+            aria-expanded={open}
+            aria-controls="nav-drawer"
+          >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
 
       {/* Mobile drawer */}
-      <div className={`nav-drawer${open ? ' open' : ''}`}>
+      <div id="nav-drawer" className={`nav-drawer${open ? ' open' : ''}`}>
         <ul>
-          {navLinks.flatMap((l) => [
-            <li key={l.href}>
-              <Link href={site(l.href)} onClick={() => setOpen(false)}>
-                {l.label}
-              </Link>
-            </li>,
-            ...(l.sub ?? [])
-              .filter((s) => s.drawer !== false)
-              .map((s) => (
-                <li key={`${l.href}>${s.href}`}>
-                  <Link
-                    href={site(s.href)}
-                    className="nav-drawer-sub"
-                    onClick={() => setOpen(false)}
-                  >
-                    {s.label}
+          {navLinks.map((l) => {
+            if (!l.sub) {
+              return (
+                <li key={l.href}>
+                  <Link href={site(l.href)} onClick={() => setOpen(false)}>
+                    {l.label}
                   </Link>
                 </li>
-              )),
-          ])}
+              );
+            }
+            // Samme undersider som nedtrekksmenyen på desktop. Gruppenavnet
+            // åpner og lukker gruppen; oversikten får egen rad øverst.
+            const expanded = drawerSub === l.href;
+            const groupId = `nav-drawer-group-${l.href.slice(1)}`;
+            const items = l.overview ? [{ href: l.href, label: l.overview }, ...l.sub] : l.sub;
+            return (
+              <li key={l.href} className={`nav-drawer-group${expanded ? ' open' : ''}`}>
+                <button
+                  type="button"
+                  className="nav-drawer-toggle"
+                  aria-expanded={expanded}
+                  aria-controls={groupId}
+                  onClick={() => setDrawerSub(expanded ? null : l.href)}
+                >
+                  {l.label}
+                  <ChevronDown className="nav-drawer-caret" size={18} strokeWidth={2} aria-hidden="true" />
+                </button>
+                <ul id={groupId} className="nav-drawer-subs" hidden={!expanded}>
+                  {items.map((s) => (
+                    <li key={s.href}>
+                      <Link href={site(s.href)} className="nav-drawer-sub" onClick={() => setOpen(false)}>
+                        {s.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
           <li>
             <Link href={portalHref('/logg-inn')} className="nav-drawer-account" onClick={() => setOpen(false)}>
               <User size={17} strokeWidth={1.8} aria-hidden="true" />

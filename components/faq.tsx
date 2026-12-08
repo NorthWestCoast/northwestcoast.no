@@ -3,8 +3,9 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useLang, useT } from '@/components/lang-provider';
+import FaqAnswer from '@/components/faq-answer';
 import { localePath } from '@/lib/i18n';
-import { FAQ_FRONT_PAGE, answerParagraphs, type FaqEntry } from '@/lib/faq';
+import { FAQ_FRONT_PAGE, type FaqEntry } from '@/lib/faq';
 
 /** Spørsmålene på forsiden: de første i lista fra admin (lib/faq.ts). */
 export default function Faq({ items }: { items: FaqEntry[] }) {
@@ -45,9 +46,7 @@ export default function Faq({ items }: { items: FaqEntry[] }) {
                 {item.q}
                 <span className="fi-icon">+</span>
               </summary>
-              {answerParagraphs(item.a).map((part, index) => (
-                <p className="fa" key={index}>{part}</p>
-              ))}
+              <FaqAnswer answer={item.a} />
             </details>
           ))}
         </div>

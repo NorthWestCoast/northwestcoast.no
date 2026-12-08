@@ -884,7 +884,8 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
 .pt-fold > .pt-form { padding: 0.2rem 0.9rem 0.9rem; }
 /* To søkefelt side om side med ulik lengde på hjelpeteksten: feltene skal
    stå på linje, ikke strekkes for å fylle høyden til naboen. */
-.pt-form-row > .pt-combo { align-content: start; }
+.pt-form-row > .pt-combo,
+.pt-form-row > .pt-field { align-content: start; }
 /* ── Slutt: Prosjekter, oppbevaringsskap og registeroppslag ── */
 
 /* ── Nyhetsinnlegg: bilder, forhåndsvisning og .md-import ── */
@@ -1373,3 +1374,239 @@ a.pt-stat:hover { border-color: var(--pt-ink); }
   background: var(--pt-blue-bg);
 }
 .pt-preview-banner p { margin: 0; font-size: 0.9rem; }
+
+/* ── Produkter (/admin/produkter) ── */
+/* Lista: hele raden er klikkbar. Lenken på navnet strekkes over raden. */
+.pd-list tbody tr { position: relative; }
+.pd-list tbody tr:hover { background: var(--pt-sunken); }
+.pd-list tbody td:first-child a { text-decoration: none; }
+.pd-list tbody td:first-child a::after { content: ''; position: absolute; inset: 0; }
+.pd-list tbody tr:hover td:first-child a { text-decoration: underline; text-underline-offset: 3px; }
+.pd-list tbody tr[data-inactive] td:first-child a { color: var(--pt-muted); }
+.pd-list td:nth-child(3) { white-space: nowrap; }
+/* Samme kolonnebredder i alle gruppene, så lista leses som én. */
+@media (min-width: 720px) {
+  .pd-list th:nth-child(2) { width: 26%; }
+  .pd-list th:nth-child(3) { width: 18%; }
+  .pd-list th:nth-child(4) { width: 7.5rem; }
+}
+
+/* Ett produkt: kortene under hverandre, databladet med forhåndsvisning ved siden av når det er plass. */
+.ds-main { min-width: 0; container-type: inline-size; }
+.ds-main > .pt-card { margin-bottom: 0; }
+.ds-checks { display: grid; gap: 0.45rem; }
+.ds-card-title { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ds-mono { font-family: var(--font-dm-mono), ui-monospace, monospace; font-size: 0.82rem; color: var(--pt-muted); }
+
+/* Felt med enhet til høyre (mm, kg). */
+.ds-unit-input { position: relative; display: block; }
+.ds-unit-input .pt-input { padding-right: 2.6rem; font-variant-numeric: tabular-nums; }
+.ds-unit-input > span {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pt-faint);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+/* Prislista og vekttabellen: et A4-ark på skjermen, bare arket på utskriften. */
+.pd-doc {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 2.5rem 2.75rem 2rem;
+  background: #fff;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  box-shadow: 0 1px 2px rgba(10, 22, 40, 0.04), 0 8px 28px rgba(10, 22, 40, 0.06);
+  color: var(--pt-ink);
+}
+.pd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--pt-line);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--pt-muted);
+  text-align: right;
+}
+.pd-head img { width: 170px; height: auto; }
+.pd-title { margin: 0 0 0.35rem; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.01em; }
+.pd-meta { margin: 0 0 2rem; font-size: 0.88rem; color: var(--pt-muted); }
+.pd-section + .pd-section { margin-top: 2rem; }
+.pd-section h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pt-muted);
+}
+.pd-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.pd-table th,
+.pd-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--pt-line); text-align: left; vertical-align: top; }
+.pd-table th:first-child,
+.pd-table td:first-child { padding-left: 0; }
+.pd-table th:last-child,
+.pd-table td:last-child { padding-right: 0; }
+.pd-table thead th { font-size: 0.74rem; font-weight: 600; color: var(--pt-muted); border-bottom-color: var(--pt-line-strong); }
+.pd-table .pd-num { text-align: right; white-space: nowrap; }
+.pd-strong { font-weight: 600; }
+.pd-mono { font-family: var(--font-dm-mono), ui-monospace, monospace; font-size: 0.84rem; }
+.pd-soon { font-weight: 400; color: var(--pt-faint); }
+.pd-note { margin: 0.6rem 0 0; font-size: 0.84rem; color: var(--pt-muted); }
+.pd-foot {
+  margin-top: 2.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--pt-line);
+  font-size: 0.76rem;
+  color: var(--pt-faint);
+}
+@media (max-width: 719px) {
+  .pd-doc { padding: 1.5rem 1.1rem; }
+  .pd-head img { width: 130px; }
+  .pd-table { font-size: 0.84rem; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+  body:has(.pd-doc) .pt-crumbs,
+  body:has(.pd-doc) .pt-header,
+  body:has(.pd-doc) .pt-alert { display: none !important; }
+  /* Hvitt helt ned: ellers kommer den mørke bakgrunnen med under arket. */
+  html:has(.pd-doc),
+  body:has(.pd-doc) { background: #fff !important; }
+  body:has(.pd-doc) .pt-main { padding: 0; max-width: none; }
+  /* Tettere enn på skjermen, så prislista får plass på ett ark. */
+  .pd-doc { max-width: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 10pt; }
+  .pd-head { margin-bottom: 7mm; padding-bottom: 3.5mm; font-size: 8.5pt; }
+  .pd-head img { width: 46mm; }
+  .pd-title { font-size: 18pt; margin-bottom: 1.5mm; }
+  .pd-meta { margin-bottom: 7mm; font-size: 9pt; }
+  .pd-section + .pd-section { margin-top: 7mm; }
+  .pd-section h2 { margin-bottom: 1.5mm; font-size: 8pt; break-after: avoid; }
+  .pd-table { font-size: 9.5pt; }
+  .pd-table th,
+  .pd-table td { padding-top: 1.5mm; padding-bottom: 1.5mm; }
+  .pd-table thead th { font-size: 8pt; }
+  .pd-table tr { break-inside: avoid; }
+  .pd-mono { font-size: 9pt; }
+  .pd-note { margin-top: 2mm; font-size: 8.5pt; }
+  .pd-foot { margin-top: 8mm; padding-top: 3mm; font-size: 7.5pt; }
+}
+
+/* Databladet: skjema til venstre, forhåndsvisning til høyre. */
+.ds-editor { display: grid; gap: 1.25rem; }
+/* Skjema og forhåndsvisning side om side når kortet er bredt nok. */
+@container (min-width: 960px) {
+  .ds-editor { grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); align-items: start; }
+  .ds-foot { grid-column: 1 / -1; }
+  .ds-preview { position: sticky; top: 1rem; }
+}
+.ds-fields { display: grid; gap: 1.4rem; min-width: 0; }
+.ds-section { border: 0; padding: 0; margin: 0; display: grid; gap: 0.7rem; min-width: 0; }
+.ds-section > legend {
+  padding: 0;
+  margin-bottom: 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pt-muted);
+}
+.ds-measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+@media (min-width: 640px) { .ds-measures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ds-measure { display: grid; gap: 0.3rem; }
+.ds-measure-label { font-size: 0.84rem; font-weight: 600; }
+
+.ds-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ds-row {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.6rem;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: var(--pt-sunken);
+}
+.ds-row-num {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pt-faint);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ds-row-fields { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 0.4rem; }
+.ds-row-fields .pt-input { min-height: 38px; }
+.ds-row-fields .ds-en { min-height: 34px; font-size: 0.9rem; background: #fff; border-style: dashed; }
+.ds-row-fields .ds-en:focus { border-style: solid; }
+.ds-row-tools { display: flex; flex-direction: column; gap: 0.2rem; }
+@media (max-width: 639px) {
+  .ds-row-fields { grid-template-columns: minmax(0, 1fr); }
+  .ds-row-tools { flex-direction: row; grid-column: 2 / -1; }
+}
+.ds-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: #fff;
+  color: var(--pt-muted);
+  cursor: pointer;
+}
+.ds-icon:hover:not(:disabled) { color: var(--pt-ink); border-color: var(--pt-line-strong); }
+.ds-icon:disabled { opacity: 0.35; cursor: default; }
+.ds-icon-remove:hover:not(:disabled) { color: var(--pt-red); border-color: #e3b5b1; }
+.ds-section > .pt-btn { justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* Forhåndsvisningen: samme oppbygning som tabellen på nettsiden. */
+.ds-preview {
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: var(--pt-sunken);
+  padding: 0.9rem;
+}
+.ds-preview-label {
+  margin-bottom: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pt-muted);
+}
+.ds-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--pt-line);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.ds-preview-table th,
+.ds-preview-table td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--pt-line); text-align: left; vertical-align: top; }
+.ds-preview-table tr:last-child th,
+.ds-preview-table tr:last-child td { border-bottom: 0; }
+.ds-preview-table th { width: 42%; font-weight: 500; color: var(--pt-muted); }
+.ds-preview-table td { font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
+.ds-soon { font-weight: 500; color: var(--pt-faint); }
+/* Linjene som står likt på alle leiderne (redigeres ikke her). */
+.ds-preview-table tr.ds-fixed td { font-weight: 500; color: var(--pt-muted); }
+.ds-warn { font-weight: 500; color: var(--pt-amber); }
+
+.ds-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pt-line);
+}
+.ds-dirty { font-size: 0.86rem; color: var(--pt-amber); font-weight: 500; }
