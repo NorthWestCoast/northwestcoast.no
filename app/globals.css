@@ -3080,7 +3080,14 @@ footer {
   .nav-lang-mobile  { display: flex; margin-top: 1.5rem; }
 
   section { padding: 4rem 1.5rem; }
-  .hero-content { padding: 0 1.5rem; }
+  /* Den faste navigasjonen ligger over toppen av heroen. Når innholdet fyller
+     heroen (lave skjermer, iPhone med verktøylinjer), gir sentreringen ingen
+     ekstra luft, og bare margin-top skilte innholdet fra toppen – kortere enn
+     navigasjonen. Sett derfor av navigasjonens høyde i heroen: 1.1rem padding
+     over og under (settes i components/nav.tsx) + 42px logo + 1px kantlinje.
+     margin-top under er bare luften mellom navigasjonen og innholdet. */
+  .hero { padding-top: calc(2.2rem + 43px); }
+  .hero-content { padding: 0 1.5rem; margin-top: 2rem; }
   .hero-product-img { display: none; }
 
   .features { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem; }
@@ -3193,7 +3200,7 @@ footer {
   .mg-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
   .faq-full-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .hero-content { padding: 0 1.2rem; margin-top: 4rem; }
+  .hero-content { padding: 0 1.2rem; }
   .hero-stats { gap: 1rem; flex-wrap: nowrap; }
   .hero-stats .stat-num { font-size: 1.4rem; }
   .hero-stats .stat-label { font-size: 0.65rem; }
