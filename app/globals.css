@@ -226,13 +226,13 @@ nav {
   padding-bottom: 5rem;
 }
 
+/* next/image med fill setter selv position: absolute og full størrelse.
+   Fjordbildet er mørkere enn det gamle undervannsbildet, så det dempes
+   litt mindre. Overlegget under sørger fortsatt for kontrast bak teksten. */
 .hero-bg-img {
-  position: absolute;
-  inset: 0;
-  background-image: url('/images/first-bg1.jpg');
-  background-size: cover;
-  background-position: center center;
-  filter: brightness(0.5) saturate(0.95);
+  object-fit: cover;
+  object-position: center center;
+  filter: brightness(0.62) saturate(0.95);
 }
 
 .hero-overlay {

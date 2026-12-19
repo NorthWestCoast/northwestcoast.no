@@ -11,7 +11,19 @@ export default function Hero() {
 
   return (
     <div className="hero" id="topp">
-      <div className="hero-bg-img" />
+      {/* Bakgrunnen er pynt, derfor tom alt-tekst. next/image gir hver
+          skjerm en passende størrelse i AVIF/WebP, og priority forhåndslaster
+          den, siden den er det største elementet over bretten.
+          Bildet: Sunnmørsalpane sett fra båt i Hjørundfjorden. Public domain,
+          https://commons.wikimedia.org/wiki/File:Hjorundsfjorden-sunnmorsalpane.jpg */}
+      <Image
+        src="/images/hero-fjord.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        priority
+        className="hero-bg-img"
+      />
       <div className="hero-overlay" />
 
       <div className="hero-content">
