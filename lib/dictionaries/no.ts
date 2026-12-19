@@ -107,6 +107,7 @@ export const no = {
     statLengths: 'Lengder',
     statIso: '799-1',
     statMade: 'Norsk produksjon',
+    photo: 'Foto',
   },
 
   features: {

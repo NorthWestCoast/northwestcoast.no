@@ -14,8 +14,9 @@ export default function Hero() {
       {/* Bakgrunnen er pynt, derfor tom alt-tekst. next/image gir hver
           skjerm en passende størrelse i AVIF/WebP, og priority forhåndslaster
           den, siden den er det største elementet over bretten.
-          Bildet: Sunnmørsalpane sett fra båt i Hjørundfjorden. Public domain,
-          https://commons.wikimedia.org/wiki/File:Hjorundsfjorden-sunnmorsalpane.jpg */}
+          Bildet: Hjørundfjorden fra sjøen, av Aagy på Wikimedia Commons
+          (CC BY-SA 3.0), nedskalert og mørklagt. Lisensen krever at
+          fotografen krediteres, se .hero-credit nederst. */}
       <Image
         src="/images/hero-fjord.jpg"
         alt=""
@@ -67,6 +68,13 @@ export default function Hero() {
           priority
         />
       </div>
+
+      <p className="hero-credit">
+        {t.hero.photo}:{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Hj%C3%B8rundfjorden1.jpg">Aagy</a>
+        {' / '}
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+      </p>
     </div>
   );
 }

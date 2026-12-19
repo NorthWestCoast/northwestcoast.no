@@ -106,6 +106,7 @@ export const en: Dict = {
     statLengths: 'Lengths',
     statIso: '799-1',
     statMade: 'Made in Norway',
+    photo: 'Photo',
   },
 
   features: {
